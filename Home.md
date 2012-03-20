@@ -1,1 +1,1 @@
-Welcome to the Bluz wiki!
+Требует PHP 5.3+
