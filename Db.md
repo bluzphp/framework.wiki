@@ -19,6 +19,7 @@
 ## Использование
 
 ```
+<?php
 // init settings, not connect!
 $db->setConnect(array(
     'type' => 'mysql',
