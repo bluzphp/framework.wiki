@@ -1,0 +1,58 @@
+## Описание
+Удобная обертка для PDO
+
+## Настройка
+```
+<?php
+"db" => array(
+    "connect" => array(
+        "type" => "mysql",
+        "host" => "hippo.nixsolutions.com",
+        "name" => "p_mvc",
+        "user" => "p_mvc",
+        "pass" => "mvc",
+    ),
+    'defaultAdapter' => true
+),
+```
+
+## Использование
+
+```
+// init settings, not connect!
+$db->setConnect(array(
+    'type' => 'mysql',
+    'host' => 'localhost',
+    'name' => 'db name',
+    'user' => 'root',
+    'pass' => ''
+));
+ 
+// quote variable
+$db->quote($id)
+ 
+// query
+$db->query("SET NAMES 'utf8'");
+ 
+// get one
+$db->fetchOne("SELECT COUNT(*) FROM users");
+ 
+// get row
+$db->fetchRow("SELECT * FROM users WHERE id = ". $db->quote($id));
+$db->fetchRow("SELECT * FROM users WHERE id = ?", array($id));
+$db->fetchRow("SELECT * FROM users WHERE id = :id", array(':id'=>$id));
+ 
+// get array
+$db->fetchAll("SELECT * FROM users WHERE ip = ?", array($ip));
+ 
+// get pairs
+$pairs = $db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip", array());
+ 
+// get object
+// .. to stdClass
+$stdClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id));
+// .. to new Some object
+$someClass = $db->fetchObject('SELECT  * FROM some_table WHERE id = ?', array($id), 'Some');
+// .. to exists instance of Some object
+$someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id), $someClass);
+```
