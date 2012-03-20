@@ -7,9 +7,9 @@
 ## Использование
 ```
 <?php
-// добавление информации
+// create key/value
 $app->getRegistry()->key = value;
  
-// получение информации из реестра
+// get value from registry
 echo $app->getRegistry()->key;
 ```
