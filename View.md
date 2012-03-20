@@ -4,7 +4,8 @@
 
 
 ## Настройки
-`"view" => array(
+```
+"view" => array(
     "path" => PATH_APPLICATION .'/layout',
     "template" => 'index.phtml',
     "cache" => true,
@@ -12,54 +13,67 @@
     "data" => array(
         "title" => "SLF: PHP 5.3 Examples",
     )
-)`
+)
+```
 
 ## Использование
 
 В контроллере получаем переменную $view и используем свойства объекта как переменные:
 
-`return
+```
+return
 /**
  * @var Bluz\View $view
  * @return Response
  */
 function() use ($view) {
     $view->title = "Hello world"
-};`
+};
+```
 
 В шаблоне выводим данные:
-`<h2><?=$this->title?></h2>`
+```
+<h2><?=$this->title?></h2>
+```
 
 Назначаем переменную глобально:
-`return
+```
+return
 /**
  * @var Bluz\View $view
  * @return Response
  */
 function() use ($app) {
     $app->getView()->title = "Hello world"
-};`
+};
+```
 
 Отключаем вывод из контроллера:
-`return
+```
+return
 function() use () {
     return false;
-};`
+};
+```
 
 Отключаем layout:
-`return
+```
+return
 function() use ($app) {
     $app->useLayout(false);
-};`
+};
+```
 
 Подменяем вывод контроллера на любую callable структуру:
-`return
+```
+return
 function() use ($view) {
     $url = $view->url('index', 'test', array('id'=>1));
     return function() use ($url) {
         echo "<a href='$url'>User #1</a>";
     };
-};`
+};
+```
 
 ## Методы
 
