@@ -19,15 +19,15 @@
 ```
 <?php
 return array(
-    // пример статического роута 
+    // static route
     // url('users', 'login') => /login/
     'login' => array('users', 'login'), 
 
-    // пример роута на регулярке
+    // regexp route
     // url('users', 'profile', array('id'=>9)) => /users/9/
     'users/(0-9)+' => array('users', 'profile', array('id')),
 
-    // пример роута 
+    // regexp route 
     // url('users', '....', array('name'=>'root')) => /users/root/..../
     'users/(a-z0-9)+/:controller' => array('users', 'bookmarks', array('name')),
 );
