@@ -41,6 +41,8 @@ $res3 = $app->getEventManager()->trigger('testspace:event2', 1, array(1,2,3)); /
 ## Системные события
 
 * log - используем для профайлера
+* dispatch
+* widget
 * view:header
 * view:content
 * view:footer
