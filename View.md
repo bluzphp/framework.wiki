@@ -4,6 +4,7 @@
 
 
 ## Настройки
+
 ```
 "view" => array(
     "path" => PATH_APPLICATION .'/layout',
@@ -32,11 +33,13 @@ function() use ($view) {
 ```
 
 В шаблоне выводим данные:
+
 ```
 <h2><?=$this->title?></h2>
 ```
 
 Назначаем переменную глобально:
+
 ```
 return
 /**
@@ -49,6 +52,7 @@ function() use ($app) {
 ```
 
 Отключаем вывод из контроллера:
+
 ```
 return
 function() use () {
@@ -57,6 +61,7 @@ function() use () {
 ```
 
 Отключаем layout:
+
 ```
 return
 function() use ($app) {
@@ -65,6 +70,7 @@ function() use ($app) {
 ```
 
 Подменяем вывод контроллера на любую callable структуру:
+
 ```
 return
 function() use ($view) {
