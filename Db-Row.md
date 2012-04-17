@@ -25,6 +25,7 @@ $userRow -> save();
 ```
 
 Можно вытащить связанный записи следующим образом:
+
 ```
 <?php
 $userRows = $db->fetchObjects('
