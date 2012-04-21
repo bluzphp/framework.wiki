@@ -38,14 +38,14 @@ return array(
 ```
 <?php 
 /**
- * I. статический роутинг
+ * I. static route
  * @route /login/
  *
- * II. ловим параметр регуляркой с подстановкой чисел
+ * II. regexp route with integer params mapping
  * @route /users/:id
  * @param integer $id
  *
- * III. ловим параметр регуляркой с подстановкой строки
+ * III. regexp route with string params mapping
  * @route /:alias.html
  * @param string $alias
  */
