@@ -32,7 +32,9 @@ class Table extends \Bluz\Db\Table
 
 По умолчанию, запрос к БД для вытаскивания сущностей имеет следующий вид:
 
-```SELECT * FROM $this->_table```
+```
+SELECT * FROM $this->_table
+```
 
 Его можно изменить переопределив _select:
 
