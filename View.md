@@ -38,7 +38,7 @@ function() use ($view) {
 <h2><?=$this->title?></h2>
 ```
 
-Назначаем переменную глобально:
+Назначаем переменную в layout:
 
 ```
 return
@@ -47,7 +47,7 @@ return
  * @return Response
  */
 function() use ($app) {
-    $app->getView()->title = "Hello world"
+    $app->getLayout()->title = "Hello world"
 };
 ```
 
