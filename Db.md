@@ -56,4 +56,12 @@ $stdClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id)
 $someClass = $db->fetchObject('SELECT  * FROM some_table WHERE id = ?', array($id), 'Some');
 // .. to exists instance of Some object
 $someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id), $someClass);
+
+// plain insert/update/delete
+// insert
+$db->insert('some_table', array('col1'=>'foo', 'col2'=>'bar'));
+// update
+$db->update('some_table', array('col1'=>'bar', 'col2'=>'foo'), array('id'=>1));
+// delete
+$db->delete('some_table', array('id'=>1));
 ```
