@@ -35,6 +35,8 @@ function() use ($view) {
 В шаблоне выводим данные:
 
 ```
+<h2><?=$title?></h2>
+<p>Follows code works too</p>
 <h2><?=$this->title?></h2>
 ```
 
