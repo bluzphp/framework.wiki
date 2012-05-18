@@ -36,38 +36,57 @@ RewriteRule ^.*$ index.php [NC,L]
 <?php
 // public/index.php
 // Environment
-define('APPLICATION_ENV', (getenv('APPLICATION_ENV') ? getenv('APPLICATION_ENV') : 'production'));
-define('DEBUG', true);
- 
+define('ENVIRONMENT_PRODUCTION', 'production');
+define('ENVIRONMENT_DEVELOPMENT', 'development');
+define('ENVIRONMENT_TESTING', 'testing');
+define('APPLICATION_ENV', (getenv('APPLICATION_ENV') ? getenv('APPLICATION_ENV') : ENVIRONMENT_PRODUCTION));
+
+// Debug mode for development environment only
+if (APPLICATION_ENV != ENVIRONMENT_PRODUCTION) {
+    define('DEBUG', true);
+    error_reporting(E_ALL | E_STRICT);
+    ini_set('display_errors', 1);
+} else {
+    define('DEBUG', false);
+    error_reporting(0);
+    ini_set('display_errors', 0);
+}
+
+
 // Paths
-define('PATH_ROOT', realpath(dirname(__FILE__). '/../'));
+define('PATH_ROOT', realpath(dirname(__FILE__) . '/../'));
 define('PATH_APPLICATION', PATH_ROOT . '/application');
 define('PATH_DATA', PATH_ROOT . '/data');
 define('PATH_LIBRARY', PATH_ROOT . '/library');
 define('PATH_PUBLIC', PATH_ROOT . '/public');
- 
-// Use correct rules
-if (defined('DEBUG') && DEBUG) {
-    error_reporting(E_ALL);
-    ini_set('display_errors', '1');
-} else {
-    error_reporting(0);
-    ini_set('display_errors', '0');
+define('PATH_THEME', PATH_ROOT . '/themes');
+
+// Shutdown function for handle critical and other errors
+register_shutdown_function('errorHandler');
+
+// iframe header - prevent security issues
+header('X-Frame-Options: SAMEORIGIN');
+
+function errorHandler() {
+    $error = error_get_last();
+    if (!is_array($error)
+        || !in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR))) {
+        return;
+    }
+    require_once 'error.php';
 }
- 
+
+// Try to run application
 try {
     // init loader
     require_once PATH_LIBRARY . '/Bluz/_loader.php';
-    require_once PATH_APPLICATION .'/Bootstrap.php';
- 
-    $app = new Bootstrap();
-    $app -> init(APPLICATION_ENV);
-    $app -> process();
-    $app -> render();
- 
+    require_once PATH_APPLICATION . '/Bootstrap.php';
+
+    $app = \Application\Bootstrap::getInstance();
+    $app->init(APPLICATION_ENV)
+        ->process()
+        ->render();
 } catch (Exception $e) {
-    header("HTTP/1.1 503 Service Temporarily Unavailable");
-    header('Retry-After: 600');
     require_once 'error.php';
 }
 ```
@@ -79,13 +98,13 @@ try {
 
 * getAcl
 * getAuth
+* getLayout
 * getLoader
 * getCache
 * getDb
 * getRequest
 * getRouter
 * getSession
-* getView
 
 Методы для работы с выводом:
 
