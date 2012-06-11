@@ -21,8 +21,8 @@
     ),
 ```
 ## Использование
-
+Код для контроллера
 ```
-$app->getSession()->test = 'Test: '.date("H:i:s");
-echo $app->getSession()->test;
+$this->getSession()->test = 'Test: '.date("H:i:s");
+echo $this->getSession()->test;
 ```
