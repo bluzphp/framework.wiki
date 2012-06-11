@@ -1,5 +1,9 @@
+Уведомления 
+
 ```
-$app->getMessages()->addNotice($text)
-$app->getMessages()->addWarning($text)
-$app->getMessages()->addError($text)
+<?php
+// from controller
+$this->getMessages()->addNotice($text)
+$this->getMessages()->addWarning($text)
+$this->getMessages()->addError($text)
 ```
