@@ -6,6 +6,7 @@
 ## Настройки
 
 ```
+<?php
 "view" => array(
     "path" => PATH_APPLICATION .'/layout',
     "template" => 'index.phtml',
@@ -22,6 +23,7 @@
 В контроллере получаем переменную $view и используем свойства объекта как переменные:
 
 ```
+<?php
 return
 /**
  * @var Bluz\View $view
@@ -43,6 +45,7 @@ function() use ($view) {
 Назначаем переменную в layout:
 
 ```
+<?php
 return
 /**
  * @var Bluz\View $view
@@ -56,6 +59,7 @@ function() use ($app) {
 Отключаем вывод из контроллера:
 
 ```
+<?php
 return
 function() use () {
     return false;
@@ -65,6 +69,7 @@ function() use () {
 Отключаем layout:
 
 ```
+<?php
 return
 function() use ($app) {
     $app->useLayout(false);
@@ -74,6 +79,7 @@ function() use ($app) {
 Подменяем вывод контроллера на любую callable структуру:
 
 ```
+<?php
 return
 function() use ($view) {
     $url = $view->url('index', 'test', array('id'=>1));
