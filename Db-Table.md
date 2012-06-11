@@ -12,20 +12,20 @@ class Table extends \Bluz\Db\Table
     /**
      * @var Table
      */
-    static $_instance;
+    static $instance;
  
     /**
      * Table
      *
      * @var string
      */
-    protected $_table = 'users';
+    protected $table = 'users';
  
     /**
      * Primary key(s)
      * @var array
      */
-    protected $_primary = array('id');
+    protected $primary = array('id');
  
 }
 ```
@@ -33,14 +33,14 @@ class Table extends \Bluz\Db\Table
 По умолчанию, запрос к БД для вытаскивания сущностей имеет следующий вид:
 
 ```
-SELECT * FROM $this->_table
+SELECT * FROM $this->table
 ```
 
-Его можно изменить переопределив _select:
+Его можно изменить переопределив select:
 
 ```
 <?php
-    protected $_select = "
+    protected $select = "
     select
           users.*
         , g.name AS __groups_name
