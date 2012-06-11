@@ -8,7 +8,8 @@
 
 ```
 <?php
-$Request = $app->getRequest();
+// get request from application
+$Request = $this->getRequest();
  
 $Request->setParam($key, $value);
 $Request->getParam($key, $default);
