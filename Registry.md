@@ -5,11 +5,12 @@
 Нет
 
 ## Использование
+Код для контроллера
 ```
 <?php
 // create key/value
-$app->getRegistry()->key = value;
+$this->getRegistry()->key = value;
  
 // get value from registry
-echo $app->getRegistry()->key;
+echo $this->getRegistry()->key;
 ```
