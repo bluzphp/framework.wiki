@@ -110,9 +110,3 @@ try {
 
 * useLayout($flag) - вкл/выкл лейаут
 * useJson($flag) - вкл/выкл вывод в формате JSON (все данные из view будут закинуты в JSON)
-
-Уведомления:
-
-* addNotice($text)
-* addWarning($text)
-* addError($text)
