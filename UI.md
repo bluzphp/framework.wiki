@@ -36,9 +36,9 @@
 ```
 <?php
 /* @var Application $app */
-$app->addNotice('Notice Text');
-$app->addSuccess('Success Text');
-$app->addError('Error Text');
+$this->getMessages()->addNotice('Notice Text');
+$this->getMessages()->addSuccess('Success Text');
+$this->getMessages()->addError('Error Text');
 ```
 
 Либо совместить это с вызовом callback функции:
