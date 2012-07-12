@@ -17,7 +17,7 @@
 ```
 
 ## Использование
-Читаем документацию по Memcached, ну а так есть небольшой довесок в виде функции getData:
+Читаем документацию по [Memcached][1], ну а так есть небольшой довесок в виде функции getData:
 
 ```
 <?php
@@ -35,3 +35,5 @@ $userRow = $cache->getData('UserID:'.$id, function() use ($id) {
      return Users\Table::getInstance()->findRow($id);
 }, 30);
 ```
+
+[1]: http://php.net/manual/en/book.memcached.php
