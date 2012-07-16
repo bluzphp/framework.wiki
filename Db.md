@@ -3,6 +3,7 @@
 
 ## Настройка
 ```
+// configuration example
 <?php
 "db" => array(
     "connect" => array(
@@ -64,4 +65,21 @@ $db->insert('some_table', array('col1'=>'foo', 'col2'=>'bar'));
 $db->update('some_table', array('col1'=>'bar', 'col2'=>'foo'), array('id'=>1));
 // delete
 $db->delete('some_table', array('id'=>1));
+```
+
+### Транзакции
+
+```
+<?php
+// controller code
+if ($this->getDb()->transaction(function() use ($acl) {
+    /**
+     * @var \Bluz\Application $this
+     */
+    $this->getDb()->delete('acl_privileges');
+})) {
+    $this->getMessages()->addSuccess('All data was saved');
+} else {
+    $this->getMessages()->addError('Internal server error');
+}
 ```
