@@ -72,7 +72,7 @@ $db->delete('some_table', array('id'=>1));
 ```
 <?php
 // controller code
-if ($this->getDb()->transaction(function() use ($acl) {
+if ($this->getDb()->transaction(function() {
     /**
      * @var \Bluz\Application $this
      */
