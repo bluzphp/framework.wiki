@@ -92,5 +92,35 @@ function($id) use () {
  
 };
 ```
+## Возвращаем данные
+Если ваш контроллер вернёт `false`, то таким образом вы отключите использование шаблонизатора:
 
+```
+<?php
+function() use () {
+    // do something
+    return false;
+};
+```
+
+Если ваш контроллер вернёт анонимную функцию, то она будет вызвана взамен использования шаблонизатора:
+
+```
+<?php
+function() use () {
+    // do something
+    return function() {
+        echo 'foo';
+    };
+};
+```
+Если ваш контроллер вернёт массив данных, то система посчитает, что надо вывести данные в JSON формате:
+
+```
+<?php
+function() use () {
+    // do something
+    return ['foo' => 'bar'];
+};
+```
 [1]: https://github.com/AntonShevchuk/Bluz/wiki/Application/
