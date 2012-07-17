@@ -108,5 +108,6 @@ try {
 
 Методы для работы с выводом:
 
-* useLayout($flag) - вкл/выкл лейаут
-* useJson($flag) - вкл/выкл вывод в формате JSON (все данные из view будут закинуты в JSON)
+* useLayout($flag) - вкл/выкл Layout
+* useView($flag) - вкл/выкл View
+* useJson($flag) - вкл/выкл вывод в формате JSON (все данные из View будут закинуты в JSON)
