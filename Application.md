@@ -111,3 +111,9 @@ try {
 * useLayout($flag) - вкл/выкл Layout
 * useView($flag) - вкл/выкл View
 * useJson($flag) - вкл/выкл вывод в формате JSON (все данные из View будут закинуты в JSON)
+
+Application helpers:
+
+* reload() - релоад текущей страницы - применяется для предотвращения сообщения о повторной отправки данных посредством POST, а так же для AJAX запросов
+* redirect($url) - редирект на заданный URL - работает как для обычных, так и для AJAX запросов
+* redirectTo($module, $controller, $params) - редирект на заданный контроллер
