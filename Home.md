@@ -21,7 +21,8 @@
 * [Crud](/AntonShevchuk/Bluz/wiki/Crud) - должен быть действительно удобным, правильный CRUD экономит уйму времени
 * [Grid](/AntonShevchuk/Bluz/wiki/Grid) - тесная интеграция с CRUD
 * Продумать [Translate](/AntonShevchuk/Bluz/wiki/Translate)- интерфейс думаю переводить gettext'ом, контент пока не трогаем.
-* [EventManager ](/AntonShevchuk/Bluz/wiki/EventManager )- просмотреть где и какие события бросать
+* [EventManager](/AntonShevchuk/Bluz/wiki/EventManager )- просмотреть где и какие события бросать
+* Добавить datepicker - http://www.eyecon.ro/bootstrap-datepicker/
 
 ### Просмотреть реализацию
 * Чутка надо допилить замыкание контроллеров, необходимо добавить кеширование для анонимных функций внутри приложения, для виджетов это в обязательном порядке, для контроллеров "на подумать"
