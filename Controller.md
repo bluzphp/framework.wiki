@@ -84,6 +84,7 @@ function() use ($bootstrap, $request, $view) {
 
 ```
 <?php
+return
 /**
  * @param integer $id
  * @cache 5
@@ -97,6 +98,7 @@ function($id) use () {
 
 ```
 <?php
+return
 function() use () {
     // do something
     return false;
@@ -107,6 +109,7 @@ function() use () {
 
 ```
 <?php
+return
 function() use () {
     // do something
     return function() {
@@ -118,6 +121,7 @@ function() use () {
 
 ```
 <?php
+return
 function() use () {
     // do something
     return ['foo' => 'bar'];
