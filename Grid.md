@@ -16,6 +16,7 @@ class MyGrid extended Grid {
          $adapter = new Grid\Adapter\Table();
          $adapter->setTable(new Table());
          $this->setAdapter($adapter);
+         $this->setAllowOrders('id', 'name', 'email')
     }
 }
 
