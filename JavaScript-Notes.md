@@ -12,3 +12,7 @@
 * ссылка с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
 * форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL
 
+```
+<a href="/test/some/" class="ajax">Click Me!</a>
+<a href="/test/some-delete/" class="ajax danger" data-id="42" title="Are you sure?">Click Me!</a>
+```
