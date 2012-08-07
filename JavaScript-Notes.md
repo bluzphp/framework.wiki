@@ -8,11 +8,12 @@
 В довесок к Twiter Boostrap в системе есть еще пару хаков:
 
 * ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest, в довесок к URL будут собраны все данные из data (т.е. `data-id="2"` эквивалентно `?id=2`)
-* ссылка с классом danger запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться title атрибут, можно совмещать с классом `ajax`
+* ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться title атрибут, можно совмещать с классом `ajax`
 * ссылка с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
 * форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL
 
 ```
 <a href="/test/some/" class="ajax">Click Me!</a>
-<a href="/test/some-delete/" class="ajax danger" data-id="42" title="Are you sure?">Click Me!</a>
+<a href="/test/some-delete/" class="ajax confirm" data-id="42" title="Are you sure?">Click Me!</a>
+<a href="/test/some-dialog/" class="dialog">Click Me!</a>
 ```
