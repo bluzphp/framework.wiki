@@ -38,3 +38,34 @@ $grid
      // pager
      ->setPage(2)
 ```
+
+Предположение о view
+
+```
+<?=$grid->getFilterSet()?>
+<table>
+  <thead>
+     <tr>
+       <th><?=$grid->getColumnOrder('login')?></th>
+       <th><?=$grid->getColumnOrder('email')?></th>
+     </tr>
+     <tr>
+       <th><?=$grid->getColumnFilter('login')?></th>
+       <th><?=$grid->getColumnFilter('email')?></th>
+     </tr>
+  </thead>
+  <tbody>
+     <?php foreach($grid->data() as $row): ?>
+     <tr>
+       <td><?=$row->login?></td>
+       <td><?=$row->email?></td>
+     </tr>
+     <?php endforeach;?>
+  </tbody>
+  <tfoot>
+     <tr>
+       <td colspan="2"><?=$grid->pagination()?></td>
+     </tr>
+  </tfoot>
+</table>
+```
