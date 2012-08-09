@@ -31,6 +31,9 @@ class MyGrid extended Grid {
 }
 
 $grid = new MyGrid();
+// automatic process request
+$grid->processRequest($request);
+// manual processing
 $grid
      // setup orders
      ->addOrder('id', Grid::ORDER_ASC)
@@ -47,6 +50,7 @@ $grid
 
      // pager
      ->setPage(2)
+
 ```
 
 Предположение о view
@@ -59,10 +63,12 @@ $grid
      <tr>
        <th><?=$grid->getColumnOrder('login')?></th>
        <th><?=$grid->getColumnOrder('email')?></th>
+       <th>Status</th>
      </tr>
      <tr>
        <th><?=$grid->getColumnFilter('login')?></th>
        <th><?=$grid->getColumnFilter('email')?></th>
+       <th><?=$grid->getColumnFilter('status', ['active','blocked'])?></th>
      </tr>
   </thead>
   <tbody>
