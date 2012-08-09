@@ -13,10 +13,20 @@ Grid - просто табличка, с сортировкой, постран�
 <?php
 class MyGrid extended Grid {
     public function init() {
+         // Table
          $adapter = new Grid\Adapter\Table();
-         $adapter->setTable(new Table());
+         $adapter->setSource(new Users\Table());
+         // SQL
+         $adapter = new Grid\Adapter\Sql();
+         $adapter->setSource("SELECT * FROM users");
+         // Array
+         $adapter = new Grid\Adapter\Array();
+         $adapter->setSource([['id'=>1, 'name'=>'Foo', 'email'=>'a@bc.com', 'status'=>'active'],
+                              ['id'=>2, 'name'=>'Bar', 'email'=>'d@ef.com', 'status'=>'active']]);
+
          $this->setAdapter($adapter);
-         $this->setAllowOrders('id', 'name', 'email')
+         $this->setAllowOrders('id', 'name', 'email');
+         $this->setAllowFilters('status');
     }
 }
 
@@ -42,7 +52,8 @@ $grid
 Предположение о view
 
 ```
-<?=$grid->getFilterSet()?>
+<?=$grid->getFiltersInput()?>
+<?=$grid->getSearchInput()?>
 <table>
   <thead>
      <tr>
@@ -64,7 +75,11 @@ $grid
   </tbody>
   <tfoot>
      <tr>
-       <td colspan="2"><?=$grid->pagination()?></td>
+       <td colspan="2">
+         <?=$grid->pagination()?>
+         <?=$grid->totalRows()?>
+         <?=$grid->totalPages()?>
+       </td>
      </tr>
   </tfoot>
 </table>
