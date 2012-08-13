@@ -4,3 +4,96 @@ CRUD - create/update/delete наших сущностей, должен быть
 ## Настройки
 
 ## Использование
+
+Предположение о использовании:
+
+```
+<?php 
+class MyCrud extends \Bluz\Crud {
+
+  protected $data;
+  protected $errors;
+
+  function processRequest(\Bluz\Request $request)
+  {
+    // get data from request
+    $this->data = $request->getParam('data');
+
+    // switch by method
+    switch ($request->method) {
+      case 'post':
+        $this->create();
+        break;
+      case 'put':
+        $this->update();
+        break;
+      case 'delete':
+        $this->delete();
+        break;
+      case 'get':
+      default:
+        $this->get();
+        break;
+    }
+
+  }
+
+  function validate()
+  {
+    // validate entity
+    // ...
+    if (sizeof($this->errors)) {
+      throw new \Bluz\Crud\ValidateException('Validation error, please check errors stack');
+    }
+  }
+
+  function create()
+  {
+     $this->validate();
+     $row = $this->createRow();
+     $row->setFromArray($this->data);
+     return $row->save();
+  }
+
+  function update()
+  {
+     $this->validate();
+     $primary = array_flip($this->getTable()->getPrimaryKey());
+
+     $array = array_intersect_key($this->toArray(), $primary);
+     $row = $this->getTable()->find($array);
+     
+     $row->setFromArray($this->data);
+     return $row->save();
+  }
+
+  function delete()
+  {
+     $this->validate();
+     $primary = array_flip($this->getTable()->getPrimaryKey());
+
+     $array = array_intersect_key($this->toArray(), $primary);
+     $row = $this->getTable()->find($array);     
+     return $row->delete();
+  }
+}
+```
+
+Код контроллера будет элементарен:
+
+```
+<?php
+return 
+function () use ($request, $view) {
+  $crud = new MyCrud();
+  try {
+    // automatic process request
+    $crud->processRequest($request);
+    $this->getMessages()->addSuccess("All Ok");
+    $this->reload();
+  } catch (Exception $e) {
+    $this->getMessages()->addError("Please fix all errors");
+    $view->errors = $crud->getErrors();
+  }
+}
+```
