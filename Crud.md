@@ -47,6 +47,15 @@ class MyCrud extends \Bluz\Crud {
     }
   }
 
+  function get()
+  {
+     $primary = array_flip($this->getTable()->getPrimaryKey());
+
+     $array = array_intersect_key($this->toArray(), $primary);
+     $row = $this->getTable()->find($array);
+     return $row;
+  }
+
   function create()
   {
      $this->validate();
@@ -88,7 +97,7 @@ function () use ($request, $view) {
   $crud = new MyCrud();
   try {
     // automatic process request
-    $crud->processRequest($request);
+    $view->result = $crud->processRequest($request);
     $this->getMessages()->addSuccess("All Ok");
     $this->reload();
   } catch (Exception $e) {
