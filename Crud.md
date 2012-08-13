@@ -97,9 +97,18 @@ function () use ($request, $view) {
   $crud = new MyCrud();
   try {
     // automatic process request
-    $view->result = $crud->processRequest($request);
-    $this->getMessages()->addSuccess("All Ok");
-    $this->reload();
+    $result = $crud->processRequest($request);
+    if (is_object($result)) {
+      // return get request
+      $view->result = $result;
+      // display create/edit form or plain view
+      
+    } elseif ($view->result) {
+      $this->getMessages()->addSuccess("All Ok");
+      $this->reload();
+    } else {
+      throw new Exception("Internal server error", 503);
+    }
   } catch (Exception $e) {
     $this->getMessages()->addError("Please fix all errors");
     $view->errors = $crud->getErrors();
