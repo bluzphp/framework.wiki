@@ -8,6 +8,23 @@ Grid - просто табличка, с сортировкой, постран�
 
 ## Использование
 
+Про построение URL:
+
+```
+// example of request url
+http://domain.com/pages/grid/
+http://domain.com/pages/grid/page/2/
+http://domain.com/pages/grid/page/2/order-alias/desc/
+http://domain.com/pages/grid/page/2/order-created/desc/order-alias/asc/
+
+// with prefix for support more than one grid on page
+http://domain.com/users/grid/users-page/2/users-order-created/desc/
+http://domain.com/users/grid/users-page/2/users-filter-status/active/
+
+// hash support
+http://domain.com/pages/grid/#/page/2/order-created/desc/order-alias/asc/
+```
+
 Пока лишь предположение:
 ```
 <?php
