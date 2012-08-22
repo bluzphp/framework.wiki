@@ -17,3 +17,7 @@
 <a href="/test/some-delete/" class="ajax confirm" data-id="42" title="Are you sure?">Click Me!</a>
 <a href="/test/some-dialog/" class="dialog">Click Me!</a>
 ```
+
+## Размышления
+Все ajax запросы отправляются посредством POST, необходимо добавить обработку data параметра data-ajax-method.
+Так же надо бы предусмотреть удобное добавление кастомного обработчика ответа сервера, опять идём к data - data-ajax-callback
