@@ -49,8 +49,8 @@ function() use ($view) {
 Далее должна быть регистрация хэлперов в JavaScript:
 
 ```
-$.helper('ajax', { 'click': function(element){/*click logic*/} } );
-$.helper('confirm', { 'click': function(element){/*click logic*/} } );
+$.helper.register('ajax', { 'click': function(element){/*click logic*/} } );
+$.helper.register('confirm', { 'click': function(element){/*click logic*/} } );
 ```
 
 И собственно инициализация обработчика:
@@ -60,10 +60,12 @@ $(body).on('click.bluz.helper', '[data-bluz-helper]', function(){
     var helpers = $(this).data('bluz-helper').split(' ');
     var chain = null;
     for (helperName in helpers) {
-        if (isRegisteredHelper(helperName )) {
-            var helper = getHelper(helperName);
+        if ($.helper.isRegistered(helperName )) {
+            var helper = $.helper.get(helperName);
+            if (helper.click) {
                 chain = helper.click(this, chain); // or use apply?
                 if (false === chain) return;
+            }
         }
     }
 });
