@@ -1,25 +1,26 @@
 ## Описание
 
-Шаблонизатор с нативным синтаксисом PHP, схож с Zend_View
+Двухуровневый шаблонизатор с нативным синтаксисом PHP, схож с Zend_View + Zend_Layout.
 
 
 ## Настройки
 
 ```
-"view" => array(
-    "path" => PATH_APPLICATION .'/layout',
+"layout" => array(
+    "path" => PATH_APPLICATION .'/layouts',
     "template" => 'index.phtml',
-    "cache" => true,
-    "cachePath" => PATH_DATA .'/cache',
     "data" => array(
-        "title" => "SLF: PHP 5.3 Examples",
-    )
-)
+        "title" => "Bluz Framework",
+    ),
+    "helpersPath" => PATH_APPLICATION .'/layouts/helpers',
+    "helpers" => array(),
+),
+"view" => array(),
 ```
 
 ## Использование
 
-В контроллере получаем переменную $view и используем свойства объекта как переменные:
+В контроллере получаем переменную `$view` и используем свойства объекта как переменные:
 
 ```
 return
@@ -40,7 +41,7 @@ function() use ($view) {
 <h2><?=$this->title?></h2>
 ```
 
-Назначаем переменную в layout:
+Назначаем переменную в `layout`:
 
 ```
 return
@@ -53,7 +54,7 @@ function() use ($app) {
 };
 ```
 
-Отключаем вывод из контроллера:
+Отключаем вывод из контроллера (отключаем и `view` и `layout`):
 
 ```
 return
@@ -62,7 +63,16 @@ function() use () {
 };
 ```
 
-Отключаем layout:
+Отключаем `view` (может понадобиться для backbone.js):
+
+```
+return
+function() use () {
+    return function(){};
+};
+```
+
+Отключаем `layout`:
 
 ```
 return
@@ -71,23 +81,53 @@ function() use ($app) {
 };
 ```
 
-Подменяем вывод контроллера на любую callable структуру:
+Подменяем вывод контроллера на любую callable структуру, которая будет вызвана перед отображением layout'а:
 
 ```
 return
-function() use ($view) {
-    $url = $view->url('index', 'test', array('id'=>1));
+function() {
     return function() use ($url) {
-        echo "<a href='$url'>User #1</a>";
+        $this->getSession()->pageViews++;
     };
 };
 ```
 
 ## Методы
 
-* url($module, $controller, $params) - аналогично Zend_Vie::action()
-* baseUrl($file) - аналогично Zend_View
 * setPath($path) - путь к шаблонам
 * setTemplate($file) - шаблон для рендеринга
-* cache($ttl, $keys) - указывает объекту View что данный вывод должен кешироваться по указаным ключам
 * render() - собственно метод который отвечает за вывод
+
+Отдельно остановлюсь на методе __():
+
+```
+// simple
+// equal to gettext('Message')
+__('Message');
+
+// simple replace of one argument
+// equal to sprintf(gettext('Message to %s'), 'Username')
+__('Message to %s', 'Username');
+
+// plural form + sprintf
+// equal to sprintf(ngettext('%d comment', '%d comments', 4), 4)
+__('%d comment', '%d comments', 4)
+
+// plural form + sprintf
+// equal to sprintf(ngettext('%d comment', '%d comments', 4), 4, 'Topic')
+__('%d comment to %s', '%d comments to %s', 4, 'Topic')
+```
+
+## Помощники вида
+
+* ahref(\string $text, \string $href, array $attributes = [])
+* baseUrl(\string $file)
+* breadCrumbs(array $data = [])
+* dispatch($module, $controller, $params = array())
+* link(string $src = null, string $rel = 'stylesheet')
+* partial($__template, $__params = array())
+* partialLoop($template, $data = [], $params = [])
+* script(string $src = null)
+* title(string $title = null, $position = 'replace', $separator = ' :: ')
+* url(string $module, string $controller, array $params = [], boolean $checkAccess = false)
+* widget($module, $widget, $params = [])
