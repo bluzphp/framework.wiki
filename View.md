@@ -6,6 +6,7 @@
 ## Настройки
 
 ```
+<?php
 "layout" => array(
     "path" => PATH_APPLICATION .'/layouts',
     "template" => 'index.phtml',
@@ -23,6 +24,7 @@
 В контроллере получаем переменную `$view` и используем свойства объекта как переменные:
 
 ```
+<?php
 return
 /**
  * @var Bluz\View $view
@@ -44,6 +46,7 @@ function() use ($view) {
 Назначаем переменную в `layout`:
 
 ```
+<?php
 return
 /**
  * @var Bluz\View $view
@@ -57,6 +60,7 @@ function() use ($app) {
 Отключаем вывод из контроллера (отключаем и `view` и `layout`):
 
 ```
+<?php
 return
 function() use () {
     return false;
@@ -66,6 +70,7 @@ function() use () {
 Отключаем `view` (может понадобиться для backbone.js):
 
 ```
+<?php
 return
 function() use () {
     return function(){};
@@ -75,6 +80,7 @@ function() use () {
 Отключаем `layout`:
 
 ```
+<?php
 return
 function() use ($app) {
     $app->useLayout(false);
@@ -84,6 +90,7 @@ function() use ($app) {
 Подменяем вывод контроллера на любую callable структуру, которая будет вызвана перед отображением layout'а:
 
 ```
+<?php
 return
 function() {
     return function() use ($url) {
@@ -120,14 +127,14 @@ __('%d comment to %s', '%d comments to %s', 4, 'Topic')
 
 ## Помощники вида
 
-* ahref(\string $text, \string $href, array $attributes = [])
-* baseUrl(\string $file)
-* breadCrumbs(array $data = [])
-* dispatch($module, $controller, $params = array())
-* link(string $src = null, string $rel = 'stylesheet')
-* partial($__template, $__params = array())
-* partialLoop($template, $data = [], $params = [])
-* script(string $src = null)
-* title(string $title = null, $position = 'replace', $separator = ' :: ')
-* url(string $module, string $controller, array $params = [], boolean $checkAccess = false)
-* widget($module, $widget, $params = [])
+* `ahref(\string $text, \string $href, array $attributes = [])`
+* `baseUrl(\string $file)`
+* `breadCrumbs(array $data = [])`
+* `dispatch($module, $controller, $params = array())`
+* `link(string $src = null, string $rel = 'stylesheet')`
+* `partial($__template, $__params = array())`
+* `partialLoop($template, $data = [], $params = [])`
+* `script(string $src = null)`
+* `title(string $title = null, $position = 'replace', $separator = ' :: ')`
+* `url(string $module, string $controller, array $params = [], boolean $checkAccess = false)`
+* `widget($module, $widget, $params = [])`
