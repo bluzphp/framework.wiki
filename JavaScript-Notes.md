@@ -21,3 +21,33 @@
 ## Размышления
 Все ajax запросы отправляются посредством POST, необходимо добавить обработку data параметра `data-ajax-method`.
 Так же надо бы предусмотреть удобное добавление кастомного обработчика ответа сервера, опять идём к `data - data-ajax-callback`
+Ещё есть мысль перевесить управление с классов на `data-spy` (по аналогии с Twitter Bootstrap)? Но тут я вижу сразу два недостатка, которые есть в самом TB:
+сейчас в бутстрапе лишь scroll и affix
+* обработчики вешаются независимо на data-spy[scroll] и data-spy[affix]
+* нет возможности использовать их одновременно для одного элемента
+
+Думаю было бы правильно, чтобы был следующий функционал, начну с HTML:
+
+```
+<div data-helper="ajax confirm"></div>
+```
+
+Далее должна быть регистрация хэлперов в JavaScript:
+
+```
+$.helper('ajax', { 'click': function(element){/*click logic*/} } );
+```
+
+И собственно инициализация обработчика:
+
+```
+$(body).on('click.helper', '[data-helper]', function(){
+    var helpers = $(this).data('helper').split(' ');
+    for (helperName in helpers) {
+        if (isRegisteredHelper(helperName )) {
+            var helper = getHelper(helperName);
+                helper.click(this);
+        }
+    }
+});
+```
