@@ -7,26 +7,29 @@
 ## Использование
 В довесок к Twiter Boostrap в системе есть еще пару хаков:
 
-* ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest, в довесок к URL будут собраны все данные из data (т.е. `data-id="2"` эквивалентно `?id=2`)
+* ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest, в довесок к URL будут собраны все данные из `data` (т.е. `data-id="2"` эквивалентно `?id=2`)
 * ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться title атрибут, можно совмещать с классом `ajax`
 * ссылка с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
 * форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL
 
 ```
-<a href="/test/some/" class="ajax">Click Me!</a>
-<a href="/test/some-delete/" class="ajax confirm" data-id="42" title="Are you sure?">Click Me!</a>
-<a href="/test/some-dialog/" class="dialog">Click Me!</a>
+<a href="/get" class="ajax">Click Me!</a>
+<a href="/dialog" class="dialog">Click Me!</a>
+<a href="/delete" class="confirm" data-id="42" title="Are you sure?">Click Me!</a>
+<a href="/delete" class="ajax confirm" data-id="42">Click Me!</a>
+<form action="/save/" class="ajax">
+   ...
+</form>
 ```
 
 ## Размышления
-Все ajax запросы отправляются посредством POST, необходимо добавить обработку data параметра `data-ajax-method`.
-Так же надо бы предусмотреть удобное добавление кастомного обработчика ответа сервера, опять идём к `data - data-ajax-callback`
-Ещё есть мысль перевесить управление с классов на `data-spy` (по аналогии с Twitter Bootstrap)? Но тут я вижу сразу два недостатка, которые есть в самом TB:
-сейчас в бутстрапе лишь scroll и affix
+Все ajax запросы отправляются посредством POST, необходимо добавить обработку `data` параметра `data-ajax-method`.
+Так же надо бы предусмотреть удобное добавление кастомного обработчика ответа сервера, опять идём к `data` - `data-ajax-callback`
+Ещё есть мысль перевесить управление с классов на `data-spy` (по аналогии с Twitter Bootstrap)? Но тут я вижу сразу два недостатка, которые есть в самом Bootstrap:
 * обработчики вешаются независимо на data-spy[scroll] и data-spy[affix]
 * нет возможности использовать их одновременно для одного элемента
 
-Думаю было бы правильно, чтобы был следующий функционал, начну с HTML:
+Думаю было бы правильно, чтобы был следующий функционал (где-то должен быть уже реализован, нутром чую), начну с HTML:
 
 ```
 <div data-helper="ajax confirm"></div>
@@ -36,6 +39,7 @@
 
 ```
 $.helper('ajax', { 'click': function(element){/*click logic*/} } );
+$.helper('confirm', { 'click': function(element){/*click logic*/} } );
 ```
 
 И собственно инициализация обработчика:
