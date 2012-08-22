@@ -56,12 +56,14 @@ $.helper('confirm', { 'click': function(element){/*click logic*/} } );
 И собственно инициализация обработчика:
 
 ```
-$(body).on('click.helper', '[data-helper]', function(){
-    var helpers = $(this).data('helper').split(' ');
+$(body).on('click.bluz.helper', '[data-bluz-helper]', function(){
+    var helpers = $(this).data('bluz-helper').split(' ');
+    var chain = null;
     for (helperName in helpers) {
         if (isRegisteredHelper(helperName )) {
             var helper = getHelper(helperName);
-                helper.click(this);
+                chain = helper.click(this, chain); // or use apply?
+                if (false === chain) return;
         }
     }
 });
