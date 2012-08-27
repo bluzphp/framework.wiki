@@ -46,28 +46,14 @@ class MyGrid extended Grid {
          $this->setAllowFilters('status');
     }
 }
+```
 
-$grid = new MyGrid();
-// automatic process request
-$grid->processRequest($request);
-// manual processing
-$grid
-     // setup orders
-     ->addOrder('id', Grid::ORDER_ASC)
-     // or replace all orders
-     ->setOrders(['id'=>Grid::ORDER_ASC, 'name'=>Grid::ORDER_DESC])
-
-     // filters
-     ->addFilter('status', 'active', Grid::EQUAL)
-     ->addFilter('role', USER, Grid::GT)
-     ->addFilter('added', gmdate('Y-m-d H:i:s'), Grid::LT)
-
-     // search
-     ->setSearch('name', 'Admin')
-
-     // pager
-     ->setPage(2)
-
+```
+<?php 
+return
+function () use ($view) {
+    $view->grid = new MyGrid();
+}
 ```
 
 Предположение о view
