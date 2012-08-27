@@ -9,7 +9,8 @@
 
 * ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest, в довесок к URL будут собраны все данные из `data` (т.е. `data-id="2"` эквивалентно `?id=2`)
 * ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут, можно совмещать с классом `ajax`
-* ссылка с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
+* элемент с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
+* элемент с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-source`  в элемент по селектору указанному в атрибуте `data-target`
 * форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL
 
 ```
@@ -17,6 +18,7 @@
 <a href="/dialog" class="dialog">Click Me!</a>
 <a href="/delete" class="confirm" data-id="42" data-confirm="Are you sure?">Click Me!</a>
 <a href="/delete" class="ajax confirm" data-id="42">Click Me!</a>
+<div data-source="/get/five" data-target="#load"></div>
 <form action="/save/" class="ajax">
    ...
 </form>
