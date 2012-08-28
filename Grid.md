@@ -40,8 +40,12 @@ class MyGrid extended Grid {
          $adapter = new Grid\Adapter\Array();
          $adapter->setSource([['id'=>1, 'name'=>'Foo', 'email'=>'a@bc.com', 'status'=>'active'],
                               ['id'=>2, 'name'=>'Bar', 'email'=>'d@ef.com', 'status'=>'active']]);
-
+         
          $this->setAdapter($adapter);
+
+         // or autodetect source type
+         $this->setSource("SELECT * FROM users");
+         
          $this->setAllowOrders('id', 'name', 'email');
          $this->setAllowFilters('status');
     }
@@ -59,19 +63,19 @@ function () use ($view) {
 Предположение о view
 
 ```
-<?=$grid->getFiltersInput()?>
-<?=$grid->getSearchInput()?>
+<?=$grid->filtersInput()?>
+<?=$grid->searchInput()?>
 <table>
   <thead>
      <tr>
-       <th><?=$grid->getColumnOrder('login')?></th>
-       <th><?=$grid->getColumnOrder('email')?></th>
+       <th><a href="<?=$grid->urlForOrder('login')?>">Login</a></th>
+       <th><a href="<?=$grid->urlForOrder('email')?>">Email</a></th>
        <th>Status</th>
      </tr>
      <tr>
-       <th><?=$grid->getColumnFilter('login')?></th>
-       <th><?=$grid->getColumnFilter('email')?></th>
-       <th><?=$grid->getColumnFilter('status', ['active','blocked'])?></th>
+       <th><?=$grid->columnFilter('login')?></th>
+       <th><?=$grid->columnFilter('email')?></th>
+       <th><?=$grid->columnFilter('status', ['active','blocked'])?></th>
      </tr>
   </thead>
   <tbody>
@@ -86,6 +90,7 @@ function () use ($view) {
      <tr>
        <td colspan="2">
          <?=$grid->pagination()?>
+
          <?=$grid->totalRows()?>
          <?=$grid->totalPages()?>
        </td>
