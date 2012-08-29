@@ -98,13 +98,23 @@ try {
 
 * getAcl
 * getAuth
+* getCache
+* getConfig
+* getDb
+* getEventManager
+* getMessages
 * getLayout
 * getLoader
-* getCache
-* getDb
+* getRegistry
 * getRequest
+* getRcl
 * getRouter
 * getSession
+
+Ещё методы:
+* getConfigData($section, $subsection) - возвращает конфигурацию системы, можно указать конкретный узел
+* hasMessage - проверяет был ли инициализирован пакет Messages
+* log($message) - системное логирование
 
 Методы для работы с выводом:
 
