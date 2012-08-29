@@ -24,19 +24,60 @@
 </form>
 ```
 
-Со стороны сервера всё просто:
+Со стороны сервера передача данных не требует от нас чего-либо экстраординарного:
 
 ```
 <?php
 return
 function() use ($view) {
-    $this->getMessages()->addSuccess('Success Text');
     $view->test = 123;
 }
 ```
 
-Так же есть возможность указать каким образом будут отправлены данные на сервер (имеется ввиду HTTP метод передачи):
+Как и при работе с обычными контроллерами, мы можем использовать пакет Messages:
 
+```
+<?php
+return
+function() use ($view) {
+    $this->getMessages()->addNotice('Notice Text');
+    $this->getMessages()->addSuccess('Success Text');
+    $this->getMessages()->addError('Error Text');
+}
+```
+
+Есть так же отслеживание ключевого слова `callback`, что позволяет выполнять какие-либо функции уже на стороне браузера:
+
+```
+<?php
+return
+function() use ($view) {
+    /** @var View $view */
+    $view->callback = 'callback_function_name'; // call custom function
+}
+```
+
+Или даже перезагрузить текущую страницу:
+
+```
+<?php
+return
+function() {
+    $this->reload():
+}
+```
+
+Или отправить куда-нибудь:
+
+```
+<?php
+return
+function() {
+    $this->redirect("http://google.com"):
+}
+```
+
+Так же есть возможность указать каким образом будут отправлены данные на сервер (имеется ввиду HTTP метод передачи):
 
 ```
 <a href="/delete" class="ajax confirm" data-id="42" data-method="DELETE" title="Are you sure?">Click Me!</a>
