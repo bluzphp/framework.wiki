@@ -1,6 +1,6 @@
 ## HTML
 
-Для построения интерфейса используем Twitter Bootstrap - http://twitter.github.com/bootstrap/ + jQuery UI
+Для построения интерфейса используем Twitter Bootstrap - http://twitter.github.com/bootstrap/ 
 Стараемся как можно меньше дублировать код фреймворка в нашем styles.css
 
 ## CSS
