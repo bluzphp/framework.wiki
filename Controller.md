@@ -5,12 +5,11 @@
 Нет
 
 ## Использование
-Простой контроллер
-Для создания своего контроллера (понятие action нет в Bluz) необходимо создать файл с анонимной функцией в директории модуля: 
+Для создания своего контроллера (понятие action нет в Bluz) необходимо создать файл с анонимной функцией в директории модуля `application/modules/%module%/controllers/%controller%.php`: 
 
 ```
 <?php
-// application/modules/%module%/%controller%.php
+// application/modules/%module%/controllers/%controller%.php
 // return!!!
 return
 function () {
@@ -18,7 +17,9 @@ function () {
 };
 ```
 
-Теперь создадим view: 
+> Директива `return` обязательна, ведь вызывая `include` данного файла мы должны поймать нашу анонимную функцию
+
+Теперь создадим шаблон для view - `application/modules/%module%/views/%controller%.phtml`: 
 
 ```
 <!-- application/modules/%module%/views/%controller%.phtml -->
@@ -39,6 +40,7 @@ function ($id, $text) {
     echo $text;
 };
 ```
+
 Так же можем явно указать тип входных параметров используя PHPDoc:
 
 ```
@@ -55,6 +57,28 @@ function ($id, $text) {
     echo $text;
 };
 ```
+
+> Обратите внимание: блок комментариев идёт после директивы `return`
+
+## Использование пакетов приложения
+
+Вспоминаем о замыканиях и конструкции use и используем ее для работы с пакетами приложения:
+
+```
+<?php
+return
+/**
+ * @var closure $bootstrap
+ * @var Bluz\Request $request
+ * @var Bluz\View $view
+ * @return View
+ */
+function() use ($bootstrap, $request, $view) {
+ 
+};
+```
+
+Используем только то, что нам надо, хотя практически все из перечисленного можно получить из объекта `$this`, что по сути есть [Application][1] (спасибо PHP 5.4 за эту возможность)
 
 ## Использование bootstrap.php
 
@@ -82,6 +106,7 @@ function() use ($bootstrap, $view) {
 ```
 
 Одно из возможных применений данной функции - манипуляции над Layout'ом:
+
 ```
 <?php
 return
@@ -89,7 +114,9 @@ function ()  {
     $this->getLayout()->title("Test", \Bluz\View\View::POS_APPEND);
 };
 ```
+
 Вызов в контроллере:
+
 ```
 <?php
 return
@@ -97,26 +124,6 @@ function() use ($bootstrap) {
     $bootstrap();
 };
 ```
-
-## Использование пакетов приложения
-
-Вспоминаем о замыканиях и конструкции use и используем ее для работы с пакетами приложения:
-
-```
-<?php
-return
-/**
- * @var closure $bootstrap
- * @var Bluz\Request $request
- * @var Bluz\View $view
- * @return View
- */
-function() use ($bootstrap, $request, $view) {
- 
-};
-```
-
-Используем только то, что нам надо, хотя практически все из перечисленного можно получить из объекта `$this`, что по сути есть [Application][1] (спасибо PHP 5.4 за эту возможность)
 
 ## Использование кеширования для вывода
 
@@ -140,12 +147,10 @@ function($id) use () {
 ```
 <?php
 return
-function() use () {
+function() {
     // do something
     return false;
 };
-```
-
 ```
 
 Если ваш контроллер вернёт массив данных, то система посчитает, что эти данные необходимо занести во View, или JSON, в зависимости от запроса:
@@ -153,7 +158,7 @@ function() use () {
 ```
 <?php
 return
-function() use () {
+function() {
     // do something
     return ['foo' => 'bar'];
 };
@@ -165,7 +170,7 @@ function() use () {
 ```
 <?php
 return
-function() use () {
+function() {
     return 'another.phtml';
 };
 ```
@@ -175,14 +180,18 @@ function() use () {
 ```
 <?php
 return
-function() use () {
+function() {
     // do something
     return function() {
         echo 'foo';
     };
 };
+```
+
 > Учтите, данная функция будет вызвана ДО вывода Layout'а
 
-> Данную фичу лучше всего использовать совместно с методом dispatch() в шаблонах других контроллеров, как альтернативу использования widget'ов. Ну или как контроллер для AJAX запросов.
+> Данную фичу лучше всего использовать совместно с методом `dispatch()` в шаблонах других контроллеров, как альтернативу использования widget'ов. Ну или как контроллер для AJAX запросов.
+
+> Вернув пустую функцию вы фактически отключаете `view` для данного контроллера, оставляя при этом `layout`
 
 [1]: https://github.com/AntonShevchuk/Bluz/wiki/Application/
