@@ -46,3 +46,18 @@ $res3 = $app->getEventManager()->trigger('testspace:event2', 1, array(1,2,3)); /
 * view:header
 * view:content
 * view:footer
+
+## Примеры
+### Редирект на страницу логина
+
+Отправляем всех не авторизированных пользователей на страницу логина, т.е. функционал сайта не доступен для гостя.
+
+```
+<?php
+
+$this->getEventManager()->attach('dispatch:auth', function($event) {
+    if (!$this->getAuth()->getIdentity()) {
+       $this->redirectTo('users', 'login');
+    }
+});
+```
