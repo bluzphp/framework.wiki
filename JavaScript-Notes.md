@@ -7,19 +7,31 @@
 ## Использование
 В довесок к Twiter Boostrap в системе есть еще пару хаков:
 
-* ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest, в довесок к URL будут собраны все данные из `data` (т.е. `data-id="2"` эквивалентно `?id=2`)
 * ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут, можно совмещать с классом `ajax`
-* элемент с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
-* элемент с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-source`  в элемент по селектору указанному в атрибуте `data-ajax-target`
+* ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
+  * в довесок к URL будут собраны все данные из `data` (т.е. `data-id="2"` эквивалентно `?id=2`)
+  * можно указать метод доставки, используя атрибут `data-ajax-method`, по умолчанию - POST
+  * можно указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
 * форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL
+  * можно указать метод доставки используя атрибут `method`, по умолчанию - GET
+  * можно указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
+* элемент с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-source` в элемент по селектору указанному в атрибуте `data-ajax-target`
+  * можно указать метод доставки - `data-ajax-method`
+* элемент с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
+
 
 ```
-<a href="/get" class="ajax">Click Me!</a>
-<a href="/dialog" class="dialog">Click Me!</a>
-<a href="/delete" class="confirm" data-id="42" data-confirm="Are you sure?">Click Me!</a>
-<a href="/delete" class="ajax confirm" data-id="42">Click Me!</a>
-<div data-source="/get/five" data-ajax-target="#load"></div>
-<form action="/save/" class="ajax">
+<a class="ajax" href="/get">Click Me!</a>
+<a class="confirm" href="/delete" data-id="42" data-confirm="Are you sure?">Click Me!</a>
+<a class="ajax confirm" href="/delete" data-id="42">Click Me!</a>
+
+<a class="dialog" href="/dialog">Click Me!</a>
+
+<div class="load" data-source="/get/five" data-ajax-target="#load">
+   <div id="load">...</load>
+</div>
+
+<form class="ajax" action="/save/" method="post">
    ...
 </form>
 ```
