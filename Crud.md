@@ -53,12 +53,6 @@ class Crud extends \Bluz\Crud\Crud
             $this->addError('name', 'Name should contains only Latin characters');
         }
 
-        // email validator
-        $email = $this->getData('email');
-        if (empty($email)) {
-            $this->addError('email', 'Email can\'t be empty');
-        }
-
         // validate entity
         // ...
         if (sizeof($this->errors)) {
@@ -79,53 +73,7 @@ function () use ($request, $view) {
      */
     $this->useJson(true);
     $crud = new Test\Crud();
-
-    try {
-        $result = $crud->processRequest()
-            ->getResult();
-    } catch (\Bluz\Crud\CrudException $e){
-        // all "not found" errors
-        $this->getMessages()->addError($e->getMessage());
-        return;
-    } catch (\Bluz\Crud\ValidationException $e){
-        // validate errors
-        $this->getMessages()->addError("Please fix all errors");
-        $view->errors = $crud->getErrors();
-        $view->callback = 'validateForm';
-        return;
-    }
-
-    // switch statement for $crud->getMethod()
-    switch ($crud->getMethod()) {
-        case AbstractRequest::METHOD_POST:
-            // CREATE record
-            $this->getMessages()->addSuccess("Row was created");
-            $this->reload();
-            break;
-        case AbstractRequest::METHOD_PUT:
-            // UPDATE record
-            $this->getMessages()->addSuccess("Row was updated");
-            $this->reload();
-            break;
-        case AbstractRequest::METHOD_DELETE:
-            // DELETE record
-            $this->getMessages()->addSuccess("Row was deleted");
-            $this->reload();
-            break;
-        case AbstractRequest::METHOD_GET:
-        default:
-            $this->useJson(false);
-            if ($result instanceof \Bluz\Db\Row) {
-                // edit form
-                $view->row = $result;
-                $view->method = 'put';
-            } else {
-                // create form
-                $view->row = $crud->getTable()->create();
-                $view->method = 'post';
-            }
-            break;
-    }
+    return $crud->processController();
 }
 ```
 
@@ -163,22 +111,6 @@ function () use ($request, $view) {
                 <label class="control-label" for="name"><?=$this->__('Name')?></label>
                 <div class="controls">
                     <input type="text" class="input-xlarge" id="name" name="data[name]" value="<?=($row->name)?>" />
-                </div>
-            </div>
-            <div class="control-group">
-                <label class="control-label" for="email"><?=$this->__('Email')?></label>
-                <div class="controls">
-                    <input type="text" class="input-xlarge" id="email" name="data[email]" value="<?=($row->email)?>" />
-                </div>
-            </div>
-            <div class="control-group">
-                <label class="control-label" for="status"><?=$this->__('Status')?></label>
-                <div class="controls">
-                    <select id="status" name="data[status]" class="span2">
-                        <option <?=$row->status=='active'?'selected':''?>>active</option>
-                        <option <?=$row->status=='disable'?'selected':''?>>disable</option>
-                        <option <?=$row->status=='delete'?'selected':''?>>delete</option>
-                    </select>
                 </div>
             </div>
         </div>
