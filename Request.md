@@ -10,13 +10,20 @@
 <?php
 // get request from application
 $Request = $this->getRequest();
- 
+
+// module/controller
+$Request->getModule();
+$Request->getController();
+
+// params
 $Request->setParam($key, $value);
 $Request->getParam($key, $default);
 $Request->setParams($array);
  
 // return http|https
 $Request->getScheme();
+// get request method GET/POST/PUT/DELETE
+$Request->getMethod();
 // get $_GET data
 $Request->getQuery($key, $default);
 // get $_POST data
