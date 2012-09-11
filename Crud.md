@@ -48,7 +48,7 @@ class Crud extends \Bluz\Crud\Crud
         // name validator
         $name = $this->getData('name');
         if (empty($name)) {
-            $this->addError('name', 'Name can\'t be empty');
+            $this->addError('name', 'Name cant be empty');
         } elseif (!preg_match('/^[a-zA-Z .-]+$/i', $name)) {
             $this->addError('name', 'Name should contains only Latin characters');
         }
