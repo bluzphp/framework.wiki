@@ -19,7 +19,7 @@
 
 ### Компоненты
 
-* [Acl](wiki/Acl)
+* [ACL](wiki/Acl)
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache)
 * [Config] (wiki/Config)
@@ -30,6 +30,13 @@
 * [Grid](wiki/Grid)
 * [EventManager](wiki/EventManager)
 * [Layout](wiki/Layout)
+* [Messages](wiki/Messages)
+* [RCL](wiki/Rcl)
+* [Registry](wiki/Registry)
+* [Request](wiki/Request)
+* [Router](wiki/Router)
+* [Session](wiki/Session)
+* [Translate](wiki/Translate)
 * [View](wiki/View)
 
 ## Настройки
