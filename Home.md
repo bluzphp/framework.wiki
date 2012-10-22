@@ -1,7 +1,8 @@
 ## Описание
-Требует PHP 5.4+
 
-## Настройки
+### Требования
+
+Требует PHP 5.4+
 
 ### Модули
 
@@ -15,6 +16,18 @@
 * [comments](wiki/Module-Comments) - комментарии
 * [pages](wiki/Module-Pages) - статические страницы
 * [users](wiki/Module-Users) - управление пользователями
+
+### Компоненты
+
+* [Acl](wiki/Acl)
+* [Auth](wiki/Auth)
+* [Crud](wiki/Crud)
+* [Grid](wiki/Grid)
+* [EventManager](wiki/EventManager)
+* [Layout](wiki/Layout)
+* [View](wiki/View)
+
+## Настройки
 
 ## TODO TBD
 
