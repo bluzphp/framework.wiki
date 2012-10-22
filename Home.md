@@ -6,10 +6,10 @@
 ### Модули
 
 Системные:
-* [acl](Module-Acl) - раздача прав по ролям
-* [cache](Module-Cache) - просмотр статистика memcached и сброс кеша
-* [routers](Module-Routers) - просмотр таблицы роутинга
-* [tests](Module-Tests) - различные тестовые модули, подборка best practice
+* [acl](wiki/Module-Acl) - раздача прав по ролям
+* [cache](wiki/Module-Cache) - просмотр статистика memcached и сброс кеша
+* [routers](wiki/Module-Routers) - просмотр таблицы роутинга
+* [tests](wiki/Module-Tests) - различные тестовые модули, подборка best practice
 
 Функциональные:
 * [comments](Module-Comments) - комментарии
