@@ -3,8 +3,8 @@
 
 ## Настройка
 ```
-// configuration example
 <?php
+// configuration example
 "db" => array(
     "connect" => array(
         "type" => "mysql",
@@ -13,7 +13,7 @@
         "user" => "p_mvc",
         "pass" => "mvc",
     ),
-    'defaultAdapter' => true
+    "defaultAdapter" => true
 ),
 ```
 
