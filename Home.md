@@ -8,7 +8,6 @@
 Системные:
 * [acl](wiki/Module-Acl) - раздача прав по ролям
 * [cache](wiki/Module-Cache) - просмотр статистика memcached и сброс кеша
-* [routers](wiki/Module-Routers) - просмотр таблицы роутинга
 * [system](wiki/Module-System) - системные утилиты
 * [tests](wiki/Module-Tests) - различные тестовые модули, подборка best practice
 
@@ -29,7 +28,7 @@
 * Продумать [Translate](wiki/Translate)- интерфейс думаю переводить gettext'ом, контент пока не трогаем.
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
 * [Rcl](wiki/Rcl) - проверить текущий функционал и добавить модуль для быстрого управления ресурсами
-* Перенести функционал модуля routers в system
+* ~~Перенести функционал модуля routers в system~~
 * Добавить datepicker - http://www.eyecon.ro/bootstrap-datepicker/
 * Добавить colorpicker - http://www.eyecon.ro/bootstrap-colorpicker/
 
