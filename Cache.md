@@ -54,5 +54,17 @@ $userRow = $cache->getData('UserID:'.$id, function() use ($id) {
 }, 30);
 ```
 
+## TODO TBD
+
+В действительности необходим следующий интерфейс:
+
+```
+function get($key, $callback, $ttl, $tags);
+function update($key, $value, $ttl);
+function clearByKey($key);
+function clearByTag($tag);
+function clear();
+```
+
 [1]: http://php.net/manual/en/book.memcached.php
 [2]: http://pecl.php.net/package/memcache
