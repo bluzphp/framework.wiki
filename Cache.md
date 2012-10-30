@@ -59,6 +59,7 @@ $userRow = $cache->getData('UserID:'.$id, function() use ($id) {
 В действительности необходим следующий интерфейс:
 
 ```
+<?php
 function get($key, $callback, $ttl, $tags);
 function update($key, $value, $ttl);
 function clearByKey($key);
