@@ -61,10 +61,11 @@ $userRow = $cache->getData('UserID:'.$id, function() use ($id) {
 ```
 <?php
 function get($key, $callback, $ttl, $tags);
+function set($key, $value);
 function update($key, $value, $ttl);
 function clearByKey($key);
 function clearByTag($tag);
-function clear();
+function flush();
 ```
 
 [1]: http://php.net/manual/en/book.memcached.php
