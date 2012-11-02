@@ -10,3 +10,5 @@
 ## Использование
 
 Переходим на страницу /system/bookmarks и перетаскиваем ссылки на панель закладок браузера:
+
+![/system/bookmarks](https://raw.github.com/wiki/AntonShevchuk/Bluz/images/bookmarks.png)
