@@ -1,9 +1,9 @@
 ## Описание
 Система авторизация должна поддерживать следующие провайдеры:
-* по умолчанию - связка логин/пароль
-* LDAP - проверка через LDAP сервер
+* по умолчанию - связка логин/пароль - данный функционал вынесен в \Application\Auth\Table
+* LDAP - проверка через LDAP сервер - данный функционал вынесене в api ldap/auth
 * Facebook
-* Twitter
+* Twitter - данный функционал вынесен в контроллер twitter\auth
 * LinkedIn
 * VKontakte
 * OpenID
@@ -13,20 +13,13 @@
 
 ```
 <?php
-"auth" => array(
-        "adapter" => array(
-            "name" => "table",
-            "options" => array(
-                "tableName" => "users",
-                "identityColumn" => "login",
-                "credentialColumn" => "password",
-                "additionalRules" => "status = 'active'",
-                "encryptFunction" => function($password) {
-                    return md5($password . 'salt4you');
-                }
-            )
+    "auth" => array(
+        "equals" => array(
+            "encryptFunction" => function($password, $salt) {
+                return md5(md5($password) . $salt);
+            }
         )
-    );
+    )
 ```
 
 ## Использование
@@ -34,9 +27,13 @@
 
 ```
 <?php
-if ($identity = $auth->authenticate($login, $pasword)) {
-    // @var array
-    var_dump($identity);
+// login/password
+Auth\Table::getInstance()->authenticateEquals($login, $password);
+
+// ldap
+$ldapAuth = $this->api('ldap', 'auth');
+if (!$ldapAuth($login, $password)) {
+    throw new Exception('Wrong credentials');
 }
 ```
 
