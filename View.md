@@ -127,14 +127,17 @@ __('%d comment to %s', '%d comments to %s', 4, 'Topic')
 
 ## Помощники вида
 
-* `ahref(\string $text, \string $href, array $attributes = [])`
-* `baseUrl(\string $file)`
-* `breadCrumbs(array $data = [])`
-* `dispatch($module, $controller, $params = array())`
-* `link(string $src = null, string $rel = 'stylesheet')`
-* `partial($__template, $__params = array())`
-* `partialLoop($template, $data = [], $params = [])`
-* `script(string $src = null)`
-* `title(string $title = null, $position = 'replace', $separator = ' :: ')`
-* `url(string $module, string $controller, array $params = [], boolean $checkAccess = false)`
-* `widget($module, $widget, $params = [])`
+* ahref(\string $text, \string $href, array $attributes = [])
+* baseUrl(\string $file)
+* breadCrumbs(array $data = [])
+* controller(\string $controller = null)
+* dispatch($module, $controller, $params = array())
+* meta(\string $name = null, string $content = null)
+* module(\string $module = null)
+* link(string $src = null, string $rel = 'stylesheet')
+* partial($__template, $__params = array())
+* partialLoop($template, $data = [], $params = [])
+* script(\string $src = null)
+* title(\string $title = null, $position = 'replace', $separator = ' :: ')
+* url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
+* widget($module, $widget, $params = [])
