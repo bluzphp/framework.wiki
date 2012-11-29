@@ -41,6 +41,10 @@
 
 ## Настройки
 
+## Стандарты кодирования
+### PHP
+https://github.com/php-fig/fig-standards/tree/master/accepted
+
 ## TODO TBD
 
 ### Думать
