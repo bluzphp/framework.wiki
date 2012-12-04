@@ -71,12 +71,18 @@ $db->fetchOne("SELECT COUNT(*) FROM users");
 $db->fetchRow("SELECT * FROM users WHERE id = ". $db->quote($id));
 $db->fetchRow("SELECT * FROM users WHERE id = ?", array($id));
 $db->fetchRow("SELECT * FROM users WHERE id = :id", array(':id'=>$id));
- 
+
+// get column
+$db->fetchColumn("SELECT id FROM users WHERE ip = :ip", array(':ip'=>'127.0.0.1'));
+
 // get array
 $db->fetchAll("SELECT * FROM users WHERE ip = ?", array($ip));
  
 // get pairs
-$pairs = $db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip", array());
+$db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip", array());
+
+// get group
+$db->fetchGroup("SELECT ip, id FROM users");
 ```
 
 ### Выборки в объекты
