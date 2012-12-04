@@ -19,6 +19,7 @@
 
 ## Использование
 
+### Соединение
 ```
 <?php
 // init settings, not connect!
@@ -29,13 +30,40 @@ $db->setConnect(array(
     'user' => 'root',
     'pass' => ''
 ));
- 
+```
+
+### Квотирование и экранирование переменных
+
+```
+<?php
 // quote variable
 $db->quote($id)
- 
+```
+
+### Запросы
+
+```
+<?php
 // query
 $db->query("SET NAMES 'utf8'");
- 
+
+// plain insert/update/delete
+// insert
+$db->insert('some_table', array('col1'=>'foo', 'col2'=>'bar'));
+
+// update
+$db->update('some_table', array('col1'=>'bar', 'col2'=>'foo'), array('id'=>1));
+$db->update('some_table', array('col1'=>'bar', 'col2'=>'foo'), 'id = 1');
+
+// delete
+$db->delete('some_table', array('id'=>1));
+$db->delete('some_table', 'id = 1');
+```
+
+### Выборки
+
+```
+<?php
 // get one
 $db->fetchOne("SELECT COUNT(*) FROM users");
  
@@ -49,7 +77,12 @@ $db->fetchAll("SELECT * FROM users WHERE ip = ?", array($ip));
  
 // get pairs
 $pairs = $db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip", array());
- 
+```
+
+### Выборки в объекты
+
+```
+<?php
 // get object
 // .. to stdClass
 $stdClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id));
@@ -58,13 +91,6 @@ $someClass = $db->fetchObject('SELECT  * FROM some_table WHERE id = ?', array($i
 // .. to exists instance of Some object
 $someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id), $someClass);
 
-// plain insert/update/delete
-// insert
-$db->insert('some_table', array('col1'=>'foo', 'col2'=>'bar'));
-// update
-$db->update('some_table', array('col1'=>'bar', 'col2'=>'foo'), array('id'=>1));
-// delete
-$db->delete('some_table', array('id'=>1));
 ```
 
 ### Транзакции
