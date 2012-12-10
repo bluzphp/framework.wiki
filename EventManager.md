@@ -24,7 +24,7 @@ $app->getEventManager()->attach('testspace:event', function(Event $event){
  
 $app->getEventManager()->attach('testspace:event2', function(Event $event){
     $event->setTarget($event->getTarget()+5);
-    return false; // stop propogation
+    return false; // stop propagation
 });
 $app->getEventManager()->attach('testspace:event2', function(Event $event){
     echo "Never run";
