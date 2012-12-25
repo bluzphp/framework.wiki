@@ -48,7 +48,7 @@ class Crud extends \Bluz\Crud\Crud
         // name validator
         $name = $this->getData('name');
         if (empty($name)) {
-            $this->addError('name', 'Name cant be empty');
+            $this->addError('name', 'Name can't be empty');
         } elseif (!preg_match('/^[a-zA-Z .-]+$/i', $name)) {
             $this->addError('name', 'Name should contains only Latin characters');
         }
@@ -71,33 +71,15 @@ function () use ($request, $view) {
     /**
      * @var Bluz\Application $this
      */
-    $this->useJson(true);
     $crud = new Test\Crud();
     return $crud->processController();
 }
 ```
 
-Шаблон должен представлять из себя форму создания/редактирования элемента:
+Шаблон должен представлять из себя форму создания/редактирования элемента, данные должны передаваться в массиве `data`:
 
 ```
 <?php $uid = uniqid('form_'); ?>
-
-<script>
-    function validateForm (data) {
-        $('#<?=$uid?>').find('.control-group').removeClass('error');
-        $('#<?=$uid?>').find('.help-inline.error').remove();
-        if (data.errors) {
-            $.each(data.errors, function(field, messages) {
-                $('#<?=$uid?>').find('.control-group:has(#'+field+')').addClass('error');
-                $.each(messages, function(i, msg){
-                    $('#'+field).parent('.controls') // <div class="controls">..</div>
-                        .append('<span class="help-inline error">'+msg+'</span>');
-                });
-            });
-        }
-
-    }
-</script>
 
 <form id="<?=$uid?>" action="<?=$this->url('test', 'crud')?>" class="form-horizontal ajax" method="<?=$method?>">
     <input type="hidden" name="data[id]" value="<?=$row->id?>"/>
