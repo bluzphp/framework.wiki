@@ -127,11 +127,58 @@ __('%d comment to %s', '%d comments to %s', 4, 'Topic')
 
 ## Помощники вида
 
-* ahref(\string $text, \string $href, array $attributes = [])
-* baseUrl(\string $file)
-* breadCrumbs(array $data = [])
-* controller(\string $controller = null)
+### ahref(\string $text, \string $href, array $attributes = [])
+Создаёт ссылку `<a>`, если `$href == null`, ссылка не будет построена; если ссылка является текущей, к классу ссылки будет прибавлен класс `on`:
+
+```
+<?=$this->ahref('Profile', $this->url('users', 'profile', ['id'=>13]), ['class'=>'button']);?>
+<a href="/users/profile/id/13" class="button">Profile</a>
+```
+
+### baseUrl(\string $file)
+Добавляет к переданному URL базовый URL системы:
+
+```
+<img src="<?=$this->baseUrl('redactor/logo.png')?>" alt="Logo"/>
+<!-- by default baseUrl of system is equal to '/' -->
+<img src="/radactor/logo.png" alt="Logo"/>
+```
+
+### breadCrumbs(array $data = [])
+Установка/получение списка "хлебных крошек":
+
+```
+<?php
+// controller
+$this->getLayout()->breadCrumbs([
+    $view->ahref('Dashboard', ['dashboard', 'index']),
+    'ACL'
+]);
+?>
+<!-- layout -->
+<ul class="breadcrumb">
+<?php if ($this->breadCrumbs()) foreach ($this->breadCrumbs() as $crump):?>
+     <li>
+         <span class="divider">/</span> <?php echo $crump?>
+     </li>
+<?php endforeach;?>
+</ul>
+```
+
+### controller(\string $controller = null)
+Данный метод возвращает текущий контроллер, или сверяет текущий с запрашиваемым:
+
+```
+<?=$this->controller()?>
+index
+<?php if ($this->controller('index')) :?>
+Home Page
+<?php endif; ?>
+```
+
 * dispatch($module, $controller, $params = array())
+* @method string|null headScript(\string $script = null)
+* @method string|null headStyle(\string $style = null, $media = 'all')
 * meta(\string $name = null, string $content = null)
 * module(\string $module = null)
 * link(string $src = null, string $rel = 'stylesheet')
