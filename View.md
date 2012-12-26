@@ -224,8 +224,40 @@ $.ready(function(){
 ```
 
 ### headStyle(\string $style = null, $media = 'all')
-* meta(\string $name = null, string $content = null)
-* module(\string $module = null)
+Назначение аналогично headScript, но применительно к CSS стилям.
+
+### meta(\string $name = null, string $content = null)
+Добавление meta тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
+
+```
+<?php
+// controller
+$view->meta('keywords', $page->keywords);
+$view->meta('description', $page->description);
+// or view
+$this->meta('keywords', $page->keywords);
+$this->meta('description', $page->description);
+```
+
+```
+
+<!-- layout -->
+<head>
+<?=$this->meta()?>
+</head>
+```
+
+### module(\string $module = null)
+Данный метод возвращает текущий модуль, или сверяет текущий с запрашиваемым:
+
+```
+<?=$this->module()?>
+forum
+<?php if ($this->module('forum')) :?>
+Our Forum
+<?php endif; ?>
+```
+
 * link(string $src = null, string $rel = 'stylesheet')
 * partial($__template, $__params = array())
 * partialLoop($template, $data = [], $params = [])
