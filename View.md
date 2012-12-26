@@ -138,10 +138,12 @@ __('%d comment to %s', '%d comments to %s', 4, 'Topic')
 ### api(\string $module, \string $method, $params = array())
 Вызывает соответствующий API-метод указанного модуля
 
-### baseUrl(\string $file)
-Добавляет к переданному URL базовый URL системы:
+### baseUrl(\string $file = null)
+Добавляет к переданному URL базовый URL системы, или просто возвращает baseUrl:
 
 ```
+<base href="<?=$this->baseUrl()?>" />
+<!-- or -->
 <img src="<?=$this->baseUrl('redactor/logo.png')?>" alt="Logo"/>
 <!-- by default baseUrl of system is equal to '/' -->
 <img src="/radactor/logo.png" alt="Logo"/>
