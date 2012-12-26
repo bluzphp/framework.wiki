@@ -242,7 +242,6 @@ $this->meta('description', $page->description);
 ```
 
 ```
-
 <!-- layout -->
 <head>
 <?=$this->meta()?>
@@ -260,10 +259,36 @@ Our Forum
 <?php endif; ?>
 ```
 
-* link(string $src = null, string $rel = 'stylesheet')
-* partial($__template, $__params = array())
-* partialLoop($template, $data = [], $params = [])
-* script(\string $src = null)
-* title(\string $title = null, $position = 'replace', $separator = ' :: ')
-* url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
+### link(string $src = null, string $rel = 'stylesheet')
+Добавление link тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
+
+```
+<?php
+// controller
+$view->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
+// or view
+$this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
+```
+
+```
+<!-- layout -->
+<head>
+<?=$this->link()?>
+</head>
+```
+
+### partial($__template, $__params = array())
+Вывод другого шаблона внутри нашего:
+
+```
+<?php $this->partial('/partial/table.phtml', array('rows' => $data)) ?>
+```
+
+### partialLoop($template, $data = [], $params = [])
+Вывод другого шаблона в цикле, который бегает по массиву $data, ключ массива будет передан в качестве переменной `$partialKey`, значение массива в `$partialValue`
+
+### script(\string $src = null)
+### style(\string $style, $media = 'all')
+### title(\string $title = null, $position = 'replace', $separator = ' :: ')
+### url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
 * widget($module, $widget, $params = [])
