@@ -135,6 +135,9 @@ __('%d comment to %s', '%d comments to %s', 4, 'Topic')
 <a href="/users/profile/id/13" class="button">Profile</a>
 ```
 
+### api(\string $module, \string $method, $params = array())
+Вызывает соответствующий API-метод указанного модуля
+
 ### baseUrl(\string $file)
 Добавляет к переданному URL базовый URL системы:
 
@@ -176,9 +179,51 @@ Home Page
 <?php endif; ?>
 ```
 
-* dispatch($module, $controller, $params = array())
-* @method string|null headScript(\string $script = null)
-* @method string|null headStyle(\string $style = null, $media = 'all')
+## dispatch($module, $controller, $params = array())
+Запускает указанный контроллер с перечисленными параметрами, при этом параметры переданные в массиве имеют приоритет над параметрами из запроса, параметры запроса будут так же доступны в объекте Request:
+
+```
+<?php
+// pages/index view
+// url /pages/id/9
+$this->dispatch('users', 'profile', ['id' => 42]);
+
+// users/profile controller
+$request->id == 42;
+$request->getQuery('id') == 9; // HTTP only
+```
+
+### headScript(\string $script = null)
+Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из View. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
+Если layout отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
+
+```
+<!-- layout -->
+<head>
+<?=$this->headScript()?>
+</head>
+
+<!-- view -->
+<?=$this->headScript('js/jquery.js')?>
+<?=$this->headScript('$.ready(function(){
+    // la-la-la
+})')?>
+
+<!-- result -->
+<head>
+<script src="js/jquery.js"></script>
+<script type="text/javascript">
+<!--
+$.ready(function(){
+    // la-la-la
+})	
+//-->
+</script>
+</head>
+
+```
+
+### headStyle(\string $style = null, $media = 'all')
 * meta(\string $name = null, string $content = null)
 * module(\string $module = null)
 * link(string $src = null, string $rel = 'stylesheet')
