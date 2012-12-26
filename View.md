@@ -288,7 +288,52 @@ $this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
 Вывод другого шаблона в цикле, который бегает по массиву $data, ключ массива будет передан в качестве переменной `$partialKey`, значение массива в `$partialValue`
 
 ### script(\string $src = null)
+Формирует строку для подключения javascript-кода к HTML. Может подключать как внешние файлы, так и локальные, может оборачивать inline-скрипты:
+
+```
+<!-- view -->
+<?php
+$this->script('redactor/redactor.js');
+$this->script('
+    require(["jquery", "bluz"], function($, bluz) {
+        bluz.ready(function(){
+            $("'.$selector.'").redactor('.$settings.');
+        });
+    });
+');
+?>
+<!-- result -->
+<script src="/redactor/redactor.js"></script>
+<script type="text/javascript">
+<!--
+    require(["jquery", "bluz"], function($, bluz) {
+        bluz.ready(function(){
+            $(".redactor").redactor({"autoresize":false});
+        });
+    });
+//-->
+</script>
+```
+
 ### style(\string $style, $media = 'all')
+Аналогично помощнику `script()`, но уже касательно CSS.
+
 ### title(\string $title = null, $position = 'replace', $separator = ' :: ')
+Изменяет заголовок HTML (тот что в теге `<head>`), можно заменить существующий заголовок, или добавить в начало, либо конец текущего:
+
+```
+<?php
+// controller
+$view->title('Hello', View::POS_PREPEND);
+// view
+$this->title('World', View::POS_APPEND, ' ');
+// layout
+$this->title();
+```
+
 ### url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
-* widget($module, $widget, $params = [])
+Формирует ссылку на указанный контроллер, согласно прописанных в системе роутов. Если указан флаг `$checkAccess` то так же проверяет доступ по правилам описанных в ACL.
+
+
+### widget($module, $widget, $params = [])
+Вызывает указанный виджет.
