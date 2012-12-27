@@ -8,10 +8,10 @@
 "db" => array(
     "connect" => array(
         "type" => "mysql",
-        "host" => "hippo.nixsolutions.com",
-        "name" => "p_mvc",
-        "user" => "p_mvc",
-        "pass" => "mvc",
+        "host" => "localhost",
+        "name" => "bluz",
+        "user" => "root",
+        "pass" => "",
     ),
     "defaultAdapter" => true
 ),
