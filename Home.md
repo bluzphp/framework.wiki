@@ -14,7 +14,6 @@
 * [EventManager](wiki/EventManager)
 * [Layout](wiki/Layout)
 * [Messages](wiki/Messages)
-* [RCL](wiki/Rcl)
 * [Registry](wiki/Registry)
 * [Request](wiki/Request)
 * [Router](wiki/Router)
@@ -33,7 +32,6 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 * [Grid](wiki/Grid) - тесная интеграция с CRUD
 * Продумать [Translate](wiki/Translate)- интерфейс думаю переводить gettext'ом, контент пока не трогаем.
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
-* [Rcl](wiki/Rcl) - проверить текущий функционал и добавить модуль для быстрого управления ресурсами
 * Чутка надо допилить замыкание контроллеров, необходимо добавить кеширование для анонимных функций внутри приложения, для виджетов это в обязательном порядке, для контроллеров "на подумать"
 * Как будет работать Bluz под APC, интересует момент опущение комментариев кода
 
