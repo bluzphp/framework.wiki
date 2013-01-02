@@ -1,72 +1,62 @@
 ## Описание
-Требует PECL расширение [memcached][2].
 
-Данный класс лишь враппер для ленивой инициализации Memcached, ну и чтобы ничего не ломалось, даже если кеш пытаемся использовать без наличия серверов memcache
+Данный класс лишь враппер для ленивой инициализации адаптеров кеширования, ну и чтобы ничего не ломалось, даже если кеш пытаемся использовать без подключенного кеширования.
+Так же есть возможность вешать метки на определенные ключи (тегировать)
 
 ## Настройка
-Указываем наши memcache сервера (host, port, weight):
+Настройка для использования memcached как основного адаптера кеширования:
 
 ```
 <?php
 "cache" => array(
-    "cache" => true, // enable/disable cache
-    "servers" => array(
-         array("my.server.com", 11211, 1),
-    ),
+    "enabled" => true,
+    "settings" => array(
+        "cacheAdapter" => array(
+            "name" => "memcached",
+            "settings" => array(
+                "servers" => [
+                    ["hippo.nixsolutions.com", 11211, 1],
+                ]
+            )
+        )
+    )
+)
+```
+
+По умолчанию, для тегирования используется тот же адаптер кеширования, но мы можем указать другой:
+
+```
+"cache" => array(
+    "enabled" => true,
+    "settings" => array(
+        "tagAdapter" => "apc"
+    )
+)
+```
+
+Можно непосредственно в конфигурационном файле инициировать адаптер:
+
+```
+"cache" => array(
+    "tagAdapter" => new \Bluz\Cache\Adapter\PhpFile(['cacheDir'=>PATH_DATA.'/cache'])
 ),
 ```
 
-Memcached имеет возможность повесить на него механизм сессии, для этого потребуется внести изменения в php.ini:
-
-```
-session.save_handler = memcached
-session.save_path="server:port"
-```
-
-> Не путайте два расширения - [memcache](http://pecl.php.net/package/memcache) и [memcached][2], у них и настройки разные:
-> ``` 
-> ; Memcache
-> session.save_handler = memcache
-> session.save_path = "tcp://localhost:11211"
-> ; MemcacheD
-> session.save_handler = memcached
-> session.save_path = "localhost:11211"
-> ```
-> В системе используем memcached, так он живёт и здравствует, т.е. поддерживается и обновляется
-
 ## Использование
-Читаем документацию по [Memcached][1], ну а так есть небольшой довесок в виде функции getData:
+
+Код контроллера:
 
 ```
-<?php
-/**
- * Get data from cache
- * otherwise call callback function
- *
- * @param string   $key
- * @param \closure $callback
- * @param int      $ttl
- * @throws \Bluz\Exception
- * @return mixed
- */
-$userRow = $cache->getData('UserID:'.$id, function() use ($id) {
-     return Users\Table::getInstance()->findRow($id);
-}, 30);
+if (!$data = $this->getCache()->get('key')) {
+    $data = 1*2*3*4*5; // any calculation
+    $this->getCache()->set('key', $data, /*TTL in seconds*/ 60)
+}
 ```
 
-## TODO TBD
-
-В действительности необходим следующий интерфейс:
+Работа с метками:
 
 ```
-<?php
-function get($key, $callback, $ttl, $tags);
-function set($key, $value);
-function update($key, $value, $ttl);
-function clearByKey($key);
-function clearByTag($tag);
-function flush();
+$this->getCache()->set('user:profile:42', $data, /*TTL in seconds*/ 3600);
+$this->getCache()->addTag('user:profile:42', 'user');
+$this->getCache()->addTag('user:profile:42', 'user:profile');
 ```
-
-[1]: http://php.net/manual/en/book.memcached.php
-[2]: http://pecl.php.net/package/memcache
