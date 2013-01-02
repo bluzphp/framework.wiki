@@ -26,6 +26,7 @@
 По умолчанию, для тегирования используется тот же адаптер кеширования, но мы можем указать другой:
 
 ```
+<?php
 "cache" => array(
     "enabled" => true,
     "settings" => array(
@@ -47,6 +48,7 @@
 Код контроллера:
 
 ```
+<?php
 if (!$data = $this->getCache()->get('key')) {
     $data = 1*2*3*4*5; // any calculation
     $this->getCache()->set('key', $data, /*TTL in seconds*/ 60)
@@ -56,6 +58,7 @@ if (!$data = $this->getCache()->get('key')) {
 Работа с метками:
 
 ```
+<?php
 $this->getCache()->set('user:profile:42', $data, /*TTL in seconds*/ 3600);
 $this->getCache()->addTag('user:profile:42', 'user');
 $this->getCache()->addTag('user:profile:42', 'user:profile');
