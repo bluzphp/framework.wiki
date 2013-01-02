@@ -36,7 +36,7 @@ session.save_handler = memcached
 session.save_path="server:port"
 ```
 
-> Не путайте два расширения - [memcache](http://pecl.php.net/package/memcache) и [memcached][2], у них и настройки разные:
+> Не путайте два расширения - [memcache](http://pecl.php.net/package/memcache) и [memcached](http://php.net/manual/en/book.memcached.php), у них и настройки разные:
 > ``` 
 > ; Memcache
 > session.save_handler = memcache
