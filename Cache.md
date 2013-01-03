@@ -63,3 +63,13 @@ $this->getCache()->set('user:profile:42', $data, /*TTL in seconds*/ 3600);
 $this->getCache()->addTag('user:profile:42', 'user');
 $this->getCache()->addTag('user:profile:42', 'user:profile');
 ```
+
+### Статистика
+
+Для отображения статистики APC достаточно найти файл apc.php и отработать:
+
+```
+find / -name apc.php* 2>/dev/null
+```
+
+Аналогичный скрипт написан и для memcache - http://livebookmark.net/journal/2008/05/21/memcachephp-stats-like-apcphp/
