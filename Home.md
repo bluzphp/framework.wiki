@@ -2,6 +2,8 @@
 
 ## Компоненты
 
+* [Application](wiki/Application)
+
 * [ACL](wiki/Acl)
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache)
@@ -48,4 +50,3 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 
 * Функции на уровне фреймворка - вы гоните
 > Те кто писал PHP первые начали
-
