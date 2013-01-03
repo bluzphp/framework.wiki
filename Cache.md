@@ -72,4 +72,7 @@ $this->getCache()->addTag('user:profile:42', 'user:profile');
 find / -name apc.php* 2>/dev/null
 ```
 
-Аналогичный скрипт написан и для memcache - http://livebookmark.net/journal/2008/05/21/memcachephp-stats-like-apcphp/
+Аналогичный скрипт написан и для memcache:
+* http://code.google.com/p/phpmemcacheadmin/
+* http://livebookmark.net/journal/2008/05/21/memcachephp-stats-like-apcphp/
+* http://artur.ejsmont.org/blog/content/first-version-of-memcache-stats-script-based-on-memcachephp
