@@ -2,8 +2,7 @@
 
 ## Компоненты
 
-* [Application](wiki/Application)
-
+Отдельно выделю [Application](wiki/Application), как связующее звено для всех остальных компонентов:
 
 * [ACL](wiki/Acl)
 * [Auth](wiki/Auth)
