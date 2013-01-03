@@ -21,6 +21,12 @@
 * [Translate](wiki/Translate)
 * [View](wiki/View)
 
+## Traits
+
+* [Helper](wiki/Trait-Helper)
+* [Package](wiki/Trait-Package)
+* [Singleton](wiki/Trait-Singleton)
+
 ## Стандарты кодирования
 
 https://github.com/php-fig/fig-standards/tree/master/accepted
@@ -42,5 +48,4 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 
 * Функции на уровне фреймворка - вы гоните
 > Те кто писал PHP первые начали
-
 
