@@ -36,13 +36,12 @@ RewriteRule ^.*$ index.php [NC,L]
 <?php
 // public/index.php
 // Environment
-define('ENVIRONMENT_PRODUCTION', 'production');
-define('ENVIRONMENT_DEVELOPMENT', 'development');
-define('ENVIRONMENT_TESTING', 'testing');
-define('APPLICATION_ENV', (getenv('APPLICATION_ENV') ? getenv('APPLICATION_ENV') : ENVIRONMENT_PRODUCTION));
+define('APPLICATION_ENV', (getenv('APPLICATION_ENV') ? getenv('APPLICATION_ENV') : 'production'));
 
 // Debug mode for development environment only
-if (isset($_COOKIE['BLUZ_DEBUG'])) {
+define('DEBUG_KEY', 'BLUZ_DEBUG');
+
+if (isset($_COOKIE[DEBUG_KEY])) {
     define('DEBUG', true);
     error_reporting(E_ALL | E_STRICT);
     ini_set('display_errors', 1);
@@ -51,7 +50,6 @@ if (isset($_COOKIE['BLUZ_DEBUG'])) {
     error_reporting(0);
     ini_set('display_errors', 0);
 }
-
 
 // Paths
 define('PATH_ROOT', realpath(dirname(__FILE__) . '/../'));
@@ -126,7 +124,6 @@ try {
 * getLoader
 * getRegistry
 * getRequest
-* getRcl
 * getRouter
 * getSession
 
