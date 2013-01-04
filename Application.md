@@ -6,8 +6,9 @@
 
 ```
 # setup environment
-# for mixed app.APPLICATION_ENV.php with application.php
-SetEnv APPLICATION_ENV production
+# for mixed configuration app.BLUZ_ENV.php with application.php
+SetEnv BLUZ_ENV production
+SetEnv BLUZ_DEBUG_KEY debug
  
 Options +FollowSymlinks
 Options -Indexes
@@ -35,11 +36,12 @@ RewriteRule ^.*$ index.php [NC,L]
 ```
 <?php
 // public/index.php
-// Environment
-define('APPLICATION_ENV', (getenv('APPLICATION_ENV') ? getenv('APPLICATION_ENV') : 'production'));
+
+// Require loader
+require_once '_loader.php';
 
 // Debug mode for development environment only
-define('DEBUG_KEY', 'BLUZ_DEBUG');
+define('DEBUG_KEY', isset($_SERVER['BLUZ_DEBUG_KEY'])? $_SERVER['BLUZ_DEBUG_KEY']:'debug');
 
 if (isset($_COOKIE[DEBUG_KEY])) {
     define('DEBUG', true);
@@ -50,14 +52,6 @@ if (isset($_COOKIE[DEBUG_KEY])) {
     error_reporting(0);
     ini_set('display_errors', 0);
 }
-
-// Paths
-define('PATH_ROOT', realpath(dirname(__FILE__) . '/../'));
-define('PATH_APPLICATION', PATH_ROOT . '/application');
-define('PATH_DATA', PATH_ROOT . '/data');
-define('PATH_LIBRARY', PATH_ROOT . '/library');
-define('PATH_PUBLIC', PATH_ROOT . '/public');
-define('PATH_THEME', PATH_ROOT . '/themes');
 
 // Shutdown function for handle critical and other errors
 register_shutdown_function('errorHandler');
@@ -80,8 +74,11 @@ try {
     require_once PATH_LIBRARY . '/Bluz/_loader.php';
     require_once PATH_APPLICATION . '/Bootstrap.php';
 
+    // Environment
+    $env = isset($_SERVER['BLUZ_ENV'])? $_SERVER['BLUZ_ENV']:'production';
+
     $app = \Application\Bootstrap::getInstance();
-    $app->init(APPLICATION_ENV)
+    $app->init($env)
         ->process()
         ->render();
 } catch (Exception $e) {
