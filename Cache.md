@@ -66,11 +66,13 @@ $this->getCache()->addTag('user:profile:42', 'user:profile');
 
 ### Статистика
 
-Для отображения статистики APC достаточно найти файл apc.php и отработать:
+Для отображения статистики APC достаточно найти файл apc.php:
 
 ```
 find / -name apc.php* 2>/dev/null
 ```
+
+И затем уже его вызвать (настройки доступа описаны внутри скрипта).
 
 Аналогичный скрипт написан и для memcache:
 * http://code.google.com/p/phpmemcacheadmin/
