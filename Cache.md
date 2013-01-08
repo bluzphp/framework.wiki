@@ -15,7 +15,7 @@
             "name" => "memcached",
             "settings" => array(
                 "servers" => [
-                    ["hippo.nixsolutions.com", 11211, 1],
+                    ["memcached", 11211, 1],
                 ]
             )
         )
