@@ -15,6 +15,7 @@
 * [Grid](wiki/Grid)
 * [EventManager](wiki/EventManager)
 * [Layout](wiki/Layout)
+* [Logger](wiki/Logger)
 * [Messages](wiki/Messages)
 * [Registry](wiki/Registry)
 * [Request](wiki/Request)
