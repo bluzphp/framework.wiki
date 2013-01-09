@@ -1,5 +1,5 @@
 ## Описание
-Данный пакет реализует https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md
+Данный пакет реализует [PSR-3 Logger Interface](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md)
 
 ## Настройки
 Или работает, или не очень:
