@@ -21,7 +21,7 @@ $this->debug('Message from class {a}', ['a'=>__CLASS__]);
 
 ```
 <?php
-if ($this->getLogger()) {
+if ($this->hasLogger()) {
     echo $this->getLogger();
 }
 ```
