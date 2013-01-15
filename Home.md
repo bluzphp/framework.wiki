@@ -17,6 +17,7 @@
 * [Layout](wiki/Layout)
 * [Logger](wiki/Logger)
 * [Messages](wiki/Messages)
+* [Nil](wiki/Nil)
 * [Registry](wiki/Registry)
 * [Request](wiki/Request)
 * [Router](wiki/Router)
