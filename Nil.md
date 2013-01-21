@@ -14,6 +14,8 @@
 $someObject = new Nil();
 $someObject->anyMethod(); // null
 
+Nil::anyMethod(); // null
+
 $someObject->anyProperty; // null
 
 $someObject->anyProperty = "test";
