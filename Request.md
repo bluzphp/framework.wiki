@@ -57,8 +57,14 @@ $Request->isFlashRequest();
 <?php
 $fileUpload = $this->getRequest()->getFileUpload();
 $file = $fileUpload -> getFile('avatar'); // return HttpFile
+$file->name; // myFace.JPEG
+$file->ext;  // jpg
+$file->type; // images/jpeg
+$file->size; // 23 000
+
 if (!$file->hasError() && $file -> isImage()) {
-    $file -> save('path/to/save');
+    $file -> name = "avatar";
+    $file -> saveTo('/path/to/save'); // save as /path/to/save/avatar.jpg
 }
 
 $files = $fileUpload -> getFiles('photos'); // return array
@@ -68,4 +74,3 @@ foreach ($files as $file) {
 ```
 
 ### CliRequest
-
