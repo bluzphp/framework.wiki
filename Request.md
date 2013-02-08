@@ -1,11 +1,11 @@
 ## Описание
-Обертка для работы с глобальными перменными `$_GET`, `$_POST`, `$_COOKIE`, `$_SERVER`, `$_ENV`. Большинство функционала честно взято из Zend_Controller_Request_Http.
+Обертка для работы с глобальными переменными `$_GET`, `$_POST`, `$_COOKIE`, `$_SERVER`, `$_FILES`, `$_ENV`. Большинство функционала честно взято из Zend_Controller_Request_Http.
 
 ## Настройки
 Нет
 
 ## Использование
-
+Методы общие как для CLI интерфейса так и для HTTP запросов:
 ```
 <?php
 // get request from application
@@ -19,6 +19,11 @@ $Request->getController();
 $Request->setParam($key, $value);
 $Request->getParam($key, $default);
 $Request->setParams($array);
+```
+
+### HTTPRequest
+```
+<?php
  
 // return http|https
 $Request->getScheme();
@@ -38,7 +43,7 @@ $Request->getHttpHost();
  
 $Request->setBaseUrl($baseUrl);
 $Request->getBaseUrl();
- 
+
 $Request->getClientIp($checkProxy = true);
  
 // return bool
@@ -46,3 +51,21 @@ $Request->isXmlHttpRequest();
 // return bool
 $Request->isFlashRequest();
 ```
+
+### HttpFileUpload
+```
+<?php
+$fileUpload = $this->getRequest()->getFileUpload();
+$file = $fileUpload -> getFile('avatar'); // return HttpFile
+if (!$file->hasError() && $file -> isImage()) {
+    $file -> save($path_to_save);
+}
+
+$files = $fileUpload -> getFiles('photos'); // return array
+foreach ($files as $file) {
+    // logic similar to prevous example
+}
+```
+
+### CliRequest
+
