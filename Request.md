@@ -58,7 +58,7 @@ $Request->isFlashRequest();
 $fileUpload = $this->getRequest()->getFileUpload();
 $file = $fileUpload -> getFile('avatar'); // return HttpFile
 if (!$file->hasError() && $file -> isImage()) {
-    $file -> save($path_to_save);
+    $file -> save('path/to/save');
 }
 
 $files = $fileUpload -> getFiles('photos'); // return array
