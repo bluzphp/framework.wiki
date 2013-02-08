@@ -57,14 +57,21 @@ $Request->isFlashRequest();
 <?php
 $fileUpload = $this->getRequest()->getFileUpload();
 $file = $fileUpload -> getFile('avatar'); // return HttpFile
-$file->name; // myFace.JPEG
+
+/* protected
+$file->name; // myFace
 $file->ext;  // jpg
-$file->type; // images/jpeg
+$file->type; // images/jpeg // finfo::file($this->tmp_name, FILEINFO_MIME_TYPE);
 $file->size; // 23 000
+*/
+
+$file->getSize();     // = 23 000
+$file->getSize('kb'); // = 23 000 / 1024
+$file->getSize('mb'); // = 23 000 / (1024 * 1024)
 
 if (!$file->hasError() && $file -> isImage()) {
-    $file -> name = "avatar";
-    $file -> saveTo('/path/to/save'); // save as /path/to/save/avatar.jpg
+    $file -> setName("avatar");
+    $file -> moveTo('/path/to/save'); // save as /path/to/save/avatar.jpg
 }
 
 $files = $fileUpload -> getFiles('photos'); // return array
