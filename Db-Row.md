@@ -41,3 +41,42 @@ foreach($userRows as $userRow)
 ```
 
 Обратите внимание на SELECT, в нём можно увидеть конструкцию - g.name AS __groups_name, тут groups - имя связанного объекта Row и его атрибут.
+
+## TODO TBD
+* переименовать
+  preInsert -> beforeCreate
+  postInsert -> afterCreate
+  ... и т.д
+* добавить валидацию на уровне модели (а не Crud)
+* организация взаимосвязей подобным образом мне не нравится
+
+```
+| users |  | posts  |  | tags2posts |  | tags |
+| id    |  | id     |  | postId     |  | id   |
+| name  |  | title  |  | tagId      |  | name |
+           | userId |
+
+namespace Application\Users;
+class Row extends \Bluz\Db\Row {
+    public $id;
+    public $name;
+}
+class Table extends \Bluz\Db\Table {
+    protected $table = 'users';  // can retrieve from NS
+    protected $primary = ['id']; // can retrieve from DB info
+}
+
+namespace Application\Posts;
+class Row extends \Bluz\Db\Row {
+    public $id;
+    public $title;
+    public $userId;
+}
+class Table extends \Bluz\Db\Table {
+    /* manyToOne */
+    public function init()
+    {
+        $this->manyToOne('userId', 'Users', 'id');
+    }
+}
+```
