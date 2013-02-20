@@ -51,11 +51,14 @@ foreach($userRows as $userRow)
 * организация взаимосвязей подобным образом мне не нравится
 
 ```
-| users |  | posts  |  | tags2posts |  | tags |
+| users |  | posts  |  | posts_tags |  | tags |
 | id    |  | id     |  | postId     |  | id   |
 | name  |  | title  |  | tagId      |  | name |
            | userId |
+```
 
+```
+<?php
 namespace Application\Users;
 class Row extends \Bluz\Db\Row {
     public $id;
@@ -77,6 +80,34 @@ class Table extends \Bluz\Db\Table {
     public function init()
     {
         $this->manyToOne('userId', 'Users', 'id');
+        $this->manyToMany('id', 'PostsTags', 'postId', 'Tags');
+    }
+}
+
+namespace Application\PostsTags;
+class Row extends \Bluz\Db\Row {
+    public $postId;
+    public $tagId;
+}
+class Table extends \Bluz\Db\Table {
+    /* manyToOne */
+    public function init()
+    {
+        $this->manyToOne('postId', 'Posts', 'id');
+        $this->manyToOne('tagId', 'Tags', 'id');
+    }
+}
+
+namespace Application\Tags;
+class Row extends \Bluz\Db\Row {
+    public $id;
+    public $name;
+}
+class Table extends \Bluz\Db\Table {
+    /* manyToOne */
+    public function init()
+    {
+        $this->manyToMany('id', 'PostsTags', 'tagId', 'Posts');
     }
 }
 ```
