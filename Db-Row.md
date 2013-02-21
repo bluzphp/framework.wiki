@@ -73,6 +73,9 @@ namespace Application\Posts;
 class Row extends \Bluz\Db\Row {
     public $id;
     public $title;
+    /**
+     * @manyToOne Users $id
+     */
     public $userId;
 }
 class Table extends \Bluz\Db\Table {
@@ -86,7 +89,13 @@ class Table extends \Bluz\Db\Table {
 
 namespace Application\PostsTags;
 class Row extends \Bluz\Db\Row {
+    /**
+     * @manyToOne Posts $id
+     */
     public $postId;
+    /**
+     * @manyToOne Tags $id
+     */
     public $tagId;
 }
 class Table extends \Bluz\Db\Table {
