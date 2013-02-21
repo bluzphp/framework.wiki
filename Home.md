@@ -23,6 +23,7 @@
 * [Router](wiki/Router)
 * [Session](wiki/Session)
 * [Translate](wiki/Translate)
+* [Validator](wiki/Validator)
 * [View](wiki/View)
 
 ## Traits
