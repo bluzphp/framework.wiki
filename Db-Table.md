@@ -95,4 +95,6 @@ $table->findWhere(['alias'=>'foo']);
 $table->findWhere(['alias'=>'foo'], ['alias'=>'bar']);
 // WHERE (alias = 'foo' AND userId = 2) OR ('alias' = 'bar' AND userId = 4)
 $table->findWhere(['alias'=>'foo', 'userId'=> 2], ['alias'=>'foo', 'userId'=>4]);
+// WHERE alias LIKE ('some%')
+$table->findWhere(['alias LIKE'=>'some%']);
 ```
