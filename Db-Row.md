@@ -60,9 +60,11 @@ foreach($userRows as $userRow)
 ```
 <?php
 namespace Application\Users;
+/**
+ * @property $id
+ * @property $name
+ */
 class Row extends \Bluz\Db\Row {
-    public $id;
-    public $name;
 }
 class Table extends \Bluz\Db\Table {
     protected $table = 'users';  // can retrieve from NS
@@ -70,13 +72,13 @@ class Table extends \Bluz\Db\Table {
 }
 
 namespace Application\Posts;
+/**
+ * @property $id
+ * @property $title
+ * @property $userId
+ */
 class Row extends \Bluz\Db\Row {
-    public $id;
-    public $title;
-    /**
-     * @manyToOne Users $id
-     */
-    public $userId;
+
 }
 class Table extends \Bluz\Db\Table {
     /* manyToOne */
@@ -88,15 +90,11 @@ class Table extends \Bluz\Db\Table {
 }
 
 namespace Application\PostsTags;
+/**
+ * @property $postId
+ * @property $tagId
+ */
 class Row extends \Bluz\Db\Row {
-    /**
-     * @manyToOne Posts $id
-     */
-    public $postId;
-    /**
-     * @manyToOne Tags $id
-     */
-    public $tagId;
 }
 class Table extends \Bluz\Db\Table {
     /* manyToOne */
@@ -108,9 +106,11 @@ class Table extends \Bluz\Db\Table {
 }
 
 namespace Application\Tags;
+/**
+ * @property $id
+ * @property $name
+ */
 class Row extends \Bluz\Db\Row {
-    public $id;
-    public $name;
 }
 class Table extends \Bluz\Db\Table {
     /* manyToOne */
