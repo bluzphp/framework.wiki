@@ -53,7 +53,30 @@ foreach($userRows as $userRow)
 
 ### Гетеры/сетеры
 
+Для каждого из полей можно указать гетер/сетер, который будет подхватываться автоматически:
 
+```
+<?php
+namespace Application\Users;
+/**
+ * @property integer $id
+ * @property string $login
+ * @property string $created
+ * @property string $updated
+ */
+class Row extends \Bluz\Db\Row
+{
+    public funciton getLogin()
+    {
+        return ucfirst($this->data['login']);
+    }
+
+    public function setLogin($login)
+    {
+        $this->data['login'] = strtolower($login);
+    }
+}
+```
 
 ### Хуки
 
