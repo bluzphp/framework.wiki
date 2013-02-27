@@ -10,7 +10,8 @@
 
 ## Использование
 Предположение!:
-
+http://www.php.net/manual/en/filter.examples.validation.php
+http://www.php.net/manual/en/filter.examples.sanitization.php
 ```
 <?php
 Validate::isEmail($_POST['email']);
@@ -23,4 +24,3 @@ $foo->bar = "<script>alert(123)</script>";
 $foo = new Sanitize($foo);
 echo $foo->bar; // &lt;script&gt;alert(123)&lt;/script&gt;
 ```
-
