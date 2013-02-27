@@ -10,8 +10,8 @@
 
 ## Использование
 Предположение!:
-http://www.php.net/manual/en/filter.examples.validation.php
-http://www.php.net/manual/en/filter.examples.sanitization.php
+* http://www.php.net/manual/en/filter.examples.validation.php
+* http://www.php.net/manual/en/filter.examples.sanitization.php
 ```
 <?php
 Validate::isEmail($_POST['email']);
