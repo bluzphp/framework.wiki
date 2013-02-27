@@ -12,6 +12,7 @@
 * [Crud](wiki/Crud)
 * [DB](wiki/Db), [DB Row](wiki/Db-Row), [DB Table](wiki/Db-Table)
 * [Debug](wiki/Debug)
+* [Filter](wiki/Filter)
 * [Grid](wiki/Grid)
 * [EventManager](wiki/EventManager)
 * [Layout](wiki/Layout)
