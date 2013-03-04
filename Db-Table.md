@@ -53,16 +53,16 @@ class Table extends \Bluz\Db\Table
 ```
 <?php
 use Application\Users;
-$users = Users\Table::getInstance()->find(123);
-$users = Users\Table::getInstance()->find(123, 234, 345);
+$users = Users\Table::find(123);
+$users = Users\Table::find(123, 234, 345);
 ```
 
 Для составных ключей следует использовать массивы:
 ```
 <?php
 use Application\Users;
-$users = Users\Table::getInstance()->find([123, 'abc']);
-$users = Users\Table::getInstance()->find([123, 'abc'], [234, 'def'], [345, 'ghi']);
+$users = Users\Table::find([123, 'abc']);
+$users = Users\Table::find([123, 'abc'], [234, 'def'], [345, 'ghi']);
 ```
 
 Данный метод всегда возвращает [Rowset](/AntonShevchuk/Bluz/wiki/Db-Rowset), для поиска единственной [Row](/AntonShevchuk/Bluz/wiki/Db-Row) следует использовать метод `findRow`
@@ -73,9 +73,9 @@ use Application\Users;
 /**
  * @var Users\Row $user
  */
-$user = Users\Table::getInstance()->findRow(123);
+$user = Users\Table::findRow(123);
 // compound primary key
-$user = Users\Table::getInstance()->findRow([123,'abc']);
+$user = Users\Table::findRow([123,'abc']);
 ```
 
 ### Поиск по условию
@@ -85,11 +85,11 @@ $user = Users\Table::getInstance()->findRow([123,'abc']);
 ```
 <?php
 // WHERE alias = 'foo'
-$table->findWhere(['alias'=>'foo']);
+Pages\Table::findWhere(['alias'=>'foo']);
 // WHERE alias = 'foo' OR 'alias' = 'bar'
-$table->findWhere(['alias'=>'foo'], ['alias'=>'bar']);
+Pages\Table::findWhere(['alias'=>'foo'], ['alias'=>'bar']);
 // WHERE (alias = 'foo' AND userId = 2) OR ('alias' = 'bar' AND userId = 4)
-$table->findWhere(['alias'=>'foo', 'userId'=> 2], ['alias'=>'foo', 'userId'=>4]);
+Pages\Table::findWhere(['alias'=>'foo', 'userId'=> 2], ['alias'=>'foo', 'userId'=>4]);
 // WHERE alias LIKE ('some%')
-$table->findWhere(['alias LIKE'=>'some%']);
+Pages\Table::findWhere(['alias LIKE'=>'some%']);
 ```
