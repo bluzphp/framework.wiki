@@ -8,12 +8,7 @@
 <?php
 namespace Application\Users;
 class Table extends \Bluz\Db\Table
-{
-    /**
-     * @var Table
-     */
-    static $instance;
- 
+{ 
     /**
      * Table
      *
