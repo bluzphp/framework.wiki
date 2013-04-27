@@ -1,31 +1,31 @@
 ## Описание
-CRUD - create/update/delete наших сущностей, должен быть удобным в настройке, возможно стоит привлечь сторонние компоненты, типа Zend\Form2, если он конечно написан. Должна быть продумана интеграция с Grid пакетом
+CRUD - Create/Read/Update/Delete наших сущностей, должен быть удобным в настройке, возможно стоит привлечь сторонние компоненты, типа Zend\Form2, если он конечно написан. Должна быть продумана интеграция с Grid пакетом
 
 ```
 GET    <has PK> -Y-> <it is> -N-> [error]
            |             |
            N             Y
-           V             V
+           |             |
       [create form]   [edit form]
 
 POST   <create> -Y-> [success]
            |
            N
-           V
+           |
       [create form]
       [error stack]
 
 PUT     <save> -Y-> [success]
            |
            N
-           V
+           |
        [edit form]
       [error stack]
 
 DELETE  <it is> -N-> [error]
            |
            Y
-           V
+           |
        [success]
 ```
 
