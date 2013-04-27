@@ -55,7 +55,7 @@ $res3 = $app->getEventManager()->trigger('testspace:event2', 1, array(1,2,3)); /
 ```
 <?php
 
-$this->getEventManager()->attach('dispatch:auth', function($event) {
+$this->getEventManager()->attach('dispatch', function($event) {
     if (!$this->getAuth()->getIdentity()) {
        $this->redirectTo('users', 'login');
     }
