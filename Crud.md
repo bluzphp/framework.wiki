@@ -117,3 +117,5 @@ function () use ($request, $view) {
 <!-- delete button -->
 <a href="<?=$this->url('test', 'crud', ['data' => ['id' => 123]]);?>" class="confirm btn btn-danger ajax" data-ajax-method="delete">Delete</a>
 ```
+
+> Для CRUD лучше всего описать привилегию `Managment` и проверять её посредством функционала заложенного в помощнике `url()`
