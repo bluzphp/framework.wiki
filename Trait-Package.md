@@ -37,3 +37,5 @@ class My {
     }
 }
 ```
+
+Есть ещё `initOptions()`, вызывается уже после `checkOptions()`
