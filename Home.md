@@ -23,7 +23,7 @@
 * [Request](wiki/Request)
 * [Router](wiki/Router)
 * [Session](wiki/Session)
-* [Translate](wiki/Translate)
+* [Translator](wiki/Translator)
 * [View](wiki/View)
 
 ## Traits
