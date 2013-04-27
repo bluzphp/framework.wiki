@@ -44,7 +44,6 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 * [Db Query](wiki/Db-Query) - билдер для SQL запросов уже становится нормой для всех фреймворков, вот бы и нам стоит выбрать какой-нить из уже готовых
 * [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во View
 * [Grid](wiki/Grid) - тесная интеграция с CRUD
-* Продумать [Translate](wiki/Translate)- интерфейс думаю переводить gettext'ом, контент пока не трогаем.
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
 
 
