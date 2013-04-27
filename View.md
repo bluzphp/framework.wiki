@@ -101,29 +101,12 @@ function() {
 
 ## Методы
 
+* getData() - получение всех данных из View
+* setData(array $data) - добавление данных скопом во View
+* mergeData(array $data) - рекурсивное вмешивание данных во View
 * setPath($path) - путь к шаблонам
 * setTemplate($file) - шаблон для рендеринга
-* render() - собственно метод который отвечает за вывод
-
-Отдельно остановлюсь на методе __():
-
-```
-// simple
-// equal to gettext('Message')
-__('Message');
-
-// simple replace of one argument
-// equal to sprintf(gettext('Message to %s'), 'Username')
-__('Message to %s', 'Username');
-
-// plural form + sprintf
-// equal to sprintf(ngettext('%d comment', '%d comments', 4), 4)
-__('%d comment', '%d comments', 4)
-
-// plural form + sprintf
-// equal to sprintf(ngettext('%d comment', '%d comments', 4), 4, 'Topic')
-__('%d comment to %s', '%d comments to %s', 4, 'Topic')
-```
+* render() - собственно метод который отвечает за вывод, он также вызывается в магических методах `__toString` и `__invoke`
 
 ## Помощники вида
 
@@ -131,9 +114,16 @@ __('%d comment to %s', '%d comments to %s', 4, 'Topic')
 Создаёт ссылку `<a>`, если `$href == null`, ссылка не будет построена; если ссылка является текущей, к классу ссылки будет прибавлен класс `on`:
 
 ```
-<?=$this->ahref('Profile', $this->url('users', 'profile', ['id'=>13]), ['class'=>'button']);?>
+<?=$this->ahref('Profile', '/users/profile/id/13', ['class'=>'button']);?>
 <a href="/users/profile/id/13" class="button">Profile</a>
 ```
+
+Второй параметр может быть опциями для помощника вида `url()`:
+```
+<?=$this->ahref('Profile', ['users', 'profile', ['id'=>13]], ['class'=>'button']);?>
+<a href="/users/profile/id/13" class="button">Profile</a>
+```
+
 
 ### api(\string $module, \string $method, $params = array())
 Вызывает соответствующий API-метод указанного модуля
@@ -287,6 +277,10 @@ $this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
 ### partialLoop($template, $data = [], $params = [])
 Вывод другого шаблона в цикле, который бегает по массиву $data, ключ массива будет передан в качестве переменной `$partialKey`, значение массива в `$partialValue`
 
+```
+<?php $this->partialLoop('/partial/tr.phtml', $rows) ?> 
+```
+
 ### script(\string $src = null)
 Формирует строку для подключения javascript-кода к HTML. Может подключать как внешние файлы, так и локальные, может оборачивать inline-скрипты:
 
@@ -332,8 +326,7 @@ $this->title();
 ```
 
 ### url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
-Формирует ссылку на указанный контроллер, согласно прописанных в системе роутов. Если указан флаг `$checkAccess` то так же проверяет доступ по правилам описанных в ACL.
-
+Формирует ссылку на указанный контроллер, согласно прописанных в системе роутов. Если указан флаг `$checkAccess` то так же проверяет доступ по правилам описанных в ACL, в случае, если нет доступа - вернёт `null`, что влияет на поведение помощника `ahref()`, который в этом случае не построит ссылку.
 
 ### widget($module, $widget, $params = [])
 Вызывает указанный виджет.
