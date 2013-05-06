@@ -15,15 +15,8 @@ created
 updated
 ```
 
+Система авторизации login/password полностью есть в скелетоне, см. `Application\Auth\Table`.
 
-Система авторизация должна поддерживать следующие провайдеры:
-* по умолчанию - связка логин/пароль - данный функционал вынесен в \Application\Auth\Table
-* LDAP - проверка через LDAP сервер - данный функционал вынесене в api ldap/auth
-* Facebook
-* Twitter - данный функционал вынесен в контроллер twitter\auth
-* LinkedIn
-* VKontakte
-* OpenID
 
 ## Настройки
 Пример настроек для использования авторизации через базу данных
@@ -61,3 +54,13 @@ if ($identity = $auth->getIdentity()) {
     // all ok
 }
 ```
+
+## TODO TBD
+Система авторизация должна поддерживать следующие провайдеры:
+* по умолчанию - связка логин/пароль - данный функционал вынесен в \Application\Auth\Table
+* LDAP - проверка через LDAP сервер - данный функционал вынесене в api ldap/auth
+* Facebook
+* Twitter - данный функционал вынесен в контроллер twitter\auth
+* LinkedIn
+* VKontakte
+* OpenID
