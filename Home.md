@@ -48,7 +48,7 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 * [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во View
 * [Grid](wiki/Grid) - тесная интеграция с CRUD
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
-
+* Есть пересечение между помощниками [Layout](wiki/Layout) и [View](wiki/View), надо бы их разрулить
 
 ## FAQ
 
