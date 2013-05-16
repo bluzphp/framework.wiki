@@ -3,23 +3,33 @@
 
 ## Настройки
 
-Пример настроек для работы Mailer'а через SMTP сервер, если указаны логин и пароль, то так же будет проведена авторизация:
+Пример настроек для работы Mailer'а через SMTP сервер (больше информации по настройкам на страничке [PHPMailer](https://github.com/Synchro/PHPMailer)):
 
 ```
 <?php
 "mailer" => array(
         "subjectTemplate" => "Bluz - %s",
+        // email is required
         "from" => [
             "email" => "no-reply@domain.com",
             "name" => "Bluz"
         ],
-        // if need SMTP transport
-        "smtp" => [
-            "host" => "smtp.domain.com",
-            "port" => "2500",
-            "username" => "",
-            "password" => ""
-        ]
+        // PHPMailer settings
+        // read more at https://github.com/Synchro/PHPMailer
+        "settings" => [
+            "CharSet" => "UTF-8",
+            "Mailer" => "smtp", // mail, sendmail, smtp, qmail
+            "SMTPSecure" => "ssl",
+            "Host" => "10.10.0.114",
+            "Port" => "2525",
+            "SMTPAuth" => true,
+            "Username" => "user@domain.com",
+            "Password" => "pass",
+        ],
+        // Custom Headers
+        "headers" => [
+            "PROJECT" => "Bluz",
+        ],
     )
 ```
 
