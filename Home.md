@@ -20,6 +20,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [EventManager](wiki/EventManager)
 * [Layout](wiki/Layout)
 * [Logger](wiki/Logger)
+* [Mailer](wiki/Mailer)
 * [Messages](wiki/Messages)
 * [Nil](wiki/Nil)
 * [Registry](wiki/Registry)
