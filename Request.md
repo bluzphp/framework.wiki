@@ -27,7 +27,9 @@ $Request->setParams($array);
 <?php
 return
 /**
- * @methods POST,PUT,CLI
+ * @method POST
+ * @method PUT
+ * @method CLI
  */
 function() { /*...*/ }
 ```
