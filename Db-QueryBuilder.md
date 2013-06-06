@@ -18,6 +18,9 @@ $builder->select('u')
 
 ### Методы
 
+* `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
+* `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
+
 * `limit($limit, $offset)` - `LIMIT 100 OFFSET 200`
 * `setLimit($limit)`
 * `setOffset($offset)`
