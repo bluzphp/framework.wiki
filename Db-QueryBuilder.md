@@ -10,17 +10,25 @@
 <?php
 /* @var \Bluz\Db $db */
 $builder = $db->queryBuilder();
-$builder->select('u')
-   ->from('User', 'u')
-   ->where(['u.id' => 12])
-   ->orderBy('u.name', 'ASC');
+$builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS groupName
+   ->from('users', 'u')                             // FROM users AS u
+   ->join('group', 'g', 'g.id = u.id')              // LEFT JOIN group AS g ON g.id = u.id
+   ->where('u.status', 'active')                    // u.status = 'active'
+   ->andWhere('u.address', null)                    // AND u.address IS NULL
+   ->andWhere('u.role', ['memeber', 'moderator']);  // AND u.role IN ('member', 'moderator')
+   ->orderBy('u.name', 'ASC');                      // ORDER BY u.name ASC
 ```
 
 ### Методы
 
+* `select($field [, $field[, $field]])`
+* `from()`
+* `join()`
+
 * `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
 * `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
 
-* `limit($limit, $offset)` - `LIMIT 100 OFFSET 200`
+* `limit($limit, $offset)` - обёртка для формирования `LIMIT 100 OFFSET 200`
 * `setLimit($limit)`
 * `setOffset($offset)`
+* `setPage($page)`
