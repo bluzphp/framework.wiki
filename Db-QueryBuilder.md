@@ -21,9 +21,18 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
 
 ### Методы
 
-* `select($field [, $field[, $field]])`
-* `from()`
-* `join()`
+* `select($field [, $field[, $field ...]])`
+
+* `from($table, $alias)`
+
+* `join($table, $alias, $condition)`
+* `leftJoin($table, $alias, $condition)`
+* `rightJoin($table, $alias, $condition)`
+* `innerJoin($table, $alias, $condition)`
+
+* `where($rule [,$rule [, $rule ... ]])` - устанавливает параметры `WHERE`
+* `andWhere($rule [,$rule [, $rule ... ]])` - добавляет условие через `AND`
+* `orWhere($rule [,$rule [, $rule ... ]])` - добавляет условие через `OR`
 
 * `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
 * `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
