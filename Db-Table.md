@@ -90,8 +90,12 @@ $user = Users\Table::findRow([123,'abc']);
 Pages\Table::findWhere(['alias'=>'foo']);
 // WHERE alias = 'foo' OR 'alias' = 'bar'
 Pages\Table::findWhere(['alias'=>'foo'], ['alias'=>'bar']);
+// WHERE alias IN ('foo','bar');
+Pages\Table::findWhere(['alias'=> ['foo', 'bar']]);
 // WHERE (alias = 'foo' AND userId = 2) OR ('alias' = 'bar' AND userId = 4)
 Pages\Table::findWhere(['alias'=>'foo', 'userId'=> 2], ['alias'=>'foo', 'userId'=>4]);
 // WHERE alias LIKE ('some%')
 Pages\Table::findWhere(['alias LIKE'=>'some%']);
+// WHERE alias IS NULL
+Pages\Table::findWhere(['alias'=>null]);
 ```
