@@ -37,6 +37,13 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
 * `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
 * `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
 
+* `groupBy($field)` - устанавливает группировку (перетирает предыдущую)
+* `addGroupBy($field)` - добавляет группировку
+
+* `havingBy($rile, $params = [])`
+* `andHavingBy($rile, $params = [])`
+* `orHavingBy($rile, $params = [])`
+
 * `limit($limit, $offset)` - обёртка для формирования `LIMIT 100 OFFSET 200`
 * `setLimit($limit)`
 * `setOffset($offset)`
