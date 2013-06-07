@@ -48,3 +48,6 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
 * `setLimit($limit)`
 * `setOffset($offset)`
 * `setPage($page)`
+
+* `getSql()`
+* `__toString()`
