@@ -8,8 +8,9 @@
 
 ```
 <?php
+use \Bluz\Db\Query;
 /* @var \Bluz\Db $db */
-$builder = $db->queryBuilder();
+$builder = new Query\SelectBuilder();
 $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS groupName
    ->from('users', 'u')                             // FROM users AS u
    ->join('group', 'g', 'g.id = u.id')              // LEFT JOIN group AS g ON g.id = u.id
