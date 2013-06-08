@@ -22,14 +22,7 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
 
 ### Методы
 
-* `select($field [, $field[, $field ...]])`
-
 * `from($table, $alias)`
-
-* `join($table, $alias, $condition)`
-* `leftJoin($table, $alias, $condition)`
-* `rightJoin($table, $alias, $condition)`
-* `innerJoin($table, $alias, $condition)`
 
 * `where($rule [,$rule [, $rule ... ]])` - устанавливает параметры `WHERE`
 * `andWhere($rule [,$rule [, $rule ... ]])` - добавляет условие через `AND`
@@ -38,6 +31,21 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
 * `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
 * `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
 
+* `limit($limit, $offset)` - обёртка для формирования `LIMIT 100 OFFSET 200`
+* `setLimit($limit)`
+
+* `getSql()`
+* `__toString()`
+
+#### SelectBuilder
+
+* `select($field [, $field[, $field ...]])`
+
+* `join($table, $alias, $condition)`
+* `leftJoin($table, $alias, $condition)`
+* `rightJoin($table, $alias, $condition)`
+* `innerJoin($table, $alias, $condition)`
+
 * `groupBy($field)` - устанавливает группировку (перетирает предыдущую)
 * `addGroupBy($field)` - добавляет группировку
 
@@ -45,10 +53,16 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
 * `andHavingBy($rile, $params = [])`
 * `orHavingBy($rile, $params = [])`
 
-* `limit($limit, $offset)` - обёртка для формирования `LIMIT 100 OFFSET 200`
-* `setLimit($limit)`
 * `setOffset($offset)`
 * `setPage($page)`
 
-* `getSql()`
-* `__toString()`
+#### InsertBuilder
+* `insert($table)`
+* `set($key, $value)`
+
+#### UpdateBuilder
+* `update($table)`
+* `set($key, $value)`
+
+#### DeleteBuilder
+* `delete()`
