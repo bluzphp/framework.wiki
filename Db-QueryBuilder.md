@@ -20,9 +20,26 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
    ->orderBy('u.name', 'ASC');                      // ORDER BY u.name ASC
 ```
 
+```
+       | select | insert | update | delete
+select |   x    |        |        |
+insert |        |    x   |        | 
+update |        |        |    x   | 
+delete |        |        |        |    x
+from   |   x    |        |    ?   |    x
+join   |   x    |        |    ?   |    ?
+where  |   x    |        |    x   |    x
+group  |   x    |        |        |
+having |   x    |        |        |
+order  |   x    |        |    x   |    x
+limit  |   x    |        |    x   |    x
+set    |        |    x   |    x   | 
+```
+
+
 ### Методы
 
-* `from($table, $alias)`
+* `from($table, $alias)` - общий метод для `SELECT`
 
 * `where($rule [,$rule [, $rule ... ]])` - устанавливает параметры `WHERE`
 * `andWhere($rule [,$rule [, $rule ... ]])` - добавляет условие через `AND`
