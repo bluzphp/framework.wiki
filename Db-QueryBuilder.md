@@ -14,9 +14,9 @@ $builder = new Query\SelectBuilder();
 $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS groupName
    ->from('users', 'u')                             // FROM users AS u
    ->join('group', 'g', 'g.id = u.id')              // LEFT JOIN group AS g ON g.id = u.id
-   ->where(['u.status' => 'active'])                // u.status = 'active'
-   ->andWhere(['u.address' => null])                // AND u.address IS NULL
-   ->andWhere(['u.role' => ['memeber', 'moderator']]);  // AND u.role IN ('member', 'moderator')
+   ->where('u.status = ?', 'active')                // u.status = 'active'
+   ->andWhere('u.address IS NULL')                  // AND u.address IS NULL
+   ->andWhere('u.role IN (`memeber`, `moderator`'); // AND u.role IN ('member', 'moderator')
    ->andWhere('u.name LIKE (?)', 'A%');             // AND u.name LIKE 'A%'
    ->orderBy('u.name', 'ASC');                      // ORDER BY u.name ASC
 ```
