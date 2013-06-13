@@ -17,6 +17,9 @@ $builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS gro
    ->where('u.status = ?', 'active')                // u.status = 'active'
    ->andWhere('u.address IS NULL')                  // AND u.address IS NULL
    ->andWhere('u.role IN (`user`, `moderator`)');   // AND u.role IN ('user', 'moderator')
+   ->andWhere(
+       $this->or(['g.id = ?', 1], ['g.id = ?', 2, \PDO::TYPE_INTEGER])
+   );                                               // AND (g.id = 1 OR g.id = 2)
    ->andWhere('u.name LIKE (?)', 'A%');             // AND u.name LIKE 'A%'
    ->orderBy('u.name', 'ASC');                      // ORDER BY u.name ASC
 ```
