@@ -10,7 +10,7 @@
 <?php
 use \Bluz\Db\Query;
 /* @var \Bluz\Db $db */
-$builder = new Query\SelectBuilder();
+$builder = new Query\Select();
 $builder->select('u.*', 'g.name AS groupName')      // SELECT u.*, g.name AS groupName
    ->from('users', 'u')                             // FROM users AS u
    ->join('u', 'group', 'g', 'g.id = u.id')         // LEFT JOIN group AS g ON g.id = u.id
@@ -51,7 +51,7 @@ set    |        |    x   |    x   |
 * `getParameters()` - возвращает все параметры из подстановки
 * `__toString()`
 
-#### SelectBuilder
+#### Select
 
 * `select($field [, $field[, $field ...]])`
 * `from($table, $alias)`
@@ -74,11 +74,11 @@ set    |        |    x   |    x   |
 * `andHavingBy($condition [,$value [, $value ... ]])`
 * `orHavingBy($condition [,$value [, $value ... ]])`
 
-#### InsertBuilder
+#### Insert
 * `insert($table)`
 * `set($key, $value)`
 
-#### UpdateBuilder
+#### Update
 * `update($table)`
 * `set($key, $value)`
 * `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
