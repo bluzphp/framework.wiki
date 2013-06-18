@@ -10,10 +10,11 @@ Bluz фреймворк предназначен для проектов сре�
 * [ACL](wiki/Acl)
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache)
-* [Config] (wiki/Config)
+* [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
 * [Controller] (wiki/Controller)
 * [Crud](wiki/Crud)
 * [DB](wiki/Db), [DB Row](wiki/Db-Row), [DB Table](wiki/Db-Table)
+* [Db QueryBuilder](wiki/Db-QueryBuilder) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
 * [Debug](wiki/Debug)
 * [Filter](wiki/Filter)
 * [Grid](wiki/Grid)
@@ -44,8 +45,7 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 
 * [Auth](wiki/Auth) адаптеры - расширить функционал, добавить возможность использование сторонней авторизации аля через социалки, дополнительное требование - привязка нескольких средств авторизации к одному юзеру
 * [Crud](wiki/Crud) - должен быть действительно удобным, правильный CRUD экономит уйму времени
-* [Db](wiki/Db) - таки не очень удобен, надо бы продумать более тщательный подход
-* [Db QueryBuilder](wiki/Db-QueryBuilder) - конструкторы SQL запросов уже становятся нормой для всех фреймворков, вот бы и нам стоит выбрать какой-нить из уже готовых
+* [Db](wiki/Db) - таки не очень удобен, надо бы продумать более тщательный подход, плюс надо бы привести использование к одному формату
 * Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
 * [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во View
 * [Grid](wiki/Grid) - тесная интеграция с CRUD
