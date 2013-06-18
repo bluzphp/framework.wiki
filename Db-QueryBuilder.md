@@ -18,8 +18,9 @@ $builder->select('u.*', 'g.name AS groupName')      // SELECT u.*, g.name AS gro
    ->andWhere('u.address IS NULL')                  // AND u.address IS NULL
    ->andWhere('u.role IN (?)', ['user', 'moderator']);   // AND u.role IN ('user', 'moderator')
    ->andWhere('g.id = ? OR g.id = ?', 1, 2)         // AND (g.id = 1 OR g.id = 2)
-   ->andWhere('u.name LIKE (?)', 'A%');             // AND u.name LIKE 'A%'
-   ->orderBy('u.name', 'ASC');                      // ORDER BY u.name ASC
+   ->andWhere('u.name LIKE (?)', 'A%')              // AND u.name LIKE 'A%'
+   ->orderBy('u.name', 'ASC')                       // ORDER BY u.name ASC
+   ->limit(10)                                      // LIMIT 10 OFFSET 0
 ```
 
 ```
@@ -60,13 +61,13 @@ set    |        |    x   |    x   |
 * `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
 * `groupBy($field)` - устанавливает группировку (перетирает предыдущую)
 * `addGroupBy($field)` - добавляет группировку
+* `limit($limit, $offset = 0)` - обёртка для формирования `LIMIT 100 OFFSET 200`
+* `setLimit($limit)`
+* `setOffset($offset)`
+* `setPage($page)` - обёртка для формирования `LIMIT 100 OFFSET 200`, для использования должен быть установлен limit
 * `havingBy($condition [,$value [, $value ... ]])`
 * `andHavingBy($condition [,$value [, $value ... ]])`
 * `orHavingBy($condition [,$value [, $value ... ]])`
-* `limit($limit)` - обёртка для формирования `LIMIT 100 OFFSET 200`
-* `getLimit($limit)`
-* `setOffset($offset)`
-* `setPage($page)`
 
 #### InsertBuilder
 * `insert($table)`
@@ -78,8 +79,9 @@ set    |        |    x   |    x   |
 * `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
 * `andWhere($condition [,$value [, $value ... ]])` - добавляет условие через `AND`
 * `orWhere($condition [,$value [, $value ... ]])` - добавляет условие через `OR`
-* `limit($limit)` - обёртка для формирования `LIMIT 100`
-* `getLimit($limit)`
+* `limit($limit, $offset = 0)` - обёртка для формирования `LIMIT 100 OFFSET 200`
+* `setLimit($limit)`
+* `setOffset($offset)`
 
 #### DeleteBuilder
 * `delete()`
@@ -87,5 +89,6 @@ set    |        |    x   |    x   |
 * `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
 * `andWhere($condition [,$value [, $value ... ]])` - добавляет условие через `AND`
 * `orWhere($condition [,$value [, $value ... ]])` - добавляет условие через `OR`
-* `limit($limit)` - обёртка для формирования `LIMIT 100`
-* `getLimit($limit)`
+* `limit($limit, $offset = 0)` - обёртка для формирования `LIMIT 100 OFFSET 200`
+* `setLimit($limit)`
+* `setOffset($offset)`
