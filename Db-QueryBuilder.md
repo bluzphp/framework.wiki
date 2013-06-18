@@ -11,15 +11,13 @@
 use \Bluz\Db\Query;
 /* @var \Bluz\Db $db */
 $builder = new Query\SelectBuilder();
-$builder->select('u.*', 'g.name AS groupName'])     // SELECT u.*, g.name AS groupName
+$builder->select('u.*', 'g.name AS groupName')      // SELECT u.*, g.name AS groupName
    ->from('users', 'u')                             // FROM users AS u
-   ->join('group', 'g', 'g.id = u.id')              // LEFT JOIN group AS g ON g.id = u.id
+   ->join('u', 'group', 'g', 'g.id = u.id')         // LEFT JOIN group AS g ON g.id = u.id
    ->where('u.status = ?', 'active')                // u.status = 'active'
    ->andWhere('u.address IS NULL')                  // AND u.address IS NULL
-   ->andWhere('u.role IN (`user`, `moderator`)');   // AND u.role IN ('user', 'moderator')
-   ->andWhere(
-       $this->or(['g.id = ?', 1], ['g.id = ?', 2, \PDO::TYPE_INTEGER])
-   );                                               // AND (g.id = 1 OR g.id = 2)
+   ->andWhere('u.role IN (?)', ['user', 'moderator']);   // AND u.role IN ('user', 'moderator')
+   ->andWhere('g.id = ? OR g.id = ?', 1, 2)         // AND (g.id = 1 OR g.id = 2)
    ->andWhere('u.name LIKE (?)', 'A%');             // AND u.name LIKE 'A%'
    ->orderBy('u.name', 'ASC');                      // ORDER BY u.name ASC
 ```
