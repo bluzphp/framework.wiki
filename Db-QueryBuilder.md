@@ -42,8 +42,13 @@ set    |        |    x   |    x   |
 
 ### Методы
 
-* `getSql()`
-* `getQuery()`
+* `execute()` - сгенерировать и выполнить запрос
+* `getSql()` - генерирует и возвращает SQL запрос
+* `getQuery()` - генерирует и возвращает SQL запрос с подстановками, необходим для проверки результата
+* `setParameter($key, $value, $type = \PDO::PARAM_STR)` - устанавливает параметр для подстановки в запрос
+* `setParameters(array $params, array $types = array())` - устанавливает все параметры за раз
+* `getParameter($key)` - возвращает параметр из подстановки
+* `getParameters()` - возвращает все параметры из подстановки
 * `__toString()`
 
 #### SelectBuilder
