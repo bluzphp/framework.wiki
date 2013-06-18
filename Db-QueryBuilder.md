@@ -43,37 +43,30 @@ set    |        |    x   |    x   |
 
 ### Методы
 
-* `from($table, $alias)` - общий метод для `SELECT`
-
-* `where($rule [,$rule [, $rule ... ]])` - устанавливает параметры `WHERE`
-* `andWhere($rule [,$rule [, $rule ... ]])` - добавляет условие через `AND`
-* `orWhere($rule [,$rule [, $rule ... ]])` - добавляет условие через `OR`
-
-* `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
-* `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
-
-* `limit($limit, $offset)` - обёртка для формирования `LIMIT 100 OFFSET 200`
-* `setLimit($limit)`
-
 * `getSql()`
+* `getQuery()`
 * `__toString()`
 
 #### SelectBuilder
 
 * `select($field [, $field[, $field ...]])`
-
+* `from($table, $alias)`
 * `join($table, $alias, $condition)`
 * `leftJoin($table, $alias, $condition)`
 * `rightJoin($table, $alias, $condition)`
 * `innerJoin($table, $alias, $condition)`
-
+* `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
+* `andWhere($condition [,$value [, $value ... ]])` - добавляет условие через `AND`
+* `orWhere($condition [,$value [, $value ... ]])` - добавляет условие через `OR`
+* `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
+* `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
 * `groupBy($field)` - устанавливает группировку (перетирает предыдущую)
 * `addGroupBy($field)` - добавляет группировку
-
-* `havingBy($rile, $params = [])`
-* `andHavingBy($rile, $params = [])`
-* `orHavingBy($rile, $params = [])`
-
+* `havingBy($condition [,$value [, $value ... ]])`
+* `andHavingBy($condition [,$value [, $value ... ]])`
+* `orHavingBy($condition [,$value [, $value ... ]])`
+* `limit($limit)` - обёртка для формирования `LIMIT 100 OFFSET 200`
+* `getLimit($limit)`
 * `setOffset($offset)`
 * `setPage($page)`
 
@@ -84,6 +77,17 @@ set    |        |    x   |    x   |
 #### UpdateBuilder
 * `update($table)`
 * `set($key, $value)`
+* `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
+* `andWhere($condition [,$value [, $value ... ]])` - добавляет условие через `AND`
+* `orWhere($condition [,$value [, $value ... ]])` - добавляет условие через `OR`
+* `limit($limit)` - обёртка для формирования `LIMIT 100`
+* `getLimit($limit)`
 
 #### DeleteBuilder
 * `delete()`
+* `from($table, $alias)`
+* `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
+* `andWhere($condition [,$value [, $value ... ]])` - добавляет условие через `AND`
+* `orWhere($condition [,$value [, $value ... ]])` - добавляет условие через `OR`
+* `limit($limit)` - обёртка для формирования `LIMIT 100`
+* `getLimit($limit)`
