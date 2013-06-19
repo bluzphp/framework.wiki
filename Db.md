@@ -38,26 +38,16 @@ $db->setConnect(array(
 <?php
 // quote variable
 $db->quote($id)
+// quote column name
+$db->quoteIdentifier($column)
 ```
 
-### Запросы
+### Запрос
 
 ```
 <?php
 // query
 $db->query("SET NAMES 'utf8'");
-
-// plain insert/update/delete
-// insert
-$db->insert('some_table', array('col1'=>'foo', 'col2'=>'bar'));
-
-// update
-$db->update('some_table', array('col1'=>'bar', 'col2'=>'foo'), array('id'=>1));
-$db->update('some_table', array('col1'=>'bar', 'col2'=>'foo'), 'id = 1');
-
-// delete
-$db->delete('some_table', array('id'=>1));
-$db->delete('some_table', 'id = 1');
 ```
 
 ### Выборки
