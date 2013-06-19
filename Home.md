@@ -13,8 +13,9 @@ Bluz фреймворк предназначен для проектов сре�
 * [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
 * [Controller] (wiki/Controller)
 * [Crud](wiki/Crud)
-* [DB](wiki/Db), [DB Row](wiki/Db-Row), [DB Table](wiki/Db-Table)
-* [Db QueryBuilder](wiki/Db-QueryBuilder) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
+* [DB](wiki/Db)
+* [DB Row](wiki/Db-Row), [DB Table](wiki/Db-Table)
+* [Db QueryBuilder](wiki/Db-Query) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
 * [Debug](wiki/Debug)
 * [Filter](wiki/Filter)
 * [Grid](wiki/Grid)
