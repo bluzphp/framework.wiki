@@ -12,6 +12,12 @@
         "name" => "bluz",
         "user" => "root",
         "pass" => "",
+        "options" => array(
+            \PDO::ATTR_PERSISTENT => true
+        )
+    ),
+    "attributes" => array(
+        \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION
     ),
     "defaultAdapter" => true
 ),
