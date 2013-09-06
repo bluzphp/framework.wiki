@@ -39,12 +39,6 @@ updated
 <?php
 // login/password
 Auth\Table::getInstance()->authenticateEquals($login, $password);
-
-// ldap
-$ldapAuth = $this->api('ldap', 'auth');
-if (!$ldapAuth($login, $password)) {
-    throw new Exception('Wrong credentials');
-}
 ```
 
 Проверка на "вшивость":
@@ -58,9 +52,10 @@ if ($identity = $auth->getIdentity()) {
 ## TODO TBD
 Система авторизация должна поддерживать следующие провайдеры:
 * по умолчанию - связка логин/пароль - данный функционал вынесен в \Application\Auth\Table
-* LDAP - проверка через LDAP сервер - данный функционал вынесене в api ldap/auth
 * Facebook
 * Twitter - данный функционал вынесен в контроллер twitter\auth
 * LinkedIn
 * VKontakte
 * OpenID
+
+Для реализации последних стоит использовать [guzzle](http://guzzlephp.org/)
