@@ -154,7 +154,31 @@ app()->reload(); // anywhere
 $this->reload(); // inside controller closure
 ```
 
-* reload() - релоад текущей страницы - применяется для предотвращения сообщения о повторной отправки данных посредством POST, а так же для AJAX запросов
-* redirect($url) - редирект на заданный URL - работает как для обычных, так и для AJAX запросов
-* redirectTo($module, $controller, $params) - редирект на заданный контроллер
-* user() - возвращает текущего пользователя, если таковой есть
+#### redirect
+Перенаправление на заданный URL - работает как для обычных, так и для AJAX запросов, для них будет отправлен заголовок `Bluz-Redirect: $url`
+
+Синтаксис:
+```
+<?php 
+app()->redirect($url); // anywhere
+$this->redirect($url); // inside controller closure
+```
+#### redirectTo
+Перенаправление на заданный контроллер.
+
+Синтаксис:
+```
+<?php 
+app()->redirectTo($module, $controller, $params); // anywhere
+$this->redirectTo($module, $controller, $params); // inside controller closure
+```
+
+#### user
+Возвращает текущего пользователя, если таковой есть.
+
+Синтаксис:
+```
+<?php 
+app()->user(); // anywhere
+$this->user(); // inside controller closure
+```
