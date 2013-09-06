@@ -1,16 +1,28 @@
 ## Описание
 
-Я думаю, это должен быть пакет, который являет собой лишь оболочкой для настройки gettext, хотя использования адаптеров типа array и(или) Db я не исключаю, но надо дважды подумать, чтобы не написать велосипед.
+На данном этапе, Translate являет собой лишь оболочкой для настройки `gettext`, хотя использования адаптеров типа array и(или) Db я не исключаю, но пока это лишь в планах.
 
-Я использовал в проекте простые функции _n() и __() как враперы для translate, но как бы в фреймворке появлений функций не комильфо - ~~но кто нам тут указ~~ - создать функцию в NS можно, но использовать неудобно, проще статический класс с набором функций, но тоже много буков, так что встречайте +2 функции в глобальной области видимости.
+В фреймворке используются функции `_n()` и `__()` как враперы для Translate, хотя как бы в фреймворке появлений функций не комильфо - ~~но кто нам тут указ~~ - создать функцию в NS можно, но использовать неудобно, проще статический класс с набором функций, но тоже много буков, так что встречайте +2 функции в глобальной области видимости:
+
+* `__($text[, $params])` - обёртка над функцией [gettext](http://www.php.net/manual/en/function.gettext.php) +  [sprintf](http://www.php.net/manual/en/function.sprintf.php)
+* `_n($text1, $text2, int $n [, $params])` - обёртка над функцией [ngettext](http://www.php.net/manual/en/function.ngettext.php) +  [sprintf](http://www.php.net/manual/en/function.sprintf.php)
 
 ## Настройки
 
 ```
 <?php
 "translator" => array(
-    "domain" => "messages",
+    // call inside: 
+    //    setlocale(LC_MESSAGES, $locale)
+    //    putenv('LC_ALL=' . $locale);
+    //    putenv('LANG=' . $locale);
+    //    putenv('LANGUAGE=' . $locale);
     "locale" => "ru_RU",
+    // call inside: 
+    //    bindtextdomain($locale, $path)
+    //    textdomain($locale)
+    //    bind_textdomain_codeset($this->domain, 'UTF-8');
+    "domain" => "messages",
     "path" => PATH_DATA .'/locale'
 )
 ```
@@ -38,5 +50,5 @@ _n('%d comment', '%d comments', 4, 4)
 
 // plural form + sprintf
 // equal to sprintf(ngettext('%d comment', '%d comments', 4), 4, 'Topic')
-_n('%d comment to %s', '%d comments to %s', 4, 'Topic')
+_n('%d comment to %s', '%d comments to %s', 4, 4, 'Topic')
 ```
