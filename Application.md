@@ -1,8 +1,8 @@
 ## Описание
-Наше приложение
+Наше приложение, некий God Object
 
 ## Настройка
-Начинаем все с document root'a:
+Начинаем все с document root'a, вот вам пример `.htaccess` (в [skeleton](https://github.com/bluzphp/skeleton) он уже есть), с его помощью все запросы будут заворачиваться на `index.php`:
 
 ```
 # setup environment
@@ -33,6 +33,7 @@ RewriteRule ^.*$ index.php [NC,L]
 </IfModule>
 ```
 
+А вот и пример `index.php` взятый из [skeleton](https://github.com/bluzphp/skeleton):
 ```
 <?php
 // public/index.php
@@ -77,10 +78,14 @@ try {
     // Environment
     $env = isset($_SERVER['BLUZ_ENV'])? $_SERVER['BLUZ_ENV']:'production';
 
+    /**
+     * @var \Application\Bootstrap $app
+     */
     $app = \Application\Bootstrap::getInstance();
     $app->init($env)
-        ->process()
-        ->render();
+        ->process();
+    $app->render();
+    $app->finish();
 } catch (Exception $e) {
     require_once 'error.php';
 }
@@ -93,19 +98,17 @@ try {
 1. Обрабатывается входящий запрос посредством объекта `Request`
   * Если это XMLHTTPRequest - то вызывается метод `useLayout(false)`
 2. Запускается процессинг роутеров, который вносит коррективы в объект `Request`
-  * Если есть входящий параметр `_json` - то вызывается метод `useJson(true)`
 3. Запускается диспатч конкретного контроллера:
   * Берётся рефлексия от контрроллера
   * Бросается событие `dispatch`
   * Проверяется доступ согласно `Acl`
-  * Проверяем попадание во `View\Cache`
+  * Проверяем попадание в `Cache`
   * Еще раз перетираем параметры Request по текущим параметрам (могут отличаться)
   * Инициализируем View контроллера
   * Подключаем bootstrap.php данного модуля, если таковой есть
   * Подключаем контроллер
   * Запускаем функцию контроллера
-  * Обрабатываем ответ контроллера (описание можно найти на странице контроллера)
-
+  * Обрабатываем ответ контроллера (описание можно найти на странице [контроллера](https://github.com/bluzphp/framework/wiki/Controller#%D0%92%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%89%D0%B0%D0%B5%D0%BC-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5))
 
 ## Использование
 Методы/геттеры инициализации пакетов фреймворка:
@@ -116,17 +119,22 @@ try {
 * getConfig
 * getDb
 * getEventManager
+* getMailer
 * getMessages
 * getLayout
 * getLoader
+* getLogger
 * getRegistry
 * getRequest
 * getRouter
 * getSession
+* getTranslator
+* getView() - создаёт новый экземпляр класса View для передачи его внутрь контроллера.
 
 Ещё методы:
+* getPath() - возвращает путь к приложение на файловой системе
 * getConfigData($section, $subsection) - возвращает конфигурацию системы, можно указать конкретный узел
-* hasMessage - проверяет был ли инициализирован пакет Messages
+* hasMessage() - проверяет был ли инициализирован пакет Messages
 * log($message) - системное логирование
 
 Методы для работы с выводом:
