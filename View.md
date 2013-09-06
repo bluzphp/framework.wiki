@@ -116,7 +116,13 @@ function() {
 
 ## Помощники вида
 
-### ahref(\string $text, \string $href, array $attributes = [])
+### ahref
+Синтаксис:
+
+```
+<?=$this->ahref(\string $text, \string $href, array $attributes = [])
+```
+
 Создаёт ссылку `<a>`, если `$href == null`, ссылка не будет построена; если ссылка является текущей, к классу ссылки будет прибавлен класс `on`:
 
 ```
@@ -130,11 +136,19 @@ function() {
 <a href="/users/profile/id/13" class="button">Profile</a>
 ```
 
-
-### api(\string $module, \string $method, $params = array())
+### api
+Синтаксис:
+```
+<?=$this->api(\string $module, \string $method, $params = array())
+```
 Вызывает соответствующий API-метод указанного модуля
 
-### baseUrl(\string $file = null)
+### baseUrl
+Синтаксис:
+```
+<?=$this->baseUrl(\string $file = null)
+```
+
 Добавляет к переданному URL базовый URL системы, или просто возвращает baseUrl:
 
 ```
@@ -145,7 +159,11 @@ function() {
 <img src="/radactor/logo.png" alt="Logo"/>
 ```
 
-### breadCrumbs(array $data = [])
+### breadCrumbs
+Синтаксис:
+```
+<?=$this->breadCrumbs(array $data = [])
+```
 Установка/получение списка "хлебных крошек":
 
 ```
@@ -166,7 +184,11 @@ $this->getLayout()->breadCrumbs([
 </ul>
 ```
 
-### controller(\string $controller = null)
+### controller
+Синтаксис:
+```
+<?=$this->controller(\string $controller = null)
+```
 Данный метод возвращает текущий контроллер, или сверяет текущий с запрашиваемым:
 
 ```
@@ -177,7 +199,11 @@ Home Page
 <?php endif; ?>
 ```
 
-### dispatch($module, $controller, $params = array())
+### dispatch
+Синтаксис:
+```
+<?=$this->dispatch($module, $controller, $params = array())
+```
 Запускает указанный контроллер с перечисленными параметрами, при этом параметры переданные в массиве имеют приоритет над параметрами из запроса, параметры запроса будут так же доступны в объекте Request:
 
 ```
@@ -191,7 +217,11 @@ $request->id == 42;
 $request->getQuery('id') == 9; // HTTP only
 ```
 
-### headScript(\string $script = null)
+### headScript
+Синтаксис:
+```
+<?=$this->headScript(\string $script = null)
+```
 Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из View. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
 Если layout отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
 
@@ -221,10 +251,18 @@ $.ready(function(){
 
 ```
 
-### headStyle(\string $style = null, $media = 'all')
+### headStyle
+Синтаксис:
+```
+<?=$this->headStyle(\string $style = null, $media = 'all')
+```
 Назначение аналогично headScript, но применительно к CSS стилям.
 
-### meta(\string $name = null, string $content = null)
+### meta
+Синтаксис:
+```
+<?=$this->meta(\string $name = null, string $content = null)
+```
 Добавление meta тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
 
 ```
@@ -244,7 +282,11 @@ $this->meta('description', $page->description);
 </head>
 ```
 
-### module(\string $module = null)
+### module
+Синтаксис:
+```
+<?=$this->module(\string $module = null)
+```
 Данный метод возвращает текущий модуль, или сверяет текущий с запрашиваемым:
 
 ```
@@ -255,7 +297,11 @@ Our Forum
 <?php endif; ?>
 ```
 
-### link(string $src = null, string $rel = 'stylesheet')
+### link
+Синтаксис:
+```
+<?=$this->link(string $src = null, string $rel = 'stylesheet')
+```
 Добавление link тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
 
 ```
@@ -273,21 +319,33 @@ $this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
 </head>
 ```
 
-### partial($__template, $__params = array())
+### partial
+Синтаксис:
+```
+<?=$this->partial($template, $params = array())
+```
 Вывод другого шаблона внутри нашего:
 
 ```
 <?php $this->partial('/partial/table.phtml', array('rows' => $data)) ?>
 ```
 
-### partialLoop($template, $data = [], $params = [])
+### partialLoop
+Синтаксис:
+```
+<?=$this->partialLoop($template, $data = [], $params = [])
+```
 Вывод другого шаблона в цикле, который бегает по массиву $data, ключ массива будет передан в качестве переменной `$partialKey`, значение массива в `$partialValue`
 
 ```
 <?php $this->partialLoop('/partial/tr.phtml', $rows) ?> 
 ```
 
-### script(\string $src = null)
+### script
+Синтаксис:
+```
+<?=$this->script(\string $src = null)
+```
 Формирует строку для подключения javascript-кода к HTML. Может подключать как внешние файлы, так и локальные, может оборачивать inline-скрипты:
 
 ```
@@ -315,10 +373,18 @@ $this->script('
 </script>
 ```
 
-### style(\string $style, $media = 'all')
+### style
+Синтаксис:
+```
+<?=$this->style(\string $style, $media = 'all')
+```
 Аналогично помощнику `script()`, но уже касательно CSS.
 
-### title(\string $title = null, $position = 'replace', $separator = ' :: ')
+### title
+Синтаксис:
+```
+<?=$this->title(\string $title = null, $position = 'replace', $separator = ' :: ')
+```
 Изменяет заголовок HTML (тот что в теге `<head>`), можно заменить существующий заголовок, или добавить в начало, либо конец текущего:
 
 ```
@@ -331,8 +397,16 @@ $this->title('World', View::POS_APPEND, ' ');
 $this->title();
 ```
 
-### url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
+### url
+Синтаксис:
+```
+<?=$this->url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
+```
 Формирует ссылку на указанный контроллер, согласно прописанных в системе роутов. Если указан флаг `$checkAccess` то так же проверяет доступ по правилам описанных в ACL, в случае, если нет доступа - вернёт `null`, что влияет на поведение помощника `ahref()`, который в этом случае не построит ссылку.
 
-### widget($module, $widget, $params = [])
+### widget
+Синтаксис:
+```
+<?=$this->widget($module, $widget, $params = [])
+```
 Вызывает указанный виджет.
