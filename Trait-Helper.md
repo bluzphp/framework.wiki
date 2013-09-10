@@ -36,8 +36,6 @@ return function ($text) {
 <?php
 $my = new My();
 $my->foo('Hello!'); // => Hello!
-// or call static
-My::foo('World!'); // => World!
 ```
 
 ## Внимание
