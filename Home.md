@@ -12,9 +12,9 @@ Bluz фреймворк предназначен для проектов сре�
 * [Cache](wiki/Cache)
 * [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
 * [Controller] (wiki/Controller), [Crud] (wiki/Controller-Crud), [Rest] (wiki/Controller-Rest)
-* [Crud](wiki/Crud)
-* [DB](wiki/Db) - обёртка над PDO
-* [DB Row](wiki/Db-Row), [DB Table](wiki/Db-Table)
+* [Crud](wiki/Crud), [Crud Table](wiki/Crud-Table)
+* [Db](wiki/Db) - обёртка над PDO
+* [Db Row](wiki/Db-Row), [Db Table](wiki/Db-Table)
 * [Db Query](wiki/Db-Query) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
 * [Debug](wiki/Debug)
 * [Filter](wiki/Filter)
