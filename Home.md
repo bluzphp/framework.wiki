@@ -11,7 +11,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache)
 * [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
-* [Controller] (wiki/Controller)
+* [Controller] (wiki/Controller), [Crud] (wiki/Controller-Crud), [Rest] (wiki/Controller-Rest)
 * [Crud](wiki/Crud)
 * [DB](wiki/Db) - обёртка над PDO
 * [DB Row](wiki/Db-Row), [DB Table](wiki/Db-Table)
