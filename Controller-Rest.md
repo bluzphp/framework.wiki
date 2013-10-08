@@ -5,7 +5,7 @@
 Нет
 
 ## Использование
-Можно обернуть в анонимную функцию-контроллер:
+Данный класс можно обернуть в анонимную функцию-контроллер:
 ```
 <?php
 return function() {
@@ -22,6 +22,8 @@ $restController = new Controller\Rest();
 $restController->setCrud(Test\Crud::getInstance());
 return $restController;
 ```
+
+Представление для данного контроллера не требуется, всё по умолчанию бегает в формате JSON.
 
 ## Описание RESTful
 Краткий пересказ [поведения RESTful сервиса](http://anton.shevchuk.name/php/create-restful-api/).
@@ -52,7 +54,7 @@ POST   /module/rest/id -> 501 // error, not used in REST
 ```
 PATCH  /module/rest/
 PUT    /module/rest/   -> 200 // all items was updated or
-                        -> 207 // multi-status ?
+                       -> 207 // multi-status ?
 PATCH  /module/rest/id
 PUT    /module/rest/id -> 200 // item was updated or
                        -> 304 // item not modified or
