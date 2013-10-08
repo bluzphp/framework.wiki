@@ -10,7 +10,7 @@
 <?php
 return function() {
     $restController = new Controller\Rest();
-    $restController->setCrud(Test\Crud::getInstance());
+    $restController->setCrud(Model\Crud::getInstance());
     return $restController();
 };
 ```
@@ -19,7 +19,7 @@ return function() {
 ```
 <?php
 $restController = new Controller\Rest();
-$restController->setCrud(Test\Crud::getInstance());
+$restController->setCrud(Model\Crud::getInstance());
 return $restController;
 ```
 
