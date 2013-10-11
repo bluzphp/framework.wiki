@@ -7,7 +7,7 @@ Bluz фреймворк предназначен для проектов сре�
 
 Отдельно выделю [Application](wiki/Application), как связующее звено для всех остальных компонентов:
 
-* [ACL](wiki/Acl)
+* [Acl](wiki/Acl)
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache)
 * [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
