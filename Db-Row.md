@@ -53,6 +53,8 @@ foreach($userRows as $userRow)
 
 ### Гетеры/сетеры
 
+>> А может грохнуть их, а то все эти лишние махинации не совсем вкладываются в постулат "не делать лишнего пока не припечёт"
+
 Для каждого из полей можно указать гетер/сетер, который будет подхватываться автоматически:
 
 ```
@@ -66,7 +68,7 @@ namespace Application\Users;
  */
 class Row extends \Bluz\Db\Row
 {
-    public funciton getLogin()
+    public function getLogin()
     {
         return ucfirst($this->data['login']);
     }
