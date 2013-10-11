@@ -11,13 +11,16 @@ Bluz фреймворк предназначен для проектов сре�
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache)
 * [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
-* [Controller] (wiki/Controller), [Crud] (wiki/Controller-Crud), [Rest] (wiki/Controller-Rest)
-* [Crud](wiki/Crud), [Crud Table](wiki/Crud-Table)
+* [Controller] (wiki/Controller)
+ * [Crud] (wiki/Controller-Crud)
+ * [Rest] (wiki/Controller-Rest)
+* [Crud](wiki/Crud)
+ * [Crud Table](wiki/Crud-Table)
 * [Db](wiki/Db) - обёртка над PDO
-* [Db Row](wiki/Db-Row), [Db Table](wiki/Db-Table)
-* [Db Query](wiki/Db-Query) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
+ * [Db Row](wiki/Db-Row)
+ * [Db Table](wiki/Db-Table)
+ * [Db Query](wiki/Db-Query) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
 * [Debug](wiki/Debug)
-* [Filter](wiki/Filter)
 * [Grid](wiki/Grid)
 * [EventManager](wiki/EventManager)
 * [Layout](wiki/Layout)
@@ -45,11 +48,10 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 ## TODO TBD
 
 * [Auth](wiki/Auth) адаптеры - расширить функционал, добавить возможность использование сторонней авторизации аля через социалки, дополнительное требование - привязка нескольких средств авторизации к одному юзеру
-* [Crud](wiki/Crud) - должен быть действительно удобным, правильный CRUD экономит уйму времени
-* [Db](wiki/Db) - таки не очень удобен, надо бы продумать более тщательный подход, плюс надо бы привести использование к одному формату
+* [Db](wiki/Db) - таки местами не очень удобен, надо бы продумать более тщательный подход
+* Надо бы привести работу с БД к одному формату (это касается [Db](wiki/Db) и [Db Table](wiki/Db-Table))
 * Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
 * [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во View
-* [Grid](wiki/Grid) - тесная интеграция с CRUD
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
 * Есть пересечение между помощниками [Layout](wiki/Layout) и [View](wiki/View), надо бы их разрулить
 
@@ -63,6 +65,9 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 
 * Ваш фреймворк - это какой-то антипатерн
 > Никто не идеален, но мы этого и не стесняемся
+
+* Что насчёт консольного использования?
+> Примеры в статье [CLI](wiki/CLI)
 
 * Работает ли Bluz с APC (интересует момент о логике в комментариях)
 > Работает
