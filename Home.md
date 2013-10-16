@@ -67,4 +67,4 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 > Работает
 
 * Работает ли Bluz c Zend Optimizer
-> Должен при правильной настройке
+> Должен при правильной настройке, за это отвечают параметры `opcache.save_comments` и `opcache.load_comments` - они должны быть включены (по умолчанию так и есть)
