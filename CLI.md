@@ -5,11 +5,11 @@
 Для запуска приложения мы используем параметр uri, который должен быть схож с уже привычным, набранным в адресной строке браузера:
 
 ```
-php ./public/cli.php --uri "/test/ajax/?messages=1"
+php ./bin/cli.php --uri "/test/ajax/?messages=1"
 ```
 
 Так же можно включить `DEBUG` и переключиться на необходимый `ENVIRONMENT`:
 
 ```
-php ./public/cli.php --uri "about.html" --debug --env dev
+php ./bin/cli.php --uri "about.html" --debug --env dev
 ```
