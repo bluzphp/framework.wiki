@@ -8,8 +8,14 @@
 php ./bin/cli.php --uri "/test/ajax/?messages=1"
 ```
 
-Так же можно включить `DEBUG` и переключиться на необходимый `ENVIRONMENT`:
+Можно переключиться на необходимый `ENVIRONMENT`:
 
 ```
-php ./bin/cli.php --uri "about.html" --debug --env dev
+php ./bin/cli.php --uri "about.html" --env dev
+```
+
+Так же можно включить `DEBUG` режим принудительно:
+
+```
+php ./bin/cli.php --uri "about.html" --debug
 ```
