@@ -30,7 +30,7 @@ class Table extends \Bluz\Db\Table
 По умолчанию, запрос к БД для вытаскивания сущностей имеет следующий вид:
 
 ```
-SELECT * FROM $this->table
+SELECT * FROM %%table%%
 ```
 
 Его можно изменить переопределив select:
@@ -48,6 +48,37 @@ class Table extends \Bluz\Db\Table
 ";
 }
 ```
+
+### Манипуляции с данными
+
+#### create()
+Данный метод возвращает новый эксземпляр связанного `Db\Row`:
+```
+<?php
+$row = Pages\Table::create();
+```
+#### insert($data)
+В качестве параметра ожидает массив данных в формате ключ-значение, возвращает `lastInsertId`
+
+#### update($data, $where)
+В качестве параметров ожидает массив данных в формате ключ-значение и массив условий для построения условия `WHERE`
+```
+<?php
+Pages\Table::update(['userId' => 12], ['userId' => 13, 'status' => 'public']);
+```
+> Если параметр $where окажется пуст, то словите Exception
+
+#### delete
+
+```
+<?php
+Pages\Table::delete(['userId' => 13, 'status' => 'public']);
+```
+> Если параметр $where окажется пуст, то словите Exception
+
+#### fetch
+
+#### fetchAll
 
 ### Поиск по primary key
 
@@ -82,7 +113,7 @@ $user = Users\Table::findRow([123,'abc']);
 
 ### Поиск по условию
 
-В довесок к методам `find()` и `findRow()` есть методы `findWhere()` и `findRowWhere()`:
+В довесок к методам `find()` и `findRow()` есть методы `findWhere()` и `findRowWhere()`, которые позволяют прописать условие `WHERE`:
 
 ```
 <?php
@@ -94,8 +125,16 @@ Pages\Table::findWhere(['alias'=>'foo'], ['alias'=>'bar']);
 Pages\Table::findWhere(['alias'=> ['foo', 'bar']]);
 // WHERE (alias = 'foo' AND userId = 2) OR ('alias' = 'bar' AND userId = 4)
 Pages\Table::findWhere(['alias'=>'foo', 'userId'=> 2], ['alias'=>'foo', 'userId'=>4]);
-// WHERE alias LIKE ('some%')
-Pages\Table::findWhere(['alias LIKE'=>'some%']);
 // WHERE alias IS NULL
 Pages\Table::findWhere(['alias'=>null]);
+```
+
+### Select builder
+
+Ещё один способ получить необходимой набор записей - использование конструктор запросов [Db Query](wiki/Db-Query), но чтобы нам не надо было производить лишние махинации над ним, объект `Db\Table` уже имеет метод `select()`, который вернёт нам конструктор с предустановленным `select($alias.'.*')`, `from($tableName)` и `setFetchType($rowClass)`:
+
+```
+<?php
+// WHERE p.id = 42
+Pages\Table::select()->where('p.id = ?', 42)->execute();
 ```
