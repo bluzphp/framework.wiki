@@ -55,12 +55,14 @@ foreach($userRows as $userRow)
 
 В Row существуют следующие хуки:
 
-* beforeInsert
-* afterInsert
-* beforeUpdate
-* afterUpdate
-* beforeDelete
-* afterDelete
+* beforeSave - до сохранения записи посредством `insert` или `update`
+* afterSave - после
+* beforeInsert - до сохранения записи посредством `insert` и после `beforeSave`
+* afterInsert - после
+* beforeUpdate - до сохранения записи посредством `update` и после `beforeSave`
+* afterUpdate - после
+* beforeDelete - до удаления записи
+* afterDelete - после
 
 Пример использования хуков:
 
@@ -87,7 +89,6 @@ class Row extends \Bluz\Db\Row
 ```
 
 ## TODO TBD
-* добавить валидацию на уровне модели (а не Crud)
 * организация взаимосвязей подобным образом мне не нравится
 
 ```
