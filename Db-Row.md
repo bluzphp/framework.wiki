@@ -51,37 +51,6 @@ foreach($userRows as $userRow)
 
 Обратите внимание на SELECT, в нём можно увидеть конструкцию - g.name AS __Groups_name, тут Groups - имя связанной Row и его атрибут.
 
-### Гетеры/сетеры
-
->> А может грохнуть их, а то все эти лишние махинации не совсем вкладываются в постулат "не делать лишнего пока не припечёт"
-
-Для каждого из полей можно указать гетер/сетер, который будет подхватываться автоматически:
-
-```
-<?php
-namespace Application\Users;
-/**
- * @property integer $id
- * @property string $login
- * @property string $created
- * @property string $updated
- */
-class Row extends \Bluz\Db\Row
-{
-    public function getLogin()
-    {
-        return ucfirst($this->data['login']);
-    }
-
-    public function setLogin($login)
-    {
-        $this->data['login'] = strtolower($login);
-    }
-}
-```
-
-> Имя колонок приводится по простому правилу - разбиваем на слова по знаку подчёркивания, каждое слово записываем с большой буквы, добавляем get или set в начало, вот и имя метода: из acl_role получим setAclRole и getAclRole
-
 ### Хуки
 
 В Row существуют следующие хуки:
