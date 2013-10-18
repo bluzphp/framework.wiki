@@ -1,8 +1,11 @@
 ## Описание
-Аналогично Zend_Db_Table, связи не поддерживаются
+Класс, который необходим для полноценной работы `Db\Row`.
+
+> Почему данные методы не объеденены в `Db\Row` для получения полноценного Active Record?
+> А у нас разделения труда, да и таблица статична, лишнего не кушает
 
 ## Использование
-Из обязательного - первичные ключи, опционально указываем имя таблицы и имя класса Db\Row (по умолчанию они вычисляются из имени класса, путём преобразования CamelCase в underscore)
+Из обязательного - первичные ключи, опционально указываем имя таблицы и имя класса `Db\Row` (по умолчанию они вычисляются из имени класса, путём преобразования CamelCase в underscore)
 
 ```
 <?php
@@ -51,34 +54,50 @@ class Table extends \Bluz\Db\Table
 
 ### Манипуляции с данными
 
-#### create()
+#### `create()`
 Данный метод возвращает новый эксземпляр связанного `Db\Row`:
 ```
 <?php
 $row = Pages\Table::create();
 ```
-#### insert($data)
+#### `insert($data)`
 В качестве параметра ожидает массив данных в формате ключ-значение, возвращает `lastInsertId`
+```
+<?php
+// INSERT INTO `pages` SET `userId` = 12, `status` = 'public', `title` = 'example'
+$primary = Pages\Table::insert(['userId' => 12, 'status' => 'public', 'title' => 'example']);
+```
 
-#### update($data, $where)
+#### `update($data, $where)`
 В качестве параметров ожидает массив данных в формате ключ-значение и массив условий для построения условия `WHERE`
 ```
 <?php
+// UPDATE `pages` SET `userId` = 12 WHERE `userId` = 13 AND `status` = 'public'
 Pages\Table::update(['userId' => 12], ['userId' => 13, 'status' => 'public']);
 ```
 > Если параметр $where окажется пуст, то словите Exception
 
-#### delete
-
+#### `delete($where)`
+Удаляем записи:
 ```
 <?php
+// DELETE FROM `pages` WHERE `userId` = 13 AND `status` = 'public'
 Pages\Table::delete(['userId' => 13, 'status' => 'public']);
 ```
 > Если параметр $where окажется пуст, то словите Exception
 
-#### fetch
+#### `fetch($sql, $params)`
+Получение выборки по SQL запросу, параметры в данном случае это значения для подстановки:
+```
+<?php
+// SELECT * FROM `pages` WHERE `userId` = 13 AND `status` = 'public'
+Pages\Table::fetch('SELECT * FROM `pages` WHERE `userId` = ? AND `status` = ?', [13, 'public']);
+```
 
-#### fetchAll
+#### `fetchAll()`
+Получение всех записей из таблицы, без условий и ограничений.
+
+> Будьте внимательней с данный методом
 
 ### Поиск по primary key
 
@@ -128,6 +147,7 @@ Pages\Table::findWhere(['alias'=>'foo', 'userId'=> 2], ['alias'=>'foo', 'userId'
 // WHERE alias IS NULL
 Pages\Table::findWhere(['alias'=>null]);
 ```
+> Если параметры для условия не передать - словите Exception
 
 ### Select builder
 
