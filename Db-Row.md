@@ -1,5 +1,5 @@
 ## Описание
-Строка в таблице, аналогично принятому в ZFCore
+Строка в таблице, некий недо-ActiveRecord
 
 ## Использование
 ﻿Для корректной работы требует соответствующий класс Table
@@ -119,30 +119,25 @@ namespace Application\Posts;
  * @property $userId
  */
 class Row extends \Bluz\Db\Row {
+    /* can be "magic" */
+    public function getUser() {
+        return $this->getRelation('users');
+    }
 
-}
-class Table extends \Bluz\Db\Table {
-    /* manyToOne */
-    public function init()
-    {
-        $this->manyToOne('userId', 'Users', 'id');
-        $this->manyToMany('id', 'PostsTags', 'postId', 'Tags');
+    /* can be "magic" */
+    public function getTags() {
+        return $this->getRelation('tags');
     }
 }
-
-namespace Application\PostsTags;
-/**
- * @property $postId
- * @property $tagId
- */
-class Row extends \Bluz\Db\Row {
-}
 class Table extends \Bluz\Db\Table {
     /* manyToOne */
     public function init()
     {
-        $this->manyToOne('postId', 'Posts', 'id');
-        $this->manyToOne('tagId', 'Tags', 'id');
+        // field, table, foreighKey
+        $this->manyToOne('userId', 'users', 'id');
+
+        // field, table, foreighKey, field, table, foreighKey
+        $this->manyToMany('id', 'posts_tags', 'postId', 'tagId', 'tags', 'id');
     }
 }
 
@@ -157,7 +152,7 @@ class Table extends \Bluz\Db\Table {
     /* manyToOne */
     public function init()
     {
-        $this->manyToMany('id', 'PostsTags', 'tagId', 'Posts');
+        $this->manyToMany('id', 'posts_tags', 'tagId', 'posts');
     }
 }
 ```
