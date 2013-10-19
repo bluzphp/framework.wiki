@@ -1,5 +1,5 @@
 ## Описание
-CRUD - класс для реализации Create/Read/Update/Delete методов
+CRUD - класс для реализации Create/Read/Update/Delete методов поверх коллекции
 
 ## Настройки
 Нет
