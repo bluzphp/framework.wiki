@@ -23,7 +23,7 @@
 
 ## Пиксель к пикселю
 
-* Добавить bootbox - http://bootboxjs.com/, при этом интерфейс должен быть универсальным, типа `bluz.confirm`
+* [Добавить bootbox](https://github.com/bluzphp/skeleton/issues/113) - http://bootboxjs.com/, при этом интерфейс должен быть универсальным, типа `bluz.confirm`
 * Добавить datepicker - http://www.eyecon.ro/bootstrap-datepicker/
 * Добавить colorpicker - http://www.eyecon.ro/bootstrap-colorpicker/
 * Добавить File Uploader - http://blueimp.github.com/jQuery-File-Upload/
