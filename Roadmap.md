@@ -15,6 +15,7 @@
 * [Auth](wiki/Auth) адаптеры - расширить функционал, добавить возможность использование сторонней авторизации аля через социалки, дополнительное требование - привязка нескольких средств авторизации к одному юзеру ([#142](https://github.com/bluzphp/framework/issues/142))
 * [Db](wiki/Db) - таки местами не очень удобен, надо бы продумать более тщательный подход
 * Надо бы привести работу с БД к одному формату (это касается [Db](wiki/Db) и [Db Table](wiki/Db-Table)), возможно по аналогии с finder в Yii2
+* Добавить связи в [Db Table](wiki/Db-Table), размышления [тут](https://github.com/bluzphp/framework/wiki/Db-Row#todo-tbd), и соответсвующая задача - [#134](https://github.com/bluzphp/framework/issues/134)
 * Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
 * [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во View
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
