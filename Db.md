@@ -63,7 +63,7 @@ $db->query("SET NAMES 'utf8'");
 // get one
 $db->fetchOne("SELECT COUNT(*) FROM users");
  
-// get row
+// get row array
 $db->fetchRow("SELECT * FROM users WHERE id = ". $db->quote($id));
 $db->fetchRow("SELECT * FROM users WHERE id = ?", array($id));
 $db->fetchRow("SELECT * FROM users WHERE id = :id", array(':id'=>$id));
