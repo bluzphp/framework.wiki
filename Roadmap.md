@@ -20,3 +20,10 @@
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
 * Есть пересечение между помощниками [Layout](wiki/Layout) и [View](wiki/View), надо бы их разрулить
 * Познакомить [Translate](wiki/Translate) с [intl](http://php.net/manual/en/book.intl.php) расширением
+
+## Пиксель к пикселю
+
+* Добавить bootbox - http://bootboxjs.com/, при этом интерфейс должен быть универсальным, типа `bluz.confirm`
+* Добавить datepicker - http://www.eyecon.ro/bootstrap-datepicker/
+* Добавить colorpicker - http://www.eyecon.ro/bootstrap-colorpicker/
+* Добавить File Uploader - http://blueimp.github.com/jQuery-File-Upload/
