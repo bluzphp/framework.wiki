@@ -51,7 +51,8 @@ try {
     $this->getMessages()->addError($e->getMessage());
 }
 ```
- Если вам нужен пример генерации HTML письма, то лучше всего подсмотреть её в `users/mail-template`:
+
+Если вам нужен пример генерации HTML письма, то лучше всего подсмотреть её в `users/mail-template`:
 
 ```
 <?php
