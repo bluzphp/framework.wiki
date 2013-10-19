@@ -48,14 +48,3 @@ if ($identity = $auth->getIdentity()) {
     // all ok
 }
 ```
-
-## TODO TBD
-Система авторизация должна поддерживать следующие провайдеры:
-* по умолчанию - связка логин/пароль - данный функционал вынесен в \Application\Auth\Table
-* Facebook
-* Twitter - данный функционал вынесен в контроллер twitter\auth
-* LinkedIn
-* VKontakte
-* OpenID
-
-Для реализации последних стоит использовать [guzzle](http://guzzlephp.org/)
