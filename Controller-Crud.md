@@ -53,12 +53,14 @@ $crudController->setCrud(Model\Crud::getInstance());
 return $crudController;
 ```
 
-Для данного контроллера следует реализовать один шаблон, который должен представлять из себя форму создания/редактирования элемента, для формы редактирования Id элемента должен передаваться в URL:
+Для данного контроллера следует реализовать один шаблон, который должен представлять из себя форму создания/редактирования элемента:
 
 ```
 <?php $uid = uniqid('form_'); ?>
 
-<form id="<?=$uid?>" action="<?=$this->url('test', 'crud')?>/<?=$row->id?>" class="form-horizontal ajax" method="<?=$method?>">
+<form id="<?=$uid?>" action="<?=$this->url('test', 'crud')?>" class="form-horizontal ajax" method="post">
+    <input type="hidden" name="_method" value="<?=$method?>"/>
+    <input type="hidden" name="id" value="<?=$row->id?>"/>
     <div class="modal">
         <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -88,10 +90,10 @@ return $crudController;
 <a href="<?=$this->url('test', 'crud')?>" class="btn dialog" data-ajax-method="get">Create</a>
 
 <!-- edit button -->
-<a href="<?=$this->url('test', 'crud');?>/123" class="btn dialog" data-ajax-method="get">Edit</a>
+<a href="<?=$this->url('test', 'crud', ['id'=>123]);?>" class="btn dialog" data-ajax-method="get">Edit</a>
 
 <!-- delete button -->
-<a href="<?=$this->url('test', 'crud');?>/123" class="confirm btn btn-danger ajax" data-ajax-method="delete">Delete</a>
+<a href="<?=$this->url('test', 'crud', ['id'=>123]);?>" class="confirm btn btn-danger ajax" data-ajax-method="delete">Delete</a>
 ```
 
-> Для CRUD контроллера лучше всего описать привилегию `Managment` и проверять её посредством функционала заложенного в помощнике `url()`
+> Для CRUD контроллера лучше всего описать привилегию `Management` и проверять её посредством функционала заложенного в помощнике `url()`
