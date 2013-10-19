@@ -35,7 +35,7 @@
 
 ## Использование
 
-Приведу код контроллера /test/mailer/:
+Приведу код контроллера `/test/mailer/`:
 
 ```
 <?php
@@ -49,5 +49,30 @@ try {
     $this->getMessages()->addSuccess("Email was send");
 } catch (\Exception $e) {
     $this->getMessages()->addError($e->getMessage());
+}
+```
+ Если вам нужен пример генерации HTML письма, то лучше всего подсмотреть её в `users/mail-template`:
+
+```
+<?php
+$body = app()->dispatch(
+    'users',
+    'mail-template',
+    [
+        'template' => 'registration',
+        'vars' => ['login' => $login]
+    ]
+)->render();
+
+try {
+   $mail = app()->getMailer()->create();
+   $mail->Subject = $subject;
+   $mail->MsgHTML(nl2br($body));
+   $mail->AddAddress($email);
+
+   app()->getMailer()->send($mail);
+} catch (\Exception $e) {
+   app()->getLogger()->log('error', $e->getMessage());
+   throw new Exception('Unable to send email. Please contact administrator.');
 }
 ```
