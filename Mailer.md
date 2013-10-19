@@ -51,6 +51,3 @@ try {
     $this->getMessages()->addError($e->getMessage());
 }
 ```
-
-## TODO TBD
-* Добавить поддержку очередей отправки ([issues #17](https://github.com/bluzphp/framework/issues/17))
