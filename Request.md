@@ -95,3 +95,4 @@ foreach ($files as $file) {
 ```
 
 ### CliRequest
+Функционально ничего не добавляет в абстрактный класс, за пояснениями по CLI идём на страницу [wiki/CLI](https://github.com/bluzphp/framework/wiki/CLI)
