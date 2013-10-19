@@ -17,7 +17,7 @@
 * Надо бы привести работу с БД к одному формату (это касается [Db](wiki/Db) и [Db Table](wiki/Db-Table)), возможно по аналогии с finder в Yii2
 * Добавить связи в [Db Table](wiki/Db-Table), размышления [тут](https://github.com/bluzphp/framework/wiki/Db-Row#todo-tbd), и соответсвующая задача - [#134](https://github.com/bluzphp/framework/issues/134)
 * Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
-* [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во View
+* [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во `View`, пока лишь текстовочка и задача [https://github.com/bluzphp/framework/issues/42](#42)
 * [EventManager](wiki/EventManager)- просмотреть где и какие события бросать, или остановиться на текущих
 * Есть пересечение между помощниками [Layout](wiki/Layout) и [View](wiki/View), надо бы их разрулить
 * Познакомить [Translate](wiki/Translate) с [intl](http://php.net/manual/en/book.intl.php) расширением
