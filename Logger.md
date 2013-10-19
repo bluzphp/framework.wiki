@@ -10,18 +10,9 @@
 ```
 
 ## Использование
-В классах, которые используют [Trait Package](Trait-Package):
 
+Из контроллера:
 ```
 <?php
-$this->debug('Message from class {a}', ['a'=>__CLASS__]);
-```
-
-Получение стека в Application:
-
-```
-<?php
-if ($this->hasLogger()) {
-    echo $this->getLogger();
-}
+$this->getLogger()->debug('Message from class {a}', ['a'=>__CLASS__]);
 ```
