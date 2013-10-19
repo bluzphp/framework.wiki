@@ -7,7 +7,7 @@
     "session" => array(
         "store" => "session",
         "options" => array(
-            "savepath" => PATH_DATA .'/sessions'
+            "savepath" => PATH_DATA ."/sessions"
         )
     ),
 ```
