@@ -1,10 +1,11 @@
 ## Описание
-Grid - просто табличка, с сортировкой, постраничной навигацией, фильтрами, поиском. Должен поддерживать следующие адаптеры:
-* DbTable
-* SQL Query
+Grid - просто табличка, с сортировкой, постраничной навигацией, фильтрами, поиском. Поддерживает следующие адаптеры:
 * Array
+* SQL Query
+* [Db Query Builder](https://github.com/bluzphp/framework/wiki/Db-Query)
 
 ## Настройки
+Нет
 
 ## Использование
 
@@ -30,14 +31,18 @@ http://domain.com/pages/grid/#/page/2/order-created/desc/order-alias/asc/
 <?php
 class MyGrid extended Grid {
     public function init() {
-         // Table
-         $adapter = new Grid\Adapter\Table();
-         $adapter->setSource(new Users\Table());
+         // Query builder
+         $adapter = new Grid\Source\SelectSource();
+         $select = new \Bluz\Db\Query\Select();
+         $select->select('*')->from('users', 'u');
+         $adapter->setSource($select);
+
          // SQL
-         $adapter = new Grid\Adapter\Sql();
+         $adapter = new Grid\Source\Sql();
          $adapter->setSource("SELECT * FROM users");
+
          // Array
-         $adapter = new Grid\Adapter\Array();
+         $adapter = new Grid\Source\Array();
          $adapter->setSource([['id'=>1, 'name'=>'Foo', 'email'=>'a@bc.com', 'status'=>'active'],
                               ['id'=>2, 'name'=>'Bar', 'email'=>'d@ef.com', 'status'=>'active']]);
          
@@ -60,41 +65,58 @@ function () use ($view) {
 }
 ```
 
-Предположение о view
+Пример шаблона:
 
 ```
-<?=$grid->filtersInput()?>
-<?=$grid->searchInput()?>
-<table>
-  <thead>
-     <tr>
-       <th><a href="<?=$grid->urlForOrder('login')?>">Login</a></th>
-       <th><a href="<?=$grid->urlForOrder('email')?>">Email</a></th>
-       <th>Status</th>
-     </tr>
-     <tr>
-       <th><?=$grid->columnFilter('login')?></th>
-       <th><?=$grid->columnFilter('email')?></th>
-       <th><?=$grid->columnFilter('status', ['active','blocked'])?></th>
-     </tr>
-  </thead>
-  <tbody>
-     <?php foreach($grid->data() as $row): ?>
-     <tr>
-       <td><?=$row->login?></td>
-       <td><?=$row->email?></td>
-     </tr>
-     <?php endforeach;?>
-  </tbody>
-  <tfoot>
-     <tr>
-       <td colspan="2">
-         <?=$grid->pagination()?>
+<?php
+/**
+ * @var \Bluz\Grid\Grid $grid
+ */
+?>
+<div class="clearfix" data-spy="grid" data-grid="<?=$grid->getUid()?>">
+    <script>
+        // use data-spy="grid" for use AJAX for reload grid
+        require(['bluz.grid']);
+    </script>
 
-         <?=$grid->totalRows()?>
-         <?=$grid->totalPages()?>
-       </td>
-     </tr>
-  </tfoot>
-</table>
+    <?php $this->partial('grid/total.phtml', ['grid'=>$grid]) ?>
+    <?php $this->partial('grid/limit.phtml', ['grid'=>$grid]) ?>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th width="40px"><?=__('Id')?></th>
+                <th width="80px"><a href="<?=$grid->order('namespace')?>"><?=__('Space')?></a></th>
+                <th width="160px"><a href="<?=$grid->order('name')?>"><?=__('Name')?></a></th>
+                <th><a href="<?=$grid->order('value')?>"><?=__('Value')?></a></th>
+                <th width="160px"><a href="<?=$grid->order('created')?>"><?=__('Created')?></a></th>
+                <th width="160px"><a href="<?=$grid->order('updated')?>"><?=__('Updated')?></a></th>
+                <th width="72px"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach($grid->getData() as $row) : ?>
+            <tr>
+                <td><?=$row['id']?></td>
+                <td><span class="label label-info"><?=$row['namespace']?></span></td>
+                <td><a href="#" class="bluz-tooltip" data-toggle="tooltip" title="<?=esc($row['description'])?>"><?=esc($row['name'])?></a></td>
+                <td><?=esc($row['value'])?></td>
+                <td><?=$row['created']?></td>
+                <td><?=$row['updated']?></td>
+                <td class="controls">
+                    <a href="<?=$this->url('options', 'crud', ['id' => $row['id']]);?>" class="btn btn-xs btn-primary dialog" data-ajax-method="get">
+                        <i class="icon-pencil"></i>
+                    </a>
+                    <a href="<?=$this->url('options', 'crud', ['id' => $row['id']]);?>" class="confirm btn btn-xs btn-danger ajax" data-ajax-method="delete">
+                        <i class="icon-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php $this->partial('grid/empty-rows.phtml', ['grid'=>$grid]) ?>
+    <?php $this->partial('grid/pagination.phtml', ['grid'=>$grid]) ?>
+    <?php $this->partial('grid/total.phtml', ['grid'=>$grid]) ?>
+</div>
 ```
