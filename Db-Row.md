@@ -133,11 +133,13 @@ class Table extends \Bluz\Db\Table {
     /* manyToOne */
     public function init()
     {
+        // to another table
         // field, table, foreighKey
-        $this->manyToOne('userId', 'users', 'id');
+        $this->toOne('users', ['id' => 'userId']);
 
+        // many to many over third table
         // field, table, foreighKey, field, table, foreighKey
-        $this->manyToMany('id', 'posts_tags', 'postId', 'tagId', 'tags', 'id');
+        $this->toMany('tags', ['id' => 'tagId'], 'posts_tags', ['postId' => 'id']);
     }
 }
 
