@@ -14,9 +14,9 @@
         "cacheAdapter" => array(
             "name" => "memcached",
             "settings" => array(
-                "servers" => [
+                "servers" => array(
                     ["127.0.0.1", 11211, 1],
-                ]
+                )
             )
         )
     )
