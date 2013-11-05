@@ -55,6 +55,7 @@ foreach($userRows as $userRow)
 
 В Row существуют следующие хуки:
 
+* afterRead - после получения данных из БД
 * beforeSave - до сохранения записи посредством `insert` или `update`
 * afterSave - после
 * beforeInsert - до сохранения записи посредством `insert` и после `beforeSave`
