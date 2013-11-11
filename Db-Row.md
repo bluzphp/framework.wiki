@@ -117,6 +117,27 @@ array(
 )
 ```
 
+Пример вытягивание связи `posts:tags`:
+```
+<?php
+$tags = $post->getRelation('tags');
+// inside
+$relation = 'posts:tags';
+if (array_key_exists($relation, Table::$relations)) { };
+
+if (sizeof(Table::$relations[$relation]) > 1) {
+    // many to many
+    foreach (Table::$relations[$relation] as $relationLink) {
+    // ... build query
+    }
+} elseif (sizeof(Table::$relations[$relation]) == 1) {
+    // many to one
+    // ... build query
+}
+
+```
+
+
 Инициализация связей в конкретных сущностях таблиц:
 ```
 <?php
