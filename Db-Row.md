@@ -99,6 +99,24 @@ class Row extends \Bluz\Db\Row
            | userId |
 ```
 
+Структура хранения связей:
+```
+<?php
+// high level links
+array(
+    'users' => ['posts'],
+    'posts' => ['users', 'posts_tags', 'tags'],
+);
+// low level links
+array(
+    'users:posts' => ['id' => 'userId'],
+    'posts:users' => ['userId' => 'id'],
+    'posts:posts_tags' => ['id' => 'postId'],
+    'tags:posts_tags' => ['id' => 'tagId'],
+    'posts:tags' => ['posts:posts_tags', 'tags:posts_tags'],
+)
+```
+
 Инициализация связей в конкретных сущностях таблиц:
 ```
 <?php
