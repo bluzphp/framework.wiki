@@ -90,7 +90,7 @@ class Row extends \Bluz\Db\Row
 ```
 
 ## TODO TBD
-* организация взаимосвязей подобным образом мне не нравится
+Предложение по реализации связей на уровне таблиц. Есть следующая структура БД:
 
 ```
 | users |  | posts  |  | posts_tags |  | tags |
@@ -99,6 +99,7 @@ class Row extends \Bluz\Db\Row
            | userId |
 ```
 
+Инициализация связей в конкретных сущностях таблиц:
 ```
 <?php
 namespace Application\Users;
@@ -155,7 +156,7 @@ class Table extends \Bluz\Db\Table {
     /* manyToOne */
     public function init()
     {
-        $this->manyToMany('id', 'posts_tags', 'tagId', 'posts');
+        $this->toMany('posts', ['id' => 'postId'], 'posts_tags', ['tagId' => 'id']);
     }
 }
 ```
