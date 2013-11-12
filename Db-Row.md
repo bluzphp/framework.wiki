@@ -175,12 +175,12 @@ class Table extends \Bluz\Db\Table {
     public function init()
     {
         // to another table
-        // field, table, foreighKey
-        $this->toOne('users', ['id' => 'userId']);
+        // field, table => foreighKey
+        $this->toOne('userId', ['users' => 'id']);
 
         // many to many over third table
-        // field, table, foreighKey, field, table, foreighKey
-        $this->toMany('tags', ['id' => 'tagId'], 'posts_tags', ['postId' => 'id']);
+        // field, table => foreighKey, table => foreignKey, table => foreighKey
+        $this->toMany('id', ['posts_tags' => 'postId'], ['posts_tags' => 'tagId'], ['tags' => 'id']);
     }
 }
 
@@ -195,7 +195,7 @@ class Table extends \Bluz\Db\Table {
     /* manyToOne */
     public function init()
     {
-        $this->toMany('posts', ['id' => 'postId'], 'posts_tags', ['tagId' => 'id']);
+        $this->toMany('id', ['posts_tags' => 'tagId'], ['posts_tags' => 'postId'], ['posts' => 'id']);
     }
 }
 ```
