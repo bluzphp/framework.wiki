@@ -73,6 +73,7 @@ set    |        |    x   |    x   |
 * `havingBy($condition [,$value [, $value ... ]])`
 * `andHavingBy($condition [,$value [, $value ... ]])`
 * `orHavingBy($condition [,$value [, $value ... ]])`
+* `setFetchType($type)` - установка формата возвращаемых данных, может быть `\PDO::FETCH_CLASS`, `\PDO::FETCH_ASSOC` или имя класса, к примеру `\Application\Pages\Row`
 
 #### Insert
 * `insert($table)`
