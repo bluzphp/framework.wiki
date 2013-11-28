@@ -19,10 +19,13 @@
 ```
 
 ## Использование
-Аналогичное [View](View)
+В большинстве функций аналогичное [View](View):
+```
+<?php
+$this->getLayout()->foo = 'bar';
+```
 
 Отключение Layout из контроллера:
-
 ```
 <?php
 $this->useLayout(false);
