@@ -157,6 +157,7 @@ $db->fetchColumnGroup("SELECT ip, id FROM users");
 
 ### Выборки данных в объекты
 
+Следующие запросы устанавливают `fetch mode` в `\PDO::FETCH_OBJ`, `\PDO::FETCH_INTO` или `\PDO::FETCH_CLASS` в зависимости от 3-го параметра функции:
 ```
 <?php
 // get object
@@ -167,6 +168,13 @@ $someClass = $db->fetchObject('SELECT  * FROM some_table WHERE id = ?', array($i
 // .. to exists instance of Some object
 $someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id), $someClass);
 ```
+
+### Дополнительные методы
+
+* `select()` - возвращает соответствующий конструктор запроса - [select](https://github.com/bluzphp/framework/wiki/Db-Query#select)
+* `insert()` - [insert](https://github.com/bluzphp/framework/wiki/Db-Query#insert)
+* `update()` - [update](https://github.com/bluzphp/framework/wiki/Db-Query#update)
+* `delete()` - [delete](https://github.com/bluzphp/framework/wiki/Db-Query#delete)
 
 ### Транзакции
 
