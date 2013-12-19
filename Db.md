@@ -26,6 +26,7 @@
 ## Использование
 
 ### Соединение
+Для настройки соединения следует использовать метод `setConnect()`:
 ```
 <?php
 // init settings, not connect!
@@ -38,6 +39,10 @@ $db->setConnect(array(
 ));
 ```
 
+Затем можно уже вызвать метод `connect()` и `disconnect()` при необходимости.
+
+Метод `handler()` автоматически вызывает метод `connect()` и возвращает объект `PDO`
+
 ### Квотирование и экранирование переменных
 
 ```
@@ -48,17 +53,16 @@ $db->quote($id)
 $db->quoteIdentifier($column)
 ```
 
-### Запрос
-
+### Запросы к БД
+Для запросов к БД, которые не требуют возврата данных следует использовать метод `query(/*string*/ $sql)`:
 ```
 <?php
 // query
 $db->query("SET NAMES 'utf8'");
 ```
+Запросы `INSERT`, `UPDATE` и `DELETE` также идут через метод `query()` и он вернёт для них количество затронутых строк (см. [rowcount](http://php.net/manual/en/pdostatement.rowcount.php)).### Выборки
 
-### Выборки
-
-Выбираем один элемент:
+Выбираем один элемент `fetchOne(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php
 // get one
@@ -69,7 +73,7 @@ $db->fetchOne("SELECT COUNT(*) FROM test");
 42
 ```
 
-Выбираем одну строку:
+Выбираем одну строку `fetchRow(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php
 $id = 1;
@@ -83,7 +87,7 @@ $db->fetchRow("SELECT * FROM users WHERE id = :id", array(':id'=>$id));
 ['id'=>1, 'login'=>'admin']
 ```
 
-Выборка массива строк:
+Выборка набора строк `fetchAll(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php
 // get array
@@ -99,7 +103,7 @@ $db->fetchAll("SELECT * FROM users WHERE ip = ?", array('127.0.0.1'));
 ]
 ```
 
-Получение колонки из таблицы:
+Получение колонки из таблицы `fetchColumn(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php
 // get column
@@ -111,7 +115,7 @@ $db->fetchColumn("SELECT login FROM users WHERE ip = :ip", array(':ip'=>'127.0.0
 ['admin', 'user', 'another']
 ```
 
-Получение связки ключ-значение:
+Получение связки ключ-значение `fetchPairs(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php 
 // get pairs
@@ -123,7 +127,7 @@ $db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip LIMIT 2");
 ['127.0.0.1' => 3, '192.168.1.1' => 2]
 ```
 
-Выборка с группировкой по первому полю:
+Выборка с группировкой по первому полю `fetchGroup(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php 
 // get group
@@ -145,7 +149,7 @@ $db->fetchGroup("SELECT ip, id, login FROM users");
 ]
 ```
 
-Выборка колонки с группировкой по первому полю:
+Выборка колонки с группировкой по первому полю `fetchColumnGroup(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php 
 // get column by group
@@ -162,7 +166,7 @@ $db->fetchColumnGroup("SELECT ip, id FROM users");
 
 ### Выборки данных в объекты
 
-Следующие запросы устанавливают `fetch mode` в `\PDO::FETCH_OBJ`, `\PDO::FETCH_INTO` или `\PDO::FETCH_CLASS` в зависимости от 3-го параметра функции:
+Следующие запросы устанавливают `fetch mode` в `\PDO::FETCH_OBJ`, `\PDO::FETCH_INTO` или `\PDO::FETCH_CLASS` в зависимости от 3-го параметра функции, что позволяет работать нам с результатами выборок как с соответствующими объектами:
 
 ```
 <?php
