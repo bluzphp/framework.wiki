@@ -58,30 +58,104 @@ $db->query("SET NAMES 'utf8'");
 
 ### Выборки
 
+Выбираем один элемент:
 ```
 <?php
 // get one
-$db->fetchOne("SELECT COUNT(*) FROM users");
- 
+$db->fetchOne("SELECT COUNT(*) FROM test");
+```
+Результат:
+```
+42
+```
+
+Выбираем одну строку:
+```
+<?php
+$id = 1;
 // get row array
 $db->fetchRow("SELECT * FROM users WHERE id = ". $db->quote($id));
 $db->fetchRow("SELECT * FROM users WHERE id = ?", array($id));
 $db->fetchRow("SELECT * FROM users WHERE id = :id", array(':id'=>$id));
-
-// get column
-$db->fetchColumn("SELECT id FROM users WHERE ip = :ip", array(':ip'=>'127.0.0.1'));
-
-// get array
-$db->fetchAll("SELECT * FROM users WHERE ip = ?", array($ip));
- 
-// get pairs
-$db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip", array());
-
-// get group
-$db->fetchGroup("SELECT ip, id FROM users");
+```
+Результат одинаковый для всех вызовов:
+```
+['id'=>1, 'login'=>'admin']
 ```
 
-### Выборки в объекты
+Выборка массива строк:
+```
+<?php
+// get array
+$db->fetchAll("SELECT * FROM users WHERE ip = ?", array('127.0.0.1'));
+```
+Результат:
+```
+[
+    ['id'=>1, 'login'=>'admin'],
+    ['id'=>2, 'login'=>'user'],
+    ['id'=>3, 'login'=>'another'],
+]
+```
+
+Получение колонки из таблицы:
+```
+<?php
+// get column
+$db->fetchColumn("SELECT login FROM users WHERE ip = :ip", array(':ip'=>'127.0.0.1'));
+```
+Результатом будет простой одномерный массив содержащий запрашиваемую колонку:
+```
+['admin', 'user', 'another']
+```
+
+Получение связки ключ-значение:
+```
+<?php 
+// get pairs
+$db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip LIMIT 2");
+```
+Результатом будет ассоциативный одномерный массив:
+```
+['127.0.0.1' => 3, '192.168.1.1' => 2]
+```
+
+Выборка с группировкой по первому полю:
+```
+<?php 
+// get group
+$db->fetchGroup("SELECT ip, id, login FROM users");
+```
+Результатом будет ассоциативный многомерный массив:
+```
+[
+    '127.0.0.1' => [
+        ['id'=>1, 'login'=>'admin'],
+        ['id'=>2, 'login'=>'user'],
+        ['id'=>3, 'login'=>'another'],
+    ], 
+    '192.168.1.1' => [
+        ['id'=>4, 'login'=>'ivanov'],
+        ['id'=>5, 'login'=>'petrov'],
+    ], 
+]
+```
+
+Выборка колонки с группировкой по первому полю:
+```
+<?php 
+// get column by group
+$db->fetchColumnGroup("SELECT ip, id FROM users");
+```
+Результатом будет ассоциативный массив:
+```
+[
+    '127.0.0.1' => [1, 2, 3],
+    '192.168.1.1' => [4, 5], 
+]
+```
+
+### Выборки данных в объекты
 
 ```
 <?php
@@ -92,7 +166,6 @@ $stdClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id)
 $someClass = $db->fetchObject('SELECT  * FROM some_table WHERE id = ?', array($id), 'Some');
 // .. to exists instance of Some object
 $someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id), $someClass);
-
 ```
 
 ### Транзакции
