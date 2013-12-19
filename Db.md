@@ -91,6 +91,7 @@ $db->fetchAll("SELECT * FROM users WHERE ip = ?", array('127.0.0.1'));
 ```
 Результат:
 ```
+<?php
 [
     ['id'=>1, 'login'=>'admin'],
     ['id'=>2, 'login'=>'user'],
@@ -106,6 +107,7 @@ $db->fetchColumn("SELECT login FROM users WHERE ip = :ip", array(':ip'=>'127.0.0
 ```
 Результатом будет простой одномерный массив содержащий запрашиваемую колонку:
 ```
+<?php
 ['admin', 'user', 'another']
 ```
 
@@ -117,6 +119,7 @@ $db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip LIMIT 2");
 ```
 Результатом будет ассоциативный одномерный массив:
 ```
+<?php
 ['127.0.0.1' => 3, '192.168.1.1' => 2]
 ```
 
@@ -128,6 +131,7 @@ $db->fetchGroup("SELECT ip, id, login FROM users");
 ```
 Результатом будет ассоциативный многомерный массив:
 ```
+<?php
 [
     '127.0.0.1' => [
         ['id'=>1, 'login'=>'admin'],
@@ -149,6 +153,7 @@ $db->fetchColumnGroup("SELECT ip, id FROM users");
 ```
 Результатом будет ассоциативный массив:
 ```
+<?php
 [
     '127.0.0.1' => [1, 2, 3],
     '192.168.1.1' => [4, 5], 
@@ -158,6 +163,7 @@ $db->fetchColumnGroup("SELECT ip, id FROM users");
 ### Выборки данных в объекты
 
 Следующие запросы устанавливают `fetch mode` в `\PDO::FETCH_OBJ`, `\PDO::FETCH_INTO` или `\PDO::FETCH_CLASS` в зависимости от 3-го параметра функции:
+
 ```
 <?php
 // get object
@@ -168,6 +174,8 @@ $someClass = $db->fetchObject('SELECT  * FROM some_table WHERE id = ?', array($i
 // .. to exists instance of Some object
 $someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id), $someClass);
 ```
+
+Синтаксис использования метода `fetchObjects` аналогичен приведенному выше, различие заключается лишь в результате.
 
 ### Дополнительные методы
 
