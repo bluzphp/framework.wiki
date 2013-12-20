@@ -25,7 +25,9 @@ $builder->select('u.*', 'g.name AS groupName')      // SELECT u.*, g.name AS gro
    ->limit(10)                                      // LIMIT 10 OFFSET 0
 ```
 
-Список примесей (`trait`) по отношению к методам:
+> **Примеры**: доступны в скелетоне в контроллере `/test/query`
+
+Список примесей `trait` по отношению к методам:
 ```
        | select() | insert() | update() | delete()
 select |    x     |          |          |
@@ -84,11 +86,12 @@ set    |          |     x    |     x    |
 Комплексный пример вы найдёте [чуть выше](https://github.com/bluzphp/framework/wiki/Db-Query#%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5).
 
 #### Insert
-Конструктор запросов `INSERT`, имеет следующие методы:
+Конструктор запросов `INSERT`, содержит следующие методы:
 * `insert($table)`
 * `set($key, $value)`
 
 #### Update
+Конструктор запросов `UPDATE`, содержит следующие методы:
 * `update($table)`
 * `set($key, $value)`
 * `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
@@ -99,6 +102,7 @@ set    |          |     x    |     x    |
 * `setOffset($offset)`
 
 #### DeleteBuilder
+Конструктор запросов `DELETE`, содержит следующие методы:
 * `delete()`
 * `from($table, $alias)`
 * `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
