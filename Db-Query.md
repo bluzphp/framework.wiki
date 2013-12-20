@@ -6,6 +6,8 @@
 
 ## Использование
 
+Пример использования конструктора `Select()`:
+
 ```
 <?php
 use \Bluz\Db\Query;
@@ -23,24 +25,26 @@ $builder->select('u.*', 'g.name AS groupName')      // SELECT u.*, g.name AS gro
    ->limit(10)                                      // LIMIT 10 OFFSET 0
 ```
 
+Список примесей (`trait`) по отношению к методам:
 ```
-       | select | insert | update | delete
-select |   x    |        |        |
-insert |        |    x   |        | 
-update |        |        |    x   | 
-delete |        |        |        |    x
-from   |   x    |        |    ?   |    x
-join   |   x    |        |    ?   |    ?
-where  |   x    |        |    x   |    x
-group  |   x    |        |        |
-having |   x    |        |        |
-order  |   x    |        |    x   |    x
-limit  |   x    |        |    x   |    x
-set    |        |    x   |    x   | 
+       | select() | insert() | update() | delete()
+select |    x     |          |          |
+insert |          |     x    |          | 
+update |          |          |     x    | 
+delete |          |          |          |    x
+from   |    x     |          |     ?    |    x
+join   |    x     |          |     ?    |    ?
+where  |    x     |          |     x    |    x
+group  |    x     |          |          |
+having |    x     |          |          |
+order  |    x     |          |     x    |    x
+limit  |    x     |          |     x    |    x
+set    |          |     x    |     x    | 
 ```
-
 
 ### Методы
+
+Следующие методы являются общими для всех конструкторов запросов:
 
 * `execute()` - сгенерировать и выполнить запрос
 * `getSql()` - генерирует и возвращает SQL запрос
@@ -49,19 +53,21 @@ set    |        |    x   |    x   |
 * `setParameters(array $params, array $types = array())` - устанавливает все параметры за раз
 * `getParameter($key)` - возвращает параметр из подстановки
 * `getParameters()` - возвращает все параметры из подстановки
-* `__toString()`
+* `getQueryPart($part)` - возвращает настройки запрашиваемой части запроса (к примеру: `select`, `join` и т.д)
+* `__toString()` - вызывает `getSql()`
 
 #### Select
 
-* `select($field [, $field[, $field ...]])`
-* `from($table, $alias)`
-* `join($table, $alias, $condition)`
-* `leftJoin($table, $alias, $condition)`
-* `rightJoin($table, $alias, $condition)`
-* `innerJoin($table, $alias, $condition)`
+Конструктор запросов `SELECT` содержит следующие методы:
+* `select($field [, $field[, $field .. ]])` - перечисляем параметры, которые будут подставлены в `SELECT $field, .. FROM ..`
+* `from($table, $alias)` - подстановка в `.. FROM $table AS $alias ..`
+* `join($fromAlias, $table, $alias, $condition)` - подстановка в `.. JOIN $table AS $alias ON $condition ..`
+* `leftJoin($fromAlias, $table, $alias, $condition)`
+* `rightJoin($fromAlias, $table, $alias, $condition)`
+* `innerJoin($fromAlias, $table, $alias, $condition)`
 * `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
-* `andWhere($condition [,$value [, $value ... ]])` - добавляет условие через `AND`
-* `orWhere($condition [,$value [, $value ... ]])` - добавляет условие через `OR`
+* `andWhere($condition [,$value [, $value ... ]])` - добавляет условие в `WHERE` через `AND`
+* `orWhere($condition [,$value [, $value ... ]])` - добавляет условие в `WHERE` через `OR`
 * `orderBy($field, $order = 'ASC')` - устанавливает сортировку (перетирает предыдущую)
 * `addOrderBy($field, $order = 'ASC')` - добавляет правило сортировки
 * `groupBy($field)` - устанавливает группировку (перетирает предыдущую)
@@ -69,11 +75,13 @@ set    |        |    x   |    x   |
 * `limit($limit, $offset = 0)` - обёртка для формирования `LIMIT 100 OFFSET 200`
 * `setLimit($limit)`
 * `setOffset($offset)`
-* `setPage($page)` - обёртка для формирования `LIMIT 100 OFFSET 200`, для использования должен быть установлен limit
-* `havingBy($condition [,$value [, $value ... ]])`
+* `setPage($page)` - обёртка для формирования `LIMIT 100 OFFSET 200`, для использования должен быть установлено ограничение с использованием `setLimit($limit)`
+* `havingBy($condition [,$value [, $value ... ]])` - обёртка для формирования `HAVING`
 * `andHavingBy($condition [,$value [, $value ... ]])`
 * `orHavingBy($condition [,$value [, $value ... ]])`
-* `setFetchType($type)` - установка формата возвращаемых данных, может быть `\PDO::FETCH_CLASS`, `\PDO::FETCH_ASSOC` или имя класса, к примеру `\Application\Pages\Row`
+* `setFetchType($type)` - установка формата возвращаемых данных, может быть `\PDO::FETCH_CLASS`, `\PDO::FETCH_ASSOC` или имя класса, к примеру `\Application\Pages\Row`, по умолчанию: `\PDO::FETCH_ASSOC`
+
+Комплексный пример вы найдёте чуть выше.
 
 #### Insert
 * `insert($table)`
