@@ -150,6 +150,8 @@ $db->fetchGroup("SELECT ip, id, login FROM users");
 ]
 ```
 
+> Если вам надо выбрать результат как `"42" => ["id"=>42, "login"=>"Name"]`, то можно использовать метод `fetchGroup()`, но в дальнейшем обработай запрос `$result = array_map('reset', $result);`
+
 Выборка колонки с группировкой по первому полю `fetchColumnGroup(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php 
