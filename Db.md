@@ -60,8 +60,9 @@ $db->quoteIdentifier($column)
 // query
 $db->query("SET NAMES 'utf8'");
 ```
-Запросы `INSERT`, `UPDATE` и `DELETE` также идут через метод `query()` и он вернёт для них количество затронутых строк (см. [rowcount](http://php.net/manual/en/pdostatement.rowcount.php)).### Выборки
+Запросы `INSERT`, `UPDATE` и `DELETE` также идут через метод `query()` и он вернёт для них количество затронутых строк (см. [rowcount](http://php.net/manual/en/pdostatement.rowcount.php)).
 
+### Выборки
 Выбираем один элемент `fetchOne(/*string*/ $sql, /*array*/ $params = [])`:
 ```
 <?php
