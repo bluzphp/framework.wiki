@@ -5,8 +5,7 @@
 
 Пример настроек для работы Mailer'а через SMTP сервер (больше информации по настройкам на страничке [PHPMailer](https://github.com/Synchro/PHPMailer)):
 
-```
-<?php
+```php
 "mailer" => array(
         "subjectTemplate" => "Bluz - %s",
         // email is required
@@ -37,8 +36,7 @@
 
 Приведу код контроллера `/test/mailer/`:
 
-```
-<?php
+```php
 try {
     $mail = $this->getMailer()->create();
     // subject
@@ -54,8 +52,7 @@ try {
 
 Если вам нужен пример генерации HTML писем, то лучше всего подсмотреть в `users/mail-template`, пример использования тут:
 
-```
-<?php
+```php
 $body = app()->dispatch(
     'users',
     'mail-template',
