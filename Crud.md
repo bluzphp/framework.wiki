@@ -8,8 +8,7 @@ CRUD - класс для реализации Create/Read/Update/Delete мето
 
 Создаём класс который наследует `\Bluz\Crud\AbstractCrud`, класс хоть и абстрактный, но не требует реализацию каких-либо методов, разработчик сам решает какие именно методы ему необходимы для реализации логики:
 
-```
-<?php
+```php
 namespace Application\Model;
 class Crud extends \Bluz\Crud\AbstractCrud
 {
