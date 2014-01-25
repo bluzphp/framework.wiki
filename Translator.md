@@ -9,8 +9,7 @@
 
 ## Настройки
 
-```
-<?php
+```php
 "translator" => array(
     // call inside: 
     //    setlocale(LC_MESSAGES, $locale)
@@ -30,8 +29,7 @@
 ## Использование
 
 Функция-враппер для `gettext`:
-```
-<?php
+```php
 // simple
 // equal to gettext('Message')
 __('Message');
@@ -42,8 +40,7 @@ __('Message to %s', 'Username');
 ```
 
 Ну и для `ngettext`:
-```
-<?php
+```php
 // plural form + sprintf
 // equal to sprintf(ngettext('%d comment', '%d comments', 4), 4)
 _n('%d comment', '%d comments', 4, 4)
