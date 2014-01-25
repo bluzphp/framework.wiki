@@ -6,8 +6,7 @@
 ## Настройка
 
 Пример настройки для использования **memcached** как основного адаптера кеширования:
-```
-<?php
+```php
 "cache" => array(
     "enabled" => true,
     "settings" => array(
@@ -24,8 +23,7 @@
 ```
 
 Пример настройки для работы с **Redis**:
-```
-<?php
+```php
 "cache" => array(
     "enabled" => true,
     "settings" => array(
@@ -44,8 +42,7 @@
 ```
 
 По умолчанию, для тегирования используется тот же адаптер кеширования, но мы можем указать другой:
-```
-<?php
+```php
 "cache" => array(
     "enabled" => true,
     "settings" => array(
@@ -56,7 +53,7 @@
 
 Можно непосредственно в конфигурационном файле инициировать адаптер:
 
-```
+```php
 "cache" => array(
     "tagAdapter" => new \Bluz\Cache\Adapter\PhpFile(['cacheDir'=>PATH_DATA.'/cache'])
 ),
@@ -66,8 +63,7 @@
 
 Код контроллера:
 
-```
-<?php
+```php
 if (!$data = $this->getCache()->get('key')) {
     $data = 1*2*3*4*5; // any calculation
     $this->getCache()->set('key', $data, /*TTL in seconds*/ 60)
@@ -76,8 +72,7 @@ if (!$data = $this->getCache()->get('key')) {
 
 Работа с метками:
 
-```
-<?php
+```php
 $this->getCache()->set('user:profile:42', $data, /*TTL in seconds*/ 3600);
 $this->getCache()->addTag('user:profile:42', 'user');
 $this->getCache()->addTag('user:profile:42', 'user:profile');
