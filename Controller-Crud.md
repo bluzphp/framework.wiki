@@ -83,7 +83,7 @@ return $crudController;
 
 Теперь можно создавать кнопки для редактирования и удаления сущностей на любой странице:
 
-```php
+```html
 <!-- create button -->
 <a href="<?=$this->url('test', 'crud')?>" class="btn dialog" data-ajax-method="get">Create</a>
 
