@@ -53,7 +53,7 @@ return $crudController;
 
 Для данного контроллера следует реализовать один шаблон, который должен представлять из себя форму создания/редактирования элемента:
 
-```
+```php
 <?php $uid = uniqid('form_'); ?>
 
 <form id="<?=$uid?>" action="<?=$this->url('test', 'crud')?>" class="form-horizontal ajax" method="post">
@@ -83,7 +83,7 @@ return $crudController;
 
 Теперь можно создавать кнопки для редактирования и удаления сущностей на любой странице:
 
-```
+```php
 <!-- create button -->
 <a href="<?=$this->url('test', 'crud')?>" class="btn dialog" data-ajax-method="get">Create</a>
 
