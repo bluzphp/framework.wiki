@@ -7,8 +7,7 @@
 ## Использование
 Из обязательного - первичные ключи, опционально указываем имя таблицы и имя класса `Db\Row` (по умолчанию они вычисляются из имени класса, путём преобразования CamelCase в underscore)
 
-```
-<?php
+```php
 namespace Application\Users;
 class Table extends \Bluz\Db\Table
 { 
@@ -40,8 +39,7 @@ SELECT * FROM %%table%%
 
 Его можно изменить переопределив select:
 
-```
-<?php
+```php
 class Table extends \Bluz\Db\Table
 {
     protected $select = "
@@ -58,22 +56,19 @@ class Table extends \Bluz\Db\Table
 
 #### `create()`
 Данный метод возвращает новый эксземпляр связанного `Db\Row`:
-```
-<?php
+```php
 $row = Pages\Table::create();
 ```
 #### `insert($data)`
 В качестве параметра ожидает массив данных в формате ключ-значение, возвращает `lastInsertId`
-```
-<?php
+```php
 // INSERT INTO `pages` SET `userId` = 12, `status` = 'public', `title` = 'example'
 $primary = Pages\Table::insert(['userId' => 12, 'status' => 'public', 'title' => 'example']);
 ```
 
 #### `update($data, $where)`
 В качестве параметров ожидает массив данных в формате ключ-значение и массив условий для построения условия `WHERE`
-```
-<?php
+```php
 // UPDATE `pages` SET `userId` = 12 WHERE `userId` = 13 AND `status` = 'public'
 Pages\Table::update(['userId' => 12], ['userId' => 13, 'status' => 'public']);
 ```
@@ -81,8 +76,7 @@ Pages\Table::update(['userId' => 12], ['userId' => 13, 'status' => 'public']);
 
 #### `delete($where)`
 Удаляем записи:
-```
-<?php
+```php
 // DELETE FROM `pages` WHERE `userId` = 13 AND `status` = 'public'
 Pages\Table::delete(['userId' => 13, 'status' => 'public']);
 ```
@@ -90,8 +84,7 @@ Pages\Table::delete(['userId' => 13, 'status' => 'public']);
 
 #### `fetch($sql, $params)`
 Получение выборки по SQL запросу, параметры в данном случае это значения для подстановки:
-```
-<?php
+```php
 // SELECT * FROM `pages` WHERE `userId` = 13 AND `status` = 'public'
 Pages\Table::fetch('SELECT * FROM `pages` WHERE `userId` = ? AND `status` = ?', [13, 'public']);
 ```
@@ -104,16 +97,14 @@ Pages\Table::fetch('SELECT * FROM `pages` WHERE `userId` = ? AND `status` = ?', 
 ### Поиск по primary key
 
 Поиск по primary key осуществляется посредством метода `find()`:
-```
-<?php
+```php
 use Application\Users;
 $users = Users\Table::find(123);
 $users = Users\Table::find(123, 234, 345);
 ```
 
 Для составных ключей следует использовать массивы:
-```
-<?php
+```php
 use Application\Users;
 $users = Users\Table::find([123, 'abc']);
 $users = Users\Table::find([123, 'abc'], [234, 'def'], [345, 'ghi']);
@@ -121,8 +112,7 @@ $users = Users\Table::find([123, 'abc'], [234, 'def'], [345, 'ghi']);
 
 Данный метод всегда возвращает [Rowset](/AntonShevchuk/Bluz/wiki/Db-Rowset), для поиска единственной [Row](/AntonShevchuk/Bluz/wiki/Db-Row) следует использовать метод `findRow`
 
-```
-<?php
+```php
 use Application\Users;
 /**
  * @var Users\Row $user
@@ -136,8 +126,7 @@ $user = Users\Table::findRow([123,'abc']);
 
 В довесок к методам `find()` и `findRow()` есть методы `findWhere()` и `findRowWhere()`, которые позволяют прописать условие `WHERE`:
 
-```
-<?php
+```php
 // WHERE alias = 'foo'
 Pages\Table::findWhere(['alias'=>'foo']);
 // WHERE alias = 'foo' OR 'alias' = 'bar'
@@ -155,8 +144,7 @@ Pages\Table::findWhere(['alias'=>null]);
 
 Ещё один способ получить необходимой набор записей - использование конструктор запросов [Db Query](wiki/Db-Query), но чтобы нам не надо было производить лишние махинации над ним, объект `Db\Table` уже имеет метод `select()`, который вернёт нам конструктор с предустановленным `select($alias.'.*')`, `from($tableName)` и `setFetchType($rowClass)`:
 
-```
-<?php
+```php
 // WHERE p.id = 42
 Pages\Table::select()->where('p.id = ?', 42)->execute();
 ```
