@@ -4,8 +4,7 @@
 ## Использование
 
 Описываем метод-сетер для искомого свойства:
-```
-<?php
+```php
 namespace Application;
 class My {
     use Package;
@@ -21,8 +20,7 @@ $my->setOptions(['foo'=>'bar']);
 
 Если нам необходимо проверить входные настройки, то можно реализовать метод `checkOptions()`, который будет вызван после отработки `setOptions`:
 
-```
-<?php
+```php
 class My {
     use Package;
     protected $foo;
