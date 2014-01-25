@@ -11,8 +11,7 @@
 ## Использование
 
 Данные сообщения одинаково работают как с обычными HTTP запросами, так и с AJAX запросами:
-```
-<?php
+```php
 // from controller
 $this->getMessages()->addNotice($text)
 $this->getMessages()->addWarning($text)
@@ -23,16 +22,14 @@ $this->getMessages()->addError($text)
 
 Если после отработки кода скрипта необходимо сделать перенаправление на другую страницу, то дополнительных манипуляций не требуется, достаточно будет использовать средства самого фреймворка:
 
-```
-<?php
+```php
 // from controller
 $this->getMessages()->addNotice('Thank you');
 $this->redirect($url);
 ```
 
 Для вывода сообщений в шаблоне:
-```
-<?php
+```php
 if (app()->hasMessages()) {
     $messages = app()->getMessages()->popAll();
     foreach ($messages as $type => $set) {
@@ -45,7 +42,7 @@ if (app()->hasMessages()) {
 ```
 
 Для вывода сообщений с использованием `bluz.notify.js` встроенного в skeleton:
-```
+```php
 <?php if (app()->hasMessages()):
     // JS not allow read headers of current request, only for XMLHTTPRequests :(
     ?>
