@@ -4,8 +4,7 @@
 ## Использование
 ﻿Для корректной работы требует соответствующий класс Table
 
-```
-<?php
+```php
 namespace Application\Users;
 /**
  * @property integer $id
@@ -27,8 +26,7 @@ $userRow -> save();
 ### Связанные записи
 Можно вытащить связанный записи в одном SQL запросе следующим образом:
 
-```
-<?php
+```php
 // sql query with relation one to one
 $sql = "
     select
@@ -67,8 +65,7 @@ foreach($userRows as $userRow)
 
 Пример использования хуков:
 
-```
-<?php
+```php
 namespace Application\Users;
 /**
  * @property integer $id
