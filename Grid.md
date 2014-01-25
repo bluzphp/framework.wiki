@@ -11,8 +11,7 @@ Grid - просто табличка, с сортировкой, постран�
 
 Пример реализации:
 
-```
-<?php
+```php
 class MyGrid extended Grid {
     public function init() {
          // Query builder
@@ -38,8 +37,7 @@ class MyGrid extended Grid {
 }
 ```
 
-```
-<?php 
+```php 
 return
 function () use ($view) {
     $view->grid = new MyGrid();
@@ -48,8 +46,7 @@ function () use ($view) {
 
 Пример шаблона:
 
-```
-<?php
+```php
 /**
  * @var \Bluz\Grid\Grid $grid
  */
