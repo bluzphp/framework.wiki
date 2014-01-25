@@ -6,8 +6,7 @@
 
 ## Использование
 Методы общие как для CLI интерфейса так и для HTTP запросов:
-```
-<?php
+```php
 // get request from application
 $Request = $this->getRequest();
 
@@ -23,8 +22,7 @@ $Request->setParams($array);
 
 ### Проверка методов
 Для контроллера можно добавить описание методов на какие он откликается:
-```
-<?php
+```php
 return
 /**
  * @method POST
@@ -36,9 +34,7 @@ function() { /*...*/ }
 Таким образом можно отсечь нежелательное вмешательство в поведение системы.
 
 ### HTTPRequest
-```
-<?php
- 
+```php
 // return http|https
 $Request->getScheme();
 // get request method GET/POST/PUT/DELETE
@@ -67,8 +63,7 @@ $Request->isFlashRequest();
 ```
 
 ### HttpFileUpload
-```
-<?php
+```php
 $fileUpload = $this->getRequest()->getFileUpload();
 $file = $fileUpload -> getFile('avatar'); // return HttpFile
 
