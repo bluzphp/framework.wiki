@@ -6,8 +6,7 @@
 
 ## Использование
 Данный класс можно обернуть в анонимную функцию-контроллер:
-```
-<?php
+```php
 return function() {
     $restController = new Controller\Rest();
     $restController->setCrud(Model\Crud::getInstance());
@@ -16,8 +15,7 @@ return function() {
 ```
 
 Либо использовать как есть:
-```
-<?php
+```php
 $restController = new Controller\Rest();
 $restController->setCrud(Model\Crud::getInstance());
 return $restController;
