@@ -4,15 +4,13 @@
 ## Настройки
 Или работает, или не очень:
 
-```
-<?php
+```php
 "logger" => true, // or false
 ```
 
 ## Использование
 
 Из контроллера:
-```
-<?php
+```php
 $this->getLogger()->debug('Message from class {a}', ['a'=>__CLASS__]);
 ```
