@@ -8,8 +8,7 @@ CRUD - класс для реализации Create/Read/Update/Delete мето
 
 Реализация `\Bluz\Crud\AbstractCrud` с использованием `\Bluz\Db\Table`:
 
-```
-<?php
+```php
 namespace Application\Model;
 class Crud extends \Bluz\Crud\Table
 {
@@ -24,16 +23,14 @@ class Crud extends \Bluz\Crud\Table
 * updateOne($primary, $data)
 * deleteOne($primary)
 
-Для валидация данных следует реализовать методы:
+Для проверки данных следует реализовать методы:
 
 * validate($data)
 * validateCreate($data)
 * validateUpdate($primary, $data)
 
 В случае ошибки, вызывать метод `addError($field, $message)`, который формирует стек ошибок:
-```
-<?php
-
+```php
     /**
      * {@inheritdoc}
      */
