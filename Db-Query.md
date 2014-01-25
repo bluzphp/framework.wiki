@@ -8,8 +8,7 @@
 
 Пример использования конструктора `Select()`:
 
-```
-<?php
+```php
 use \Bluz\Db\Query;
 /* @var \Bluz\Db $db */
 $builder = new Query\Select();
