@@ -3,7 +3,7 @@
 
 ## Настройки
 Сохранение на файловой системе
-```
+```php
     "session" => array(
         "store" => "session",
         "options" => array(
@@ -15,15 +15,14 @@
 Для хранения сессии в memcached используем соответствующие настройки в php.ini, не следует для этого использовать отдельный Store-велосипед.
 
 Сохранение в памяти (для тестов)
-```
+```php
     "session" => array(
         "store" => "array"
     ),
 ```
 ## Использование
 Код для контроллера
-```
-<?php
+```php
 $this->getSession()->test = 'Test: '.date("H:i:s");
 echo $this->getSession()->test;
 ```
@@ -34,7 +33,7 @@ echo $this->getSession()->test;
 
 Memcached имеет возможность повесить на него механизм сессии, для этого потребуется внести изменения в php.ini:
 
-```
+```ini
 session.save_handler = memcached
 session.save_path="server:port"
 ```
