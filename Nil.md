@@ -8,8 +8,7 @@
 
 ## Использование
 
-```
-<?php
+```php
 
 $someObject = new Nil();
 $someObject->anyMethod(); // null
