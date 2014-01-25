@@ -7,8 +7,7 @@
 ## Использование
 Для создания своего контроллера (понятие action нет в Bluz) необходимо создать файл с анонимной функцией в директории модуля `application/modules/%module%/controllers/%controller%.php`: 
 
-```
-<?php
+```php
 // application/modules/%module%/controllers/%controller%.php
 // return!!!
 return
@@ -32,8 +31,7 @@ function () {
 
 Магия - мы можем получать параметры запросов как входящие параметры функции-контроллера:
 
-```
-<?php
+```php
 return
 function ($id, $text) {
     echo $id;
@@ -43,8 +41,7 @@ function ($id, $text) {
 
 Так же можем явно указать тип входных параметров используя PHPDoc:
 
-```
-<?php
+```php
 return
 /**
  * @param integer $id
@@ -64,8 +61,7 @@ function ($id, $text) {
 
 Вспоминаем о замыканиях и конструкции use и используем ее для работы с пакетами приложения:
 
-```
-<?php
+```php
 return
 /**
  * @var closure $bootstrap
@@ -84,8 +80,7 @@ function() use ($bootstrap, $request, $view) {
 
 Отдельно стоит упомянуть о возможности создания анонимной функции, которой смогут воспользоваться все контроллеры внутри модуля, для этого лишь стоит создать оную в файле `bootstrap.php` в директории модуля:
 
-```
-<?php
+```php
 return
 /**
  * @return \closure
@@ -97,8 +92,7 @@ function($a) {
 ```
 
 А затем &laquo;замкнуть&raquo; её внутри контроллера
-```
-<?php
+```php
 return
 function() use ($bootstrap, $view) {
     $view->result = $bootstrap(2);
@@ -107,8 +101,7 @@ function() use ($bootstrap, $view) {
 
 Одно из возможных применений данной функции - манипуляции над Layout'ом:
 
-```
-<?php
+```php
 return
 function ()  {
     $this->getLayout()->title("Test", \Bluz\View\View::POS_APPEND);
@@ -117,8 +110,7 @@ function ()  {
 
 Вызов в контроллере:
 
-```
-<?php
+```php
 return
 function() use ($bootstrap) {
     $bootstrap();
@@ -129,8 +121,7 @@ function() use ($bootstrap) {
 
 Для кеширования вывода достаточно в PHPDoc прописать @cache 5 min - таким образом результирующий [View](View) будет кешироваться на 5 минут используя в качестве ключа текущие входные параметры (так же поддерживается указание часов (hour/s) и дней (day/s)).
 
-```
-<?php
+```php
 return
 /**
  * @param integer $id
@@ -145,8 +136,7 @@ function($id) use () {
 ## Возвращаем данные
 Если ваш контроллер вернёт `false`, то таким образом вы отключите использование шаблонизатора (подобный результат не кешируется):
 
-```
-<?php
+```php
 return
 function() {
     // do something
@@ -156,8 +146,7 @@ function() {
 
 Если ваш контроллер вернёт массив данных, то система посчитает, что эти данные необходимо занести во `View`:
 
-```
-<?php
+```php
 return
 function() {
     // do something
@@ -166,8 +155,7 @@ function() {
 ```
 
 Если ваш контроллер вернёт строку, до это будет эквивалентно вызову метода `setTemplate()` для `View`:
-```
-<?php
+```php
 return
 function() {
     return 'another.phtml';
@@ -176,8 +164,7 @@ function() {
 
 Если ваш контроллер вернёт анонимную функцию, то она будет вызвана взамен использования шаблонизатора:
 
-```
-<?php
+```php
 return
 function() {
     // do something
