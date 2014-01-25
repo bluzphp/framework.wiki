@@ -4,7 +4,7 @@
 ## Настройка
 Начинаем все с document root'a, вот вам пример `.htaccess` (в [skeleton](https://github.com/bluzphp/skeleton) он уже есть), с его помощью все запросы будут заворачиваться на `index.php`:
 
-```
+```apache
 # setup environment
 # for mixed configuration app.BLUZ_ENV.php with application.php
 SetEnv BLUZ_ENV production
@@ -34,8 +34,8 @@ RewriteRule ^.*$ index.php [NC,L]
 ```
 
 А вот и пример `index.php` взятый из [skeleton](https://github.com/bluzphp/skeleton):
-```
-<?php
+
+```php
 // public/index.php
 
 // Require loader
@@ -148,8 +148,7 @@ try {
 Перезагрузка текущей страницы - применяется для предотвращения сообщения о повторной отправки данных посредством POST. Для AJAX запросов так же срабатывает, для них будет отправлен заголовок `Bluz-Reload: true`
 
 Синтаксис:
-```
-<?php 
+```php 
 app()->reload(); // anywhere
 $this->reload(); // inside controller closure
 ```
@@ -158,8 +157,7 @@ $this->reload(); // inside controller closure
 Перенаправление на заданный URL - работает как для обычных, так и для AJAX запросов, для них будет отправлен заголовок `Bluz-Redirect: $url`
 
 Синтаксис:
-```
-<?php 
+```php 
 app()->redirect($url); // anywhere
 $this->redirect($url); // inside controller closure
 ```
@@ -167,8 +165,7 @@ $this->redirect($url); // inside controller closure
 Перенаправление на заданный контроллер.
 
 Синтаксис:
-```
-<?php 
+```php 
 app()->redirectTo($module, $controller, $params); // anywhere
 $this->redirectTo($module, $controller, $params); // inside controller closure
 ```
@@ -177,8 +174,7 @@ $this->redirectTo($module, $controller, $params); // inside controller closure
 Возвращает текущего пользователя, если таковой есть.
 
 Синтаксис:
-```
-<?php 
+```php 
 app()->user(); // anywhere
 $this->user(); // inside controller closure
 ```
