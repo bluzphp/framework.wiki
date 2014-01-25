@@ -12,7 +12,6 @@
 
 ## Использование
 
-```
-<?php
+```php
 debug(['key'=>'value'], 123, new \stdClass());
 ```
