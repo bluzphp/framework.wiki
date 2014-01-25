@@ -2,8 +2,7 @@
 Удобная обертка для PDO
 
 ## Настройка
-```
-<?php
+```php
 // configuration example
 "db" => array(
     "connect" => array(
@@ -27,8 +26,7 @@
 
 ### Соединение
 Для настройки соединения следует использовать метод `setConnect()`:
-```
-<?php
+```php
 // init settings, not connect!
 $db->setConnect(array(
     'type' => 'mysql',
@@ -45,8 +43,7 @@ $db->setConnect(array(
 
 ### Квотирование и экранирование переменных
 
-```
-<?php
+```php
 // quote variable
 $db->quote($id)
 // quote column name
@@ -55,8 +52,7 @@ $db->quoteIdentifier($column)
 
 ### Запросы к БД
 Для запросов к БД, которые не требуют возврата данных следует использовать метод `query(/*string*/ $sql)`:
-```
-<?php
+```php
 // query
 $db->query("SET NAMES 'utf8'");
 ```
@@ -64,8 +60,7 @@ $db->query("SET NAMES 'utf8'");
 
 ### Выборки
 Выбираем один элемент `fetchOne(/*string*/ $sql, /*array*/ $params = [])`:
-```
-<?php
+```php
 // get one
 $db->fetchOne("SELECT COUNT(*) FROM test");
 ```
@@ -75,8 +70,7 @@ $db->fetchOne("SELECT COUNT(*) FROM test");
 ```
 
 Выбираем одну строку `fetchRow(/*string*/ $sql, /*array*/ $params = [])`:
-```
-<?php
+```php
 $id = 1;
 // get row array
 $db->fetchRow("SELECT * FROM users WHERE id = ". $db->quote($id));
@@ -89,14 +83,12 @@ $db->fetchRow("SELECT * FROM users WHERE id = :id", array(':id'=>$id));
 ```
 
 Выборка набора строк `fetchAll(/*string*/ $sql, /*array*/ $params = [])`:
-```
-<?php
+```php
 // get array
 $db->fetchAll("SELECT * FROM users WHERE ip = ?", array('127.0.0.1'));
 ```
 Результат:
-```
-<?php
+```php
 [
     ['id'=>1, 'login'=>'admin'],
     ['id'=>2, 'login'=>'user'],
@@ -105,38 +97,32 @@ $db->fetchAll("SELECT * FROM users WHERE ip = ?", array('127.0.0.1'));
 ```
 
 Получение колонки из таблицы `fetchColumn(/*string*/ $sql, /*array*/ $params = [])`:
-```
-<?php
+```php
 // get column
 $db->fetchColumn("SELECT login FROM users WHERE ip = :ip", array(':ip'=>'127.0.0.1'));
 ```
 Результатом будет простой одномерный массив содержащий запрашиваемую колонку:
-```
-<?php
+```php
 ['admin', 'user', 'another']
 ```
 
 Получение связки ключ-значение `fetchPairs(/*string*/ $sql, /*array*/ $params = [])`:
-```
-<?php 
+```php 
 // get pairs
 $db->fetchPairs("SELECT ip, COUNT(id) FROM users GROUP BY ip LIMIT 2");
 ```
 Результатом будет ассоциативный одномерный массив:
-```
-<?php
+```php
 ['127.0.0.1' => 3, '192.168.1.1' => 2]
 ```
 
 Выборка с группировкой по первому полю `fetchGroup(/*string*/ $sql, /*array*/ $params = [])`:
-```
-<?php 
+```php 
 // get group
 $db->fetchGroup("SELECT ip, id, login FROM users");
 ```
 Результатом будет ассоциативный многомерный массив:
-```
-<?php
+```php
 [
     '127.0.0.1' => [
         ['id'=>1, 'login'=>'admin'],
@@ -153,14 +139,12 @@ $db->fetchGroup("SELECT ip, id, login FROM users");
 > Если вам надо выбрать результат как `"42" => ["id"=>42, "login"=>"Name"]`, то можно использовать метод `fetchGroup()`, но в дальнейшем обработай запрос `$result = array_map('reset', $result);`
 
 Выборка колонки с группировкой по первому полю `fetchColumnGroup(/*string*/ $sql, /*array*/ $params = [])`:
-```
-<?php 
+```php 
 // get column by group
 $db->fetchColumnGroup("SELECT ip, id FROM users");
 ```
 Результатом будет ассоциативный массив:
-```
-<?php
+```php
 [
     '127.0.0.1' => [1, 2, 3],
     '192.168.1.1' => [4, 5], 
@@ -171,8 +155,7 @@ $db->fetchColumnGroup("SELECT ip, id FROM users");
 
 Следующие запросы устанавливают `fetch mode` в `\PDO::FETCH_OBJ`, `\PDO::FETCH_INTO` или `\PDO::FETCH_CLASS` в зависимости от 3-го параметра функции, что позволяет работать нам с результатами выборок как с соответствующими объектами:
 
-```
-<?php
+```php
 // get object
 // .. to stdClass
 $stdClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id));
@@ -193,8 +176,7 @@ $someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id
 
 ### Транзакции
 
-```
-<?php
+```php
 // controller code
 if ($this->getDb()->transaction(function() {
     /**
