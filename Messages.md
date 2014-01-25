@@ -42,7 +42,7 @@ if (app()->hasMessages()) {
 ```
 
 Для вывода сообщений с использованием `bluz.notify.js` встроенного в skeleton:
-```php
+```html
 <?php if (app()->hasMessages()):
     // JS not allow read headers of current request, only for XMLHTTPRequests :(
     ?>
