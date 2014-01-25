@@ -16,8 +16,7 @@
 ```
 
 Структура хранения связей:
-```
-<?php
+```php
 // high level links
 array(
     'users' => ['posts'],
@@ -34,8 +33,7 @@ array(
 ```
 
 Пример вытягивание связи `posts:tags`:
-```
-<?php
+```php
 $tags = $post->getRelation('tags');
 // inside
 $relation = 'posts:tags';
@@ -55,8 +53,7 @@ if (sizeof(Table::$relations[$relation]) > 1) {
 
 
 Инициализация связей в конкретных сущностях таблиц:
-```
-<?php
+```php
 namespace Application\Users;
 /**
  * @property $id
