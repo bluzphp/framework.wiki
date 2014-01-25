@@ -3,8 +3,7 @@
 
 ## Использование
 
-```
-<?php
+```php
 namespace Application;
 class My {
     use Singleton;
