@@ -21,8 +21,7 @@ updated
 ## Настройки
 Пример настроек для использования авторизации через базу данных
 
-```
-<?php
+```php
     "auth" => array(
         "equals" => array(
             "encryptFunction" => function($password, $salt) {
@@ -35,15 +34,13 @@ updated
 ## Использование
 В контроллере авторизации:
 
-```
-<?php
+```php
 // login/password
 Auth\Table::getInstance()->authenticateEquals($login, $password);
 ```
 
 Проверка на "вшивость":
-```
-<?php
+```php
 if ($identity = $auth->getIdentity()) {
     // all ok
 }
