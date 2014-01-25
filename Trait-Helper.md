@@ -5,7 +5,7 @@
 
 Код класса:
 
-```
+```php
 namespace Application;
 
 /**
@@ -23,8 +23,7 @@ class My {
 
 Код помощника в файле `/Helper/Foo.php`
 
-```
-<?php
+```php
 return function ($text) {
     print($text);
 }
@@ -32,8 +31,7 @@ return function ($text) {
 
 Использование:
 
-```
-<?php
+```php
 $my = new My();
 $my->foo('Hello!'); // => Hello!
 ```
