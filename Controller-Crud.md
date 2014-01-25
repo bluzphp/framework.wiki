@@ -36,8 +36,7 @@ DELETE  <it is> -N-> [error]
 ## Использование
 
 Данный класс можно обернуть в анонимную функцию-контроллер:
-```
-<?php
+```php
 return function() {
     $crudController = new Controller\Crud();
     $crudController->setCrud(Model\Crud::getInstance());
@@ -46,8 +45,7 @@ return function() {
 ```
 
 Либо использовать как есть:
-```
-<?php
+```php
 $crudController = new Controller\Crud();
 $crudController->setCrud(Model\Crud::getInstance());
 return $crudController;
