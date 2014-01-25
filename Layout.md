@@ -5,8 +5,7 @@
 
 ## Настройки
 
-```
-<?php
+```php
 "layout" => array(
     "path" => PATH_APPLICATION .'/layouts',
     "template" => 'index.phtml',
@@ -20,13 +19,11 @@
 
 ## Использование
 В большинстве функций аналогичное [View](View):
-```
-<?php
+```php
 $this->getLayout()->foo = 'bar';
 ```
 
 Отключение Layout из контроллера:
-```
-<?php
+```php
 $this->useLayout(false);
 ```
