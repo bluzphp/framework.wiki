@@ -143,23 +143,23 @@ try {
 ## Использование
 Методы/геттеры инициализации пакетов фреймворка:
 
-* getAcl
-* getAuth
-* getCache
-* getConfig
-* getDb
-* getEventManager
-* getMailer
-* getMessages
-* getLayout
-* getLoader
-* getLogger
-* getRegistry
-* getRequest
-* getRouter
-* getSession
-* getTranslator
-* getView() - создаёт новый экземпляр класса View для передачи его внутрь контроллера.
+* `getAcl()` - [Acl]
+* `getAuth()`
+* `getCache()`
+* `getConfig()`
+* `getDb()`
+* `getEventManager()`
+* `getMailer()`
+* `getMessages()`
+* `getLayout()`
+* `getLogger()`
+* `getRegistry()`
+* `getRequest()`
+* `getResponse()`
+* `getRouter()`
+* `getSession()`
+* `getTranslator()`
+* `getView()` - создаёт новый экземпляр класса View для передачи его внутрь контроллера.
 
 Ещё методы:
 * getPath() - возвращает путь к приложение на файловой системе
