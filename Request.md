@@ -51,8 +51,8 @@ function() { /*...*/ }
 * `getFileUpload()` - возвращает объект `Http\FileUpload`, подробнее о его использовании [Http\FileUpload](Http#wiki-httpfileupload)
 
 * `getHttpHost()` - возвращает текущий хост, если порт отличный от значения по умолчанию, но он так же будет возвращаться
-* `getRequestUri()` - возвращает строку запроса (например `http://domain.com/index/?var=foo`)
-* `getBaseUrl()` - возвращает значение точки входа (например `http://domain.com/`)
+* `getRequestUri()` - возвращает строку запроса (например `/index/?var=foo`)
+* `getBaseUrl()` - возвращает значение точки входа (например `/`)
 * `getCleanUri()` - возвращает строку запроса, без baseUrl (например `/index/?var=foo`)
 * `getClientIp()` - возвращает IP пользователя
 
