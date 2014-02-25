@@ -30,6 +30,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Nil](wiki/Nil)
 * [Registry](wiki/Registry)
 * [Request](wiki/Request)
+* [Response](wiki/Response)
 * [Router](wiki/Router)
 * [Session](wiki/Session)
 * [Translator](wiki/Translator)
