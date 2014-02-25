@@ -172,7 +172,6 @@ try {
 
 * `useLayout($flag)` - вкл/выкл [Layout](layout)
 * `useJson($flag)` - вкл/выкл вывод в формате JSON (все данные из View будут закинуты в JSON)
-
 * `hasLayout()` - проверка использования [Layout](layout)
 * `isJson()` - проверка режима вывода в JSON
 
