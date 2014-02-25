@@ -143,34 +143,38 @@ try {
 ## Использование
 Методы/геттеры инициализации пакетов фреймворка:
 
-* `getAcl()` - [Acl]
-* `getAuth()`
-* `getCache()`
-* `getConfig()`
-* `getDb()`
-* `getEventManager()`
-* `getMailer()`
-* `getMessages()`
-* `getLayout()`
-* `getLogger()`
-* `getRegistry()`
-* `getRequest()`
-* `getResponse()`
-* `getRouter()`
-* `getSession()`
-* `getTranslator()`
-* `getView()` - создаёт новый экземпляр класса View для передачи его внутрь контроллера.
+* `getAcl()` - [Acl](acl)
+* `getAuth()` - [Auth](auth)
+* `getCache()` - [Cache](cache)
+* `getConfig()` - [Config](config)
+* `getDb()` - [Db](db)
+* `getEventManager()` - [EventManager](eventmanager)
+* `getMailer()` - [Mailer](mailer)
+* `getMessages()` - [Messages](messages)
+* `getLayout()` - [Layout](layout)
+* `getLogger()` - [Logger](logger) - с ленивой инициализацией, если не включено логирование в конфиге, вернёт объект-заглушку [Nil](nil)
+* `getRegistry()` - [Registry](registry)
+* `getRequest()` - [Request](request)
+* `getResponse()` - [Response](response)
+* `getRouter()` - [Router](router)
+* `getSession()` - [Session](session)
+* `getTranslator()` - [Translator)[translator]
+* `getView()` - создаёт новый экземпляр класса [View](view) для замыкания его внутри контроллера
 
 Ещё методы:
-* getPath() - возвращает путь к приложение на файловой системе
-* getConfigData($section, $subsection) - возвращает конфигурацию системы, можно указать конкретный узел
-* hasMessage() - проверяет был ли инициализирован пакет Messages
-* log($message) - системное логирование
+* `getPath()` - возвращает путь к приложение на файловой системе
+* `getConfigData($section, $subsection)` - возвращает конфигурацию системы, можно указать конкретный узел
+* `log($message)` - системное логирование
+* `isDebug()` - проверяет на debug режим
+* `hasMessage()` - проверяет был ли инициализирован пакет Messages
 
 Методы для работы с выводом:
 
-* useLayout($flag) - вкл/выкл Layout
-* useJson($flag) - вкл/выкл вывод в формате JSON (все данные из View будут закинуты в JSON)
+* `useLayout($flag)` - вкл/выкл [Layout](layout)
+* `useJson($flag)` - вкл/выкл вывод в формате JSON (все данные из View будут закинуты в JSON)
+
+* `hasLayout()` - проверка использования [Layout](layout)
+* `isJson()` - проверка режима вывода в JSON
 
 ### Application helpers
 
