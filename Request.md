@@ -18,6 +18,9 @@ $Request->getController();
 $Request->setParam($key, $value);
 $Request->getParam($key, $default);
 $Request->setParams($array);
+
+// get method
+$Request->getMethod();
 ```
 
 ### Проверка методов
