@@ -158,7 +158,7 @@ try {
 * `getResponse()` - [Response](response)
 * `getRouter()` - [Router](router)
 * `getSession()` - [Session](session)
-* `getTranslator()` - [Translator)[translator]
+* `getTranslator()` - [Translator](translator)
 * `getView()` - создаёт новый экземпляр класса [View](view) для замыкания его внутри контроллера
 
 Ещё методы:
