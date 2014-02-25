@@ -10,6 +10,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Acl](wiki/Acl)
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache)
+* [Cli](wiki/Cli)
 * [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
 * [Controller] (wiki/Controller)
  * [Crud] (wiki/Controller-Crud)
@@ -22,6 +23,7 @@ Bluz фреймворк предназначен для проектов сре�
  * [Db Query](wiki/Db-Query) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
 * [Debug](wiki/Debug)
 * [Grid](wiki/Grid)
+* [Http](wiki/Http)
 * [EventManager](wiki/EventManager)
 * [Layout](wiki/Layout)
 * [Logger](wiki/Logger)
