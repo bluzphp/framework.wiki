@@ -12,6 +12,7 @@
     "settings" => array(
         "cacheAdapter" => array(
             "name" => "memcached",
+            "persistent" => "my",  // required 
             "settings" => array(
                 "servers" => array(
                     ["127.0.0.1", 11211, 1],
