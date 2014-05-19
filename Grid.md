@@ -115,3 +115,21 @@ http://domain.com/users/grid/users-page/2/users-filter-status/active/
 // hash support
 http://domain.com/pages/grid/#/page/2/order-created/desc/order-alias/asc/
 ```
+При использовании grid на странице, где задан маршрут с переменной (@route /foobar/{$id}) необходимо указание параметра:
+```
+return function($id) use ($view, $module, $controller) {
+    /**
+     * @var Bootstrap $this
+     * @var \Bluz\View\View $view
+     */
+    $grid = new Users\Grid($id);
+    
+    $grid->setModule($module);
+    $grid->setController($controller);
+    $grid->setParams(['id' => $id]);
+
+    $view->grid = $grid;
+};
+```
+В противном случае, линка будет иметь вид
+`` /foobar/?orders-order-id=desc ``, вместо `` /foobar/{$id}?orders-order-id=desc ``
