@@ -42,6 +42,21 @@
 )
 ```
 
+Пример настройки для работы с **файлами**:
+```php
+"cache" => array(
+    "enabled" => true,
+    "settings" => array(
+        "cacheAdapter" => array(
+            "name" => "phpFile",
+            "settings" => array(
+                "cacheDir" => PATH_DATA .'/cache'
+            )
+        ),
+    )
+)
+```
+
 По умолчанию, для тегирования используется тот же адаптер кеширования, но мы можем указать другой:
 ```php
 "cache" => array(
