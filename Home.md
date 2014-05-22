@@ -20,7 +20,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Db](wiki/Db) - обёртка над PDO
  * [Db Row](wiki/Db-Row)
  * [Db Table](wiki/Db-Table)
- * [Db Query](wiki/Db-Query) - конструкторы SQL запросов уже становятся нормой для всех фреймворков
+ * [Db Query](wiki/Db-Query) - конструкторы SQL запросов
 * [Debug](wiki/Debug)
 * [Grid](wiki/Grid)
 * [Http](wiki/Http)
