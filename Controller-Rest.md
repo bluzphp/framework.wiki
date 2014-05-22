@@ -37,8 +37,16 @@ return $restController;
 ```
 GET    /module/rest/   -> 200 // return collection or
                        -> 206 // return part of collection
+GET    /module/rest/?offset=10&limit=20   -> 206 // return part of collection
 GET    /module/rest/id -> 200 // return one item or
                        -> 404 // not found
+```
+
+Так же есть обработчик заголовков:
+```
+GET    /module/rest/
+Range: items=10-20
+                       -> 206 // return part of collection
 ```
 
 Создание данных:
