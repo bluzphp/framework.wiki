@@ -9,7 +9,7 @@ Bluz фреймворк предназначен для проектов сре�
 
 * [Acl](wiki/Acl)
 * [Auth](wiki/Auth)
-* [Cache](wiki/Cache)
+* [Cache](wiki/Cache) - кеширование, поддерживает несколько различных адаптеров
 * [Cli](wiki/Cli)
 * [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
 * [Controller] (wiki/Controller)
@@ -24,8 +24,8 @@ Bluz фреймворк предназначен для проектов сре�
 * [Debug](wiki/Debug)
 * [Grid](wiki/Grid)
 * [Http](wiki/Http)
-* [EventManager](wiki/EventManager)
-* [Layout](wiki/Layout)
+* [EventManager](wiki/EventManager) - события и менеджер событий
+* [Layout](wiki/Layout) - реализация 2-layer шаблонизатора
 * [Logger](wiki/Logger)
 * [Mailer](wiki/Mailer)
 * [Messages](wiki/Messages)
@@ -34,9 +34,9 @@ Bluz фреймворк предназначен для проектов сре�
 * [Request](wiki/Request)
 * [Response](wiki/Response)
 * [Router](wiki/Router)
-* [Session](wiki/Session)
-* [Translator](wiki/Translator)
-* [View](wiki/View)
+* [Session](wiki/Session) - обёртка для работы с сессиями
+* [Translator](wiki/Translator) - обёртка над gettext
+* [View](wiki/View) - простой шаблонизатор с нативным синтаксисом
 
 ## Traits
 
