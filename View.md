@@ -55,8 +55,8 @@ return
  * @var Bluz\View $view
  * @return Response
  */
-function() use ($app) {
-    $app->getLayout()->title = "Hello world"
+function() {
+    $this->getLayout()->title = "Hello world"
 };
 ```
 
@@ -64,7 +64,7 @@ function() use ($app) {
 
 ```php
 return
-function() use () {
+function() {
     return false;
 };
 ```
@@ -73,7 +73,7 @@ function() use () {
 
 ```php
 return
-function() use () {
+function() {
     return function(){};
 };
 ```
@@ -82,8 +82,8 @@ function() use () {
 
 ```php
 return
-function() use ($app) {
-    $app->useLayout(false);
+function() {
+    $this->useLayout(false);
 };
 ```
 
@@ -92,6 +92,7 @@ function() use ($app) {
 ```php
 return
 function() {
+    $url = 'example.com';
     return function() use ($url) {
         $this->getSession()->pageViews++;
     };
@@ -104,7 +105,7 @@ function() {
 * setData(array $data) - добавление данных скопом во View
 * mergeData(array $data) - рекурсивное вмешивание данных во View
 * setPath($path) - путь к шаблонам
-* setTemplate($file) - шаблон для рендеринга
+* setTemplate($file) - шаблон для отображения
 * render() - собственно метод который отвечает за вывод, он также вызывается в магических методах `__toString` и `__invoke`
 
 ## Помощники вида
@@ -212,7 +213,7 @@ $request->getQuery('id') == 9; // HTTP only
 ### headScript
 Синтаксис:
 ```php
-<?=$this->headScript(\string $script = null)
+<?php $this->headScript(\string $script = null)
 ```
 Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из View. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
 Если layout отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
@@ -246,7 +247,7 @@ $.ready(function(){
 ### headStyle
 Синтаксис:
 ```php
-<?=$this->headStyle(\string $style = null, $media = 'all')
+<?php $this->headStyle(\string $style = null, $media = 'all')
 ```
 Назначение аналогично headScript, но применительно к CSS стилям.
 
