@@ -57,6 +57,32 @@ function () use ($view) {
         require(['bluz.grid']);
     </script>
 
+<nav class="navbar navbar-default" role="navigation">
+        <div class="col-lg-6">
+        </div>
+        <div class="col-lg-6">
+            <form action="<?=$this->url('test', 'grid-with-filter')?>" class="navbar-form filter-form pull-right">
+                <div class="input-group">
+                    <?php echo
+                    $this->partial(
+                        'grid/filter-search-advanced.phtml',
+                        [
+                            'grid' => $grid,
+                            'filters' => [
+                                __('Name (not strict)') =>  [$grid::FILTER_LIKE =>  'name'],
+                                __('Name (strict)')     =>  [$grid::FILTER_EQ   =>  'name'],
+                             ]
+                        ]
+                    )
+                    ?>
+                    <span class="input-group-btn">
+                        <button class="btn btn-default" type="submit"><?=__("Search")?></button>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </nav>
+
     <?php $this->partial('grid/total.phtml', ['grid'=>$grid]) ?>
     <?php $this->partial('grid/limit.phtml', ['grid'=>$grid]) ?>
 
