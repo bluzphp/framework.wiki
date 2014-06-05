@@ -36,6 +36,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Router](wiki/Router)
 * [Session](wiki/Session) - обёртка для работы с сессиями
 * [Translator](wiki/Translator) - обёртка над gettext
+* [Validator](wiki/Validator) - пакет для проверки входных данных
 * [View](wiki/View) - простой шаблонизатор с нативным синтаксисом
 
 ## Traits
