@@ -48,11 +48,11 @@ if (!$validator->validate('foo bar')) {
     echo "String must have a length between 25 and 40\n";
 }
 
-if (!$validator->validate('baz qux)) {
+if (!$validator->validate('baz qux')) {
     echo "String must have a length between 25 and 40\n";
 }
 ```
-
+Альтернативный вариант с использованием `__invoke()`:
 ```php
 $numberValidator = v::integer()->min(25)->max(40);
 
@@ -65,8 +65,17 @@ if (!$numberValidator(42)) {
 }
 ```
 
-
 ### Текст ошибок и правила проверки
+
+Получение правил для проверки:
+```php
+$validator = v::string()->length(25, 40)->setName('description');
+
+echo $validator;
+
+// "description" must be a string
+// "description" must have a length between 25 and 40
+```
 
 Получение текста ошибки:
 ```php
@@ -84,10 +93,53 @@ $validator = v::regexp('/[a-z]/')
     ->regexp('/[0-9]/')
     ->setError('Password must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols')
 
+echo $validator;
+// Password must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols
+
 if (!$validator->validate('123456')) {
     echo $validator->getError();
 }
+
 ```
 
+В тексте ошибки можно использовать ключевые слова `{{name}}` и `{{input}}`, которые при выводе будут заменены на имя проверяемого и текущие входные данные соответственно:
+
+```php
+$validator = v::regexp('/[a-z]/')
+    ->regexp('/[A-Z]/')
+    ->regexp('/[0-9]/')
+    ->setName('Password')
+    ->setError('{{name}} must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols, but "{{input}}" received');
+```
 
 ### Проверка массива или объекта
+Для проверки объекта либо ассоциативного массива следует использовать `ValidatorBuilder`:
+```php
+$validator = new ValidatorBuilder();
+
+// title validator
+$validator->add(
+    'title',
+    v::required()->string()->notEmpty()
+);
+
+// alias validator
+$validator->add(
+    'alias',
+    v::required()->string()->notEmpty(),
+    v::regexp('/^[a-zA-Z0-9_\.\-]+$/i')
+        ->setError('Alias should contains only Latin characters, dots and dashes'),
+    v::callback(function($input) use ($data) {
+            if ($row = $this->getTable()->findRowWhere(['alias' => $input])) {
+                if ($row->id != $data['id']) {
+                    return false;
+                }
+            }
+            return true;
+        })->setError('Alias "{{input}}" already exists')
+);
+
+if (!$validator->validate($data)) {
+    $this->setErrors($validator->getErrors());
+}
+```
