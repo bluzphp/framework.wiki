@@ -1,15 +1,93 @@
 ## Описание
-Пакет Validator предназначен для валидации входных данных. Пакет разработан с использование исходного кода проекта https://github.com/Respect/Validation, к сожалению, не получилось адаптировать данный пакет для использования его AS IS.
+
+> с версии 0.4.0
+
+Пакет Validator предназначен для проверки входных данных. Пакет разработан с использование исходного кода проекта https://github.com/Respect/Validation, к сожалению, не получилось адаптировать данный пакет для использования его AS IS.
 
 ## Настройки
 Глобальных настроек нет
 
 ## Использование
 
-Создаём простое правило для проверки:
+Для сокращения объёма кода рекомендуется следующая запись для подключения класса `Validator`:
+
 ```php
 use \Bluz\Validator\Validator as v;
-
-v::string()->validate('foo bar');
 ```
 
+Простой пример использования валидатора:
+```php
+if (!v::string()->validate(123)) {
+    echo "String is required";
+}
+```
+
+Используя исключения:
+```php
+try {
+    v::string()->assert(123);
+} catch (\InvalidArgumentException $e) {
+    echo $e->getMessage();
+}
+```
+
+### Цепочка правил
+
+```php
+if (!v::string()->length(5, 10)->validate('foo bar')) {
+    echo "String must have a length between 5 and 10";
+}
+```
+
+### Повторное использование
+
+```php
+$validator = v::string()->length(25, 40);
+
+if (!$validator->validate('foo bar')) {
+    echo "String must have a length between 25 and 40\n";
+}
+
+if (!$validator->validate('baz qux)) {
+    echo "String must have a length between 25 and 40\n";
+}
+```
+
+```php
+$numberValidator = v::integer()->min(25)->max(40);
+
+if (!$numberValidator(5)) {
+    echo "Number should be integer between 25 and 40\n";
+}
+
+if (!$numberValidator(42)) {
+    echo "Number should be integer between 25 and 40\n";
+}
+```
+
+
+### Текст ошибок и правила проверки
+
+Получение текста ошибки:
+```php
+$validator = v::string()->length(25, 40);
+
+if (!$validator->validate('foo bar')) {
+    echo $validator->getError();
+}
+```
+
+Установка произвольного текста ошибки:
+```php
+$validator = v::regexp('/[a-z]/')
+    ->regexp('/[A-Z]/')
+    ->regexp('/[0-9]/')
+    ->setError('Password must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols')
+
+if (!$validator->validate('123456')) {
+    echo $validator->getError();
+}
+```
+
+
+### Проверка массива или объекта
