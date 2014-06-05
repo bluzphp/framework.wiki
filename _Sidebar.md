@@ -27,4 +27,5 @@
 [Router](Router)  
 [Session](Session)  
 [Translator](Translator)  
+[Validator](Validator)  
 [View](View)  
