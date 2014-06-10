@@ -18,7 +18,7 @@ use \Bluz\Validator\Validator as v;
 Простой пример использования валидатора:
 ```php
 if (!v::string()->validate(123)) {
-    echo "String is required";
+    echo "It must be a string";
 }
 ```
 
