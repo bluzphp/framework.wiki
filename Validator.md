@@ -146,8 +146,8 @@ if (!$validator->validate($data)) {
 
 ### Список доступных правил
 
-* alpha() - проверка на буквы алфавита, внутри используется `ctype_alpha`, с соответствующей зависимостью от установленной локали для `LC_CTYPE`
-* alphaNumeric() - проверка на буквы алфавита и цифры, внутри используется `ctype_alnum`
+* alpha($additionalCharacters = '') - проверка на буквы алфавита, внутри используется `ctype_alpha`, с соответствующей зависимостью от установленной локали для `LC_CTYPE`, разрешает пробельные символы 
+* alphaNumeric($additionalCharacters = '') - проверка на буквы алфавита и цифры, внутри используется `ctype_alnum`, разрешает пробельные символы 
 * between($min, $max, $inclusive = false) - проверка на вхождение в диапазон
 * callback($callback) - проверка с использованием функции обратного вызова, поддерживается все `callable` структуры
 * contains($containsValue, $identical = false) - содержит заданный элемент
@@ -162,6 +162,8 @@ if (!$validator->validate($data)) {
 * integer() - целое число
 * ip($options = null) - проверка IP адреса, можно задать диапазон для проверки
 * json() - строка с JSON
+* latin($additionalCharacters = '') - проверка на буквы латинского алфавита, запрещает пробельные символы 
+* alphaNumeric($additionalCharacters = '') - проверка на буквы латинского алфавита и цифры, запрещает пробельные символы 
 * length($min = null, $max = null, $inclusive = true) - проверка длины строки или массива
 * max($maxValue, $inclusive = false) - проверка максимального значения
 * min($minValue, $inclusive = false) - проверка минимального значения
