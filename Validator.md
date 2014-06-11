@@ -150,6 +150,7 @@ if (!$validator->validate($data)) {
 * alphaNumeric($additionalCharacters = '') - проверка на буквы алфавита и цифры, внутри используется `ctype_alnum`, разрешает пробельные символы 
 * between($min, $max, $inclusive = false) - проверка на вхождение в диапазон
 * callback($callback) - проверка с использованием функции обратного вызова, поддерживается все `callable` структуры
+* condition($condition) - для проверки используется произвольное условие
 * contains($containsValue, $identical = false) - содержит заданный элемент
 * countryCode() - проверка на ISO 3166-1 alpha-2
 * creditCard() - проверка номера кредитной карточки алгоритмом Луна
@@ -163,7 +164,7 @@ if (!$validator->validate($data)) {
 * ip($options = null) - проверка IP адреса, можно задать диапазон для проверки
 * json() - строка с JSON
 * latin($additionalCharacters = '') - проверка на буквы латинского алфавита, запрещает пробельные символы 
-* alphaNumeric($additionalCharacters = '') - проверка на буквы латинского алфавита и цифры, запрещает пробельные символы 
+* latinNumeric($additionalCharacters = '') - проверка на буквы латинского алфавита и цифры, запрещает пробельные символы 
 * length($min = null, $max = null, $inclusive = true) - проверка длины строки или массива
 * max($maxValue, $inclusive = false) - проверка максимального значения
 * min($minValue, $inclusive = false) - проверка минимального значения
