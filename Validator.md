@@ -168,9 +168,9 @@ if (!$validator->validate($data)) {
 * length($min = null, $max = null, $inclusive = true) - проверка длины строки или массива
 * max($maxValue, $inclusive = false) - проверка максимального значения
 * min($minValue, $inclusive = false) - проверка минимального значения
-* notEmpty() - не пустое значение
+* notEmpty() - не пустое значение, обёртка над `empty()`
 * noWhitespace() - без пробелов
 * numeric() - число
-* required() - обязательное поле
+* required() - обязательное поле, отсеивает по `isset()`, и сравнению с `null`, `false` и пустой строкой
 * regexp($expression) - проверка по регулярному выражению
 * string() - строка
