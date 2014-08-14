@@ -23,4 +23,4 @@ class Crud extends \Bluz\Crud\Table
 * updateOne($primary, $data)
 * deleteOne($primary)
 
-Для проверки данных следует использовать пакет `Validator` совместно с `Db\Row`
+Для проверки данных следует использовать пакет `Validator` совместно с `Db\Row` - подробнее в разделе [Валидация](Db-Row#%D0%92%D0%B0%D0%BB%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%8F)
