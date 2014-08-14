@@ -23,25 +23,4 @@ class Crud extends \Bluz\Crud\Table
 * updateOne($primary, $data)
 * deleteOne($primary)
 
-Для проверки данных следует реализовать методы:
-
-* validate($data)
-* validateCreate($data)
-* validateUpdate($primary, $data)
-
-В случае ошибки, вызывать метод `addError($field, $message)`, который формирует стек ошибок:
-```php
-    /**
-     * {@inheritdoc}
-     */
-    public function validateCreate(array $data)
-    {
-        // name validator
-        $name = isset($data['name'])?$data['name']:null;
-        if (empty($name)) {
-            $this->addError('name', "Name can't be empty");
-        } elseif (!preg_match('/^[a-zA-Z .-]+$/i', $name)) {
-            $this->addError('name', 'Name should contains only Latin characters');
-        }
-    }
-```
+Для проверки данных следует использовать пакет `Validator` совместно с `Db\Row`
