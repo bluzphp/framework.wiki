@@ -41,6 +41,35 @@ class Row extends \Bluz\Auth\AbstractRow
 
 class Table extends \Bluz\Auth\AbstractTable
 {
+    public function authenticateEquals($username, $password)
+    {
+        $authRow = $this->checkEquals($username, $password);
+
+        // get user profile
+        $user = Users\Table::findRow($authRow->userId);
+
+        // try to login
+        $user->login();
+    }
+
+    public function checkEquals($username, $password)
+    {
+        $authRow = $this->getAuthRow(self::PROVIDER_EQUALS, $username);
+
+        if (!$authRow) {
+            throw new AuthException("User not found");
+        }
+
+        // encrypt password
+        $encrypt = $this->callEncryptFunction($password, $authRow->tokenSecret);
+
+        if ($encrypt != $authRow->token) {
+            throw new AuthException("Wrong password");
+        }
+
+        // get auth row
+        return $authRow;
+    }
 }
 ```
 
