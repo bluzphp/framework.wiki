@@ -7,7 +7,7 @@ auth
 ----
 userId      - link to users table
 provider    - provider name, "equals" for login/pass
-foreignKey  - foreign key, user login for login/pass; facebook id; twitter id; etc
+foreignKey  - foreign key, user login for login/pass; twitter id; etc
 token       - token to access, hash for login/pass
 tokenSecret - secret token, salt of hash for login/pass (by default)
 tokenType   - can be "request" or "access"
@@ -16,7 +16,6 @@ updated
 ```
 
 Система авторизации login/password полностью есть в скелетоне, см. `Application\Auth\Table`.
-
 
 ## Настройки
 Пример настроек для использования авторизации через базу данных
@@ -32,6 +31,19 @@ updated
 ```
 
 ## Использование
+
+Модуль:
+
+```php
+class Row extends \Bluz\Auth\AbstractRow
+{
+}
+
+class Table extends \Bluz\Auth\AbstractTable
+{
+}
+```
+
 В контроллере авторизации:
 
 ```php
