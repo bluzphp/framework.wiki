@@ -9,16 +9,21 @@
 ```php
 "cache" => array(
     "enabled" => true,
+    "adapter" => "memcached",
     "settings" => array(
-        "cacheAdapter" => array(
-            "name" => "memcached",
-            "persistent" => "my",  // required for persistent connection
-            "settings" => array(
-                "servers" => array(
-                    ["127.0.0.1", 11211, 1],
-                )
-            )
-        )
+        "apc" => array(),
+        "memcached" => array(
+            "persistent" => "uid",
+            "servers" => [
+                ["localhost", 11211, 1],
+            ]
+        ),
+        "phpFile" => array(
+            "cacheDir" => PATH_ROOT . '/tests/cache'
+        ),
+        "redis" => array(
+            "host" => 'localhost'
+        ),
     )
 )
 ```
@@ -27,9 +32,9 @@
 ```php
 "cache" => array(
     "enabled" => true,
+    "adapter" => "redis",
     "settings" => array(
-        "cacheAdapter" => array(
-            "name" => "redis",
+        "redis" => array(
             "settings" => array(
                 "host" => '127.0.0.1',
                 "port" => '6379',
@@ -46,12 +51,10 @@
 ```php
 "cache" => array(
     "enabled" => true,
+    "adapter" => "phpFile",
     "settings" => array(
-        "cacheAdapter" => array(
-            "name" => "phpFile",
-            "settings" => array(
-                "cacheDir" => PATH_DATA .'/cache'
-            )
+        "phpFile" => array(
+            "cacheDir" => PATH_ROOT . '/tests/cache'
         ),
     )
 )
@@ -61,8 +64,9 @@
 ```php
 "cache" => array(
     "enabled" => true,
+    "tagAdapter" => "apc"
     "settings" => array(
-        "tagAdapter" => "apc"
+        "apc" => array()
     )
 )
 ```
