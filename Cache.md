@@ -10,6 +10,7 @@
 "cache" => array(
     "enabled" => true,
     "adapter" => "memcached",
+    "prefix" => "bluz:",
     "settings" => array(
         "apc" => array(),
         "memcached" => array(
