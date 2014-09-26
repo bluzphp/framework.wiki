@@ -10,7 +10,7 @@ CommonException [\Bluz\Common\Exception]
 |-- ComponentException
 |   `-- ConfigurationException
 |
-|-- ApplicationException        [\Bluz\Application\Exception]
+|-- ApplicationException        - 500
 |   |-- BadRequestException     - 400
 |   |   `-- ValidatorException  [\Bluz\Validator\Exception]
 |   |-- ForbiddenException      - 403
