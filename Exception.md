@@ -31,3 +31,22 @@ CommonException [\Bluz\Common\Exception]
 
 ## Использование
 
+Пример 500-й ошибки:
+```php
+throw new ApplicationException('Invalid Db connection');
+```
+
+Пример ошибки авторизации:
+```php
+throw new UnauthorizedException();
+```
+
+Пример ошибки доступа:
+```php
+throw new ForbiddenException();
+```
+
+Пример редиректа на другую страницу:
+```php
+throw new RedirectException('/index', 302);
+```
