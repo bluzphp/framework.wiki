@@ -9,6 +9,7 @@
 CommonException [\Bluz\Common\Exception]
 |-- ComponentException
 |   `-- ConfigurationException
+|
 |-- ApplicationException        [\Bluz\Application\Exception]
 |   |-- BadRequestException     - 400
 |   |   `-- ValidatorException  [\Bluz\Validator\Exception]
@@ -20,11 +21,11 @@ CommonException [\Bluz\Common\Exception]
 |   |-- ReloadException         - 200
 |   `-- UnauthorizedException   - 401
 |       `-- AuthException       [\Bluz\Auth]
+|
 |-- ConfigException
 |-- DbException
 `-- ...
 ```
 
 ## Использование
-
 
