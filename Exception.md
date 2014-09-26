@@ -39,11 +39,15 @@ throw new ApplicationException('Invalid Db connection');
 Пример ошибки авторизации:
 ```php
 throw new UnauthorizedException();
+// or
+throw new AuthException()
 ```
 
 Пример ошибки доступа:
 ```php
 throw new ForbiddenException();
+// or
+throw new AclException()
 ```
 
 Пример редиректа на другую страницу:
