@@ -32,6 +32,8 @@ updated
 
 ## Использование
 
+> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
+
 Модуль:
 
 ```php
@@ -80,9 +82,10 @@ class Table extends \Bluz\Auth\AbstractTable
 Auth\Table::getInstance()->authenticateEquals($login, $password);
 ```
 
-Проверка на "вшивость":
+Если вам необходимо проверить авторизирован ли пользователь без привязки к его привилегиям:
 ```php
-if ($identity = $auth->getIdentity()) {
+use Bluz\Proxy\Auth;
+if ($identity = Auth::getIdentity()) {
     // all ok
 }
 ```
