@@ -1,6 +1,7 @@
 ## Описание
 
 > с версии 0.5.0 изменилась структура конфигурации пакета
+> с версии 0.6.0 изменился способ вызова - теперь используется пакет [Proxy](Proxy)
 
 Данный класс лишь враппер для ленивой инициализации адаптеров кеширования, ну и чтобы ничего не ломалось, даже если кеш пытаемся использовать без подключенного кеширования.
 Так же есть возможность вешать метки на определенные ключи (тегировать)
@@ -67,6 +68,7 @@
 ```php
 "cache" => array(
     "enabled" => true,
+    "adapter" => "phpFile",
     "tagAdapter" => "apc"
     "settings" => array(
         "apc" => array()
@@ -87,18 +89,22 @@
 Код контроллера:
 
 ```php
-if (!$data = $this->getCache()->get('key')) {
+use Bluz\Proxy\Cache;
+
+if (!$data = Cache::get('key')) {
     $data = 1*2*3*4*5; // any calculation
-    $this->getCache()->set('key', $data, /*TTL in seconds*/ 60)
+    Cache::set('key', $data, /*TTL in seconds*/ 60)
 }
 ```
 
 Работа с метками:
 
 ```php
-$this->getCache()->set('user:profile:42', $data, /*TTL in seconds*/ 3600);
-$this->getCache()->addTag('user:profile:42', 'user');
-$this->getCache()->addTag('user:profile:42', 'user:profile');
+use Bluz\Proxy\Cache;
+
+Cache::set('user:profile:42', $data, /*TTL in seconds*/ 3600);
+Cache::addTag('user:profile:42', 'user');
+Cache::addTag('user:profile:42', 'user:profile');
 ```
 
 ### Статистика
@@ -116,4 +122,4 @@ find / -name apc.php* 2>/dev/null
 * http://livebookmark.net/journal/2008/05/21/memcachephp-stats-like-apcphp/
 * http://artur.ejsmont.org/blog/content/first-version-of-memcache-stats-script-based-on-memcachephp
 
-Для работы с Redis рекомендую утилиту [Redis Descktop Manager](http://redisdesktop.com/)
+Для работы с Redis рекомендую утилиту [Redis Desktop Manager](http://redisdesktop.com/)
