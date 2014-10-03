@@ -26,6 +26,7 @@
 [Mailer](Mailer)  
 [Messages](Messages)  
 [Nil](Nil)  
+[Proxy](Proxy)  
 [Registry](Registry)  
 [Request](Request)  
 [Response](Response)  
