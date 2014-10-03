@@ -31,6 +31,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Mailer](wiki/Mailer)
 * [Messages](wiki/Messages)
 * [Nil](wiki/Nil)
+* [Proxy](wiki/Proxy)
 * [Registry](wiki/Registry)
 * [Request](wiki/Request)
 * [Response](wiki/Response)
