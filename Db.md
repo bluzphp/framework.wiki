@@ -3,8 +3,8 @@
 
 ## Настройка
 ```php
-// configuration example
-"db" => array(
+// configuration example db.php
+return array(
     "connect" => array(
         "type" => "mysql",
         "host" => "localhost",
@@ -18,7 +18,7 @@
     "attributes" => array(
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION
     )
-),
+);
 ```
 
 ## Использование
