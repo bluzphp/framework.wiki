@@ -1,5 +1,5 @@
 [Acl](Acl)  
-[Appkication](Application)  
+[Application](Application)  
 [Auth](Auth)  
 [Cache](Cache)  
 [Cli](Cli)  
