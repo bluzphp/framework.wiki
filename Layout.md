@@ -33,7 +33,7 @@ Layout наследует все помощники [View](View#view-helpers), �
 ### breadCrumbs
 Синтаксис:
 ```php
-$this->breadCrumbs(array $data = [])
+Layout::breadCrumbs(array $data = [])
 ```
 
 Установка/получение списка "хлебных крошек":
@@ -95,14 +95,14 @@ $.ready(function(){
 ### headStyle
 Синтаксис:
 ```php
-<?php Layout::headStyle(\string $style = null, $media = 'all')
+Layout::headStyle(\string $style = null, $media = 'all')
 ```
 Назначение аналогично headScript, но применительно к CSS стилям.
 
 ### meta
 Синтаксис:
 ```php
-<?=Layout::meta(\string $name = null, string $content = null)
+Layout::meta(\string $name = null, string $content = null)
 ```
 Добавление meta тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
 
