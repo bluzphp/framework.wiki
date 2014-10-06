@@ -21,6 +21,7 @@ updated
 Пример настроек для использования авторизации через базу данных, facebook или twitter:
 
 ```php
+// auth.php
 return array(
     "equals" => array(
         "encryptFunction" => function ($password, $salt) {
