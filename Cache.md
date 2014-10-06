@@ -8,7 +8,8 @@
 
 Пример настройки для использования **memcached** как основного адаптера кеширования:
 ```php
-"cache" => array(
+// cache.php
+return array(
     "enabled" => true,
     "adapter" => "memcached",
     "prefix" => "bluz:",
