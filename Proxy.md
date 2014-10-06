@@ -10,3 +10,16 @@
 
 ## Использование
 
+На примере пакета (Acl)[Acl]:
+
+
+```php
+class Acl
+{
+    use Options;
+    public function isAllowed($module, $privilege)
+    {
+        /* ... */
+    }
+}
+```
