@@ -2,7 +2,7 @@
 [Auth](Auth)  
 [Cache](Cache)  
 [Cli](Cli)  
-[Common](Common)  
+Common  
 — [Exception](Exception)  
 — [Container](Trait-Container)  
 — [Helper](Trait-Helper)  
