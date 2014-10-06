@@ -90,12 +90,12 @@ function() {
 
 ## Методы
 
-* toArray() - получение всех данных из View
-* setFromArray(array $data) - добавление данных скопом во View
-* resetArray() - очистка всех данных
-* setPath($path) - путь к шаблонам
-* setTemplate($file) - шаблон для отображения
-* render() - собственно метод который отвечает за вывод, он также вызывается в магических методах `__toString` и `__invoke`
+* `toArray()` - получение всех данных из View
+* `setFromArray(array $data)` - добавление данных скопом во View
+* `resetArray()` - очистка всех данных
+* `setPath($path)` - путь к шаблонам
+* `setTemplate($file)` - шаблон для отображения
+* `render()` - собственно метод который отвечает за вывод, он также вызывается в магических методах `__toString` и `__invoke`
 
 ## View Helpers
 ### ahref
