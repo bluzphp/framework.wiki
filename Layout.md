@@ -27,6 +27,8 @@ $this->getLayout()->foo = 'bar';
 ```php
 $this->useLayout(false);
 ```
+## Layout Helpers
+Layout наследует все помощники [View](View#view-helpers), и добавляет ряд своих.
 
 ### breadCrumbs
 Синтаксис:
