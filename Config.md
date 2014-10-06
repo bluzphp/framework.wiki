@@ -51,8 +51,17 @@
 
 > с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy), требует инициализацию [Application](Application)
 
+Пакет Config работает только на чтение конфигурации:
 ```php 
-Config::getData('db')
+Config::getData('db'); // >> array(..)
+Config::getData('db', 'host'); // >> "localhost"
+```
+
+Для чтения конфигурации модулей:
+
+```php 
+Config::getModuleData('media'); // >> array(..)
+Config::getModuleData('media', 'upload'); // >> "public/upload"
 ```
 
 ### Методы
