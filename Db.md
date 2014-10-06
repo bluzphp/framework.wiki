@@ -3,7 +3,7 @@
 
 ## Настройка
 ```php
-// configuration example db.php
+// config file db.php
 return array(
     "connect" => array(
         "type" => "mysql",
