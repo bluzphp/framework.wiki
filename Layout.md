@@ -28,53 +28,55 @@ $this->getLayout()->foo = 'bar';
 $this->useLayout(false);
 ```
 
-
 ### breadCrumbs
 Синтаксис:
 ```php
-<?=$this->breadCrumbs(array $data = [])
+$this->breadCrumbs(array $data = [])
 ```
-Установка/получение списка "хлебных крошек":
 
+Установка/получение списка "хлебных крошек":
 ```php
-<?php
 // controller
 Layout::breadCrumbs([
     Layout::ahref('Dashboard', ['dashboard', 'index']),
     'ACL'
 ]);
-?>
+```
+
+```php
 <!-- layout -->
+<?php if (Layout::breadCrumbs()): ?>
 <ul class="breadcrumb">
-<?php if (Layout::breadCrumbs()) foreach (Layout::breadCrumbs() as $crump):?>
+<?php foreach (Layout::breadCrumbs() as $crump):?>
      <li>
          <span class="divider">/</span> <?php echo $crump?>
      </li>
 <?php endforeach;?>
 </ul>
+<?php endif;?>
 ```
-
 
 ### headScript
 Синтаксис:
 ```php
 Layout::headScript($script = null)
 ```
-Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из View. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
-Если layout отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
+Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из контроллера и шаблонов. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
+Если [Layout] отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
 
 ```php
 <!-- layout -->
 <head>
 <?=Layout::headScript()?>
 </head>
-
 <!-- view -->
 <?=Layout::headScript('js/jquery.js')?>
 <?=Layout::headScript('$.ready(function(){
     // la-la-la
 })')?>
-
+```
+Результат:
+```html
 <!-- result -->
 <head>
 <script src="js/jquery.js"></script>
@@ -86,7 +88,6 @@ $.ready(function(){
 //-->
 </script>
 </head>
-
 ```
 
 ### headStyle
