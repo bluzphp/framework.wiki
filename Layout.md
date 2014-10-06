@@ -27,3 +27,91 @@ $this->getLayout()->foo = 'bar';
 ```php
 $this->useLayout(false);
 ```
+
+
+### breadCrumbs
+Синтаксис:
+```php
+<?=$this->breadCrumbs(array $data = [])
+```
+Установка/получение списка "хлебных крошек":
+
+```php
+<?php
+// controller
+Layout::breadCrumbs([
+    Layout::ahref('Dashboard', ['dashboard', 'index']),
+    'ACL'
+]);
+?>
+<!-- layout -->
+<ul class="breadcrumb">
+<?php if (Layout::breadCrumbs()) foreach (Layout::breadCrumbs() as $crump):?>
+     <li>
+         <span class="divider">/</span> <?php echo $crump?>
+     </li>
+<?php endforeach;?>
+</ul>
+```
+
+
+### headScript
+Синтаксис:
+```php
+<?php Layout::headScript(\string $script = null)
+```
+Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из View. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
+Если layout отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
+
+```php
+<!-- layout -->
+<head>
+<?=Layout::headScript()?>
+</head>
+
+<!-- view -->
+<?=Layout::headScript('js/jquery.js')?>
+<?=Layout::headScript('$.ready(function(){
+    // la-la-la
+})')?>
+
+<!-- result -->
+<head>
+<script src="js/jquery.js"></script>
+<script type="text/javascript">
+<!--
+$.ready(function(){
+    // la-la-la
+})	
+//-->
+</script>
+</head>
+
+```
+
+### headStyle
+Синтаксис:
+```php
+<?php Layout::headStyle(\string $style = null, $media = 'all')
+```
+Назначение аналогично headScript, но применительно к CSS стилям.
+
+### meta
+Синтаксис:
+```php
+<?=Layout::meta(\string $name = null, string $content = null)
+```
+Добавление meta тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
+
+```php
+// controller or view
+Layout::meta('keywords', $page->keywords);
+Layout::meta('description', $page->description);
+```
+
+```php
+<!-- layout -->
+<head>
+<?=Layout::meta()?>
+</head>
+```
