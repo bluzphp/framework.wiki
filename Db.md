@@ -17,12 +17,12 @@
     ),
     "attributes" => array(
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION
-    ),
-    "defaultAdapter" => true
+    )
 ),
 ```
 
 ## Использование
+> с версии 0.6.0 изменился способ вызова - теперь рекомендуется использовать [Proxy](Proxy)
 
 ### Соединение
 Для настройки соединения следует использовать метод `setConnect()`:
@@ -178,14 +178,11 @@ $someClass = $db->fetchObject('SELECT * FROM some_table WHERE id = ?', array($id
 
 ```php
 // controller code
-if ($this->getDb()->transaction(function() {
-    /**
-     * @var \Bluz\Application $this
-     */
-    $this->getDb()->delete('acl_privileges');
+if (Db::transaction(function() {
+    Db::delete('acl_privileges')->execute();
 })) {
-    $this->getMessages()->addSuccess('All data was saved');
+    Messages::addSuccess('All data was saved');
 } else {
-    $this->getMessages()->addError('Internal server error');
+    Messages::addError('Internal server error');
 }
 ```
