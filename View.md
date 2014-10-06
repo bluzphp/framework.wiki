@@ -101,9 +101,9 @@ function() {
 
 ## Методы
 
-* getData() - получение всех данных из View
-* setData(array $data) - добавление данных скопом во View
-* mergeData(array $data) - рекурсивное вмешивание данных во View
+* toArray() - получение всех данных из View
+* setFromArray(array $data) - добавление данных скопом во View
+* resetArray() - очистка всех данных
 * setPath($path) - путь к шаблонам
 * setTemplate($file) - шаблон для отображения
 * render() - собственно метод который отвечает за вывод, он также вызывается в магических методах `__toString` и `__invoke`
@@ -140,7 +140,7 @@ function() {
 ### baseUrl
 Синтаксис:
 ```php
-<?=$this->baseUrl(\string $file = null)
+$this->baseUrl($file = null)
 ```
 
 Добавляет к переданному URL базовый URL системы, или просто возвращает baseUrl:
@@ -153,36 +153,12 @@ function() {
 <img src="/radactor/logo.png" alt="Logo"/>
 ```
 
-### breadCrumbs
-Синтаксис:
-```php
-<?=$this->breadCrumbs(array $data = [])
-```
-Установка/получение списка "хлебных крошек":
-
-```php
-<?php
-// controller
-$this->getLayout()->breadCrumbs([
-    $view->ahref('Dashboard', ['dashboard', 'index']),
-    'ACL'
-]);
-?>
-<!-- layout -->
-<ul class="breadcrumb">
-<?php if ($this->breadCrumbs()) foreach ($this->breadCrumbs() as $crump):?>
-     <li>
-         <span class="divider">/</span> <?php echo $crump?>
-     </li>
-<?php endforeach;?>
-</ul>
-```
-
 ### controller
 Синтаксис:
 ```php
-<?=$this->controller(\string $controller = null)
+$this->controller($controller = null)
 ```
+
 Данный метод возвращает текущий контроллер, или сверяет текущий с запрашиваемым:
 
 ```php
@@ -196,7 +172,7 @@ Home Page
 ### dispatch
 Синтаксис:
 ```php
-<?=$this->dispatch($module, $controller, $params = array())
+$this->dispatch($module, $controller, $params = array())
 ```
 Запускает указанный контроллер с перечисленными параметрами, при этом параметры переданные в массиве имеют приоритет над параметрами из запроса, параметры запроса будут так же доступны в объекте Request:
 
@@ -213,15 +189,16 @@ $request->getQuery('id') == 9; // HTTP only
 ### headScript
 Синтаксис:
 ```php
-<?php $this->headScript(\string $script = null)
+$this->headScript($script = null)
 ```
-Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из View. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
-Если layout отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
+Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` шаблона.
+Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
+Если [Layout](Layout) отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
 
 ```php
 <!-- layout -->
 <head>
-<?=$this->headScript()?>
+<?=Layout::headScript()?>
 </head>
 
 <!-- view -->
@@ -241,43 +218,19 @@ $.ready(function(){
 //-->
 </script>
 </head>
-
 ```
 
 ### headStyle
 Синтаксис:
 ```php
-<?php $this->headStyle(\string $style = null, $media = 'all')
+$this->headStyle($style = null, $media = 'all')
 ```
 Назначение аналогично headScript, но применительно к CSS стилям.
-
-### meta
-Синтаксис:
-```php
-<?=$this->meta(\string $name = null, string $content = null)
-```
-Добавление meta тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
-
-```php
-// controller
-$view->meta('keywords', $page->keywords);
-$view->meta('description', $page->description);
-// or view
-$this->meta('keywords', $page->keywords);
-$this->meta('description', $page->description);
-```
-
-```php
-<!-- layout -->
-<head>
-<?=$this->meta()?>
-</head>
-```
 
 ### module
 Синтаксис:
 ```php
-<?=$this->module(\string $module = null)
+$this->module($module = null)
 ```
 Данный метод возвращает текущий модуль, или сверяет текущий с запрашиваемым:
 
@@ -289,26 +242,6 @@ Our Forum
 <?php endif; ?>
 ```
 
-### link
-Синтаксис:
-```php
-<?=$this->link(string $src = null, string $rel = 'stylesheet')
-```
-Добавление link тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
-
-```php
-// controller
-$view->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
-// or view
-$this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
-```
-
-```php
-<!-- layout -->
-<head>
-<?=$this->link()?>
-</head>
-```
 
 ### partial
 Синтаксис:
@@ -335,7 +268,7 @@ $this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
 ### script
 Синтаксис:
 ```php
-<?=$this->script(\string $src = null)
+$this->script($src = null)
 ```
 Формирует строку для подключения javascript-кода к HTML. Может подключать как внешние файлы, так и локальные, может оборачивать inline-скрипты:
 
@@ -367,25 +300,9 @@ $this->script('
 ### style
 Синтаксис:
 ```php
-<?=$this->style(\string $style, $media = 'all')
+$this->style($style, $media = 'all')
 ```
 Аналогично помощнику `script()`, но уже касательно CSS.
-
-### title
-Синтаксис:
-```php
-<?=$this->title(\string $title = null, $position = 'replace', $separator = ' :: ')
-```
-Изменяет заголовок HTML (тот что в теге `<head>`), можно заменить существующий заголовок, или добавить в начало, либо конец текущего:
-
-```php
-// controller
-$view->title('Hello', View::POS_PREPEND);
-// view
-$this->title('World', View::POS_APPEND, ' ');
-// layout
-$this->title();
-```
 
 ### url
 Синтаксис:
