@@ -58,7 +58,7 @@ Layout::breadCrumbs([
 ### headScript
 Синтаксис:
 ```php
-<?php Layout::headScript(\string $script = null)
+Layout::headScript($script = null)
 ```
 Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` layout'а, можно вызывать из View. Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
 Если layout отсутствует (это может быть AJAX запрос), то вызов скрипта вернёт код тега `<script>`:
@@ -114,4 +114,42 @@ Layout::meta('description', $page->description);
 <head>
 <?=Layout::meta()?>
 </head>
+```
+
+
+### link
+Синтаксис:
+```php
+$this->link(string $src = null, string $rel = 'stylesheet')
+```
+Добавление link тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
+
+```php
+// controller
+$view->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
+// or view
+$this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
+```
+
+```php
+<!-- layout -->
+<head>
+<?=$this->link()?>
+</head>
+```
+
+### title
+Синтаксис:
+```php
+$this->title(\string $title = null, \string $position = 'replace', \string $separator = ' :: ')
+```
+Изменяет заголовок HTML (тот что в теге `<head>`), можно заменить существующий заголовок, или добавить в начало, либо конец текущего:
+
+```php
+// controller
+$view->title('Hello', View::POS_PREPEND);
+// view
+$this->title('World', View::POS_APPEND, ' ');
+// layout
+$this->title();
 ```
