@@ -18,16 +18,24 @@ updated
 Система авторизации login/password полностью есть в скелетоне, см. `Application\Auth\Table`.
 
 ## Настройки
-Пример настроек для использования авторизации через базу данных
+Пример настроек для использования авторизации через базу данных, facebook или twitter:
 
 ```php
-    "auth" => array(
-        "equals" => array(
-            "encryptFunction" => function($password, $salt) {
-                return md5(md5($password) . $salt);
-            }
-        )
+return array(
+    "equals" => array(
+        "encryptFunction" => function ($password, $salt) {
+            return md5(md5($password) . $salt);
+        }
+    ),
+    "facebook" => array(
+        "appId" => "%%appId%%",
+        "secret" => "%%secret%%",
+    ),
+    "twitter" => array(
+        "consumerKey" => "%%consumerKey%%",
+        "consumerSecret" => "%%consumerSecret%%"
     )
+);
 ```
 
 ## Использование
