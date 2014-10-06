@@ -5,18 +5,7 @@
 
 ## Настройки
 
-```php
-"layout" => array(
-    "path" => PATH_APPLICATION .'/layouts',
-    "template" => 'index.phtml',
-    "data" => array(
-        "title" => "Bluz Framework",
-    ),
-    "helpersPath" => PATH_APPLICATION .'/layouts/helpers',
-    "helpers" => array(),
-),
-"view" => array(),
-```
+Глобальных настроек нет
 
 ## Использование
 
@@ -25,8 +14,8 @@
 ```php
 return
 /**
- * @var Bluz\View $view
- * @return Response
+ * @var Bluz\View\View $view
+ * @return void
  */
 function() use ($view) {
     $view->title = "Hello world"
@@ -47,7 +36,7 @@ function() use ($view) {
 <p><?=esc($description)?></p>
 ```
 
-Назначаем переменную в `layout`:
+Назначаем переменную в [Layout](Layout):
 
 ```php
 return
@@ -116,7 +105,9 @@ function() {
 $this->ahref(\string $text, \string $href, array $attributes = [])
 ```
 
-Создаёт ссылку `<a>`, если `$href == null`, ссылка не будет построена; если ссылка является текущей, к классу ссылки будет прибавлен класс `on`:
+Создаёт ссылку `<a>`:
+* если `$href == null`, ссылка не будет построена
+* если ссылка является текущей, к классу ссылки будет прибавлен класс `on`
 
 ```php
 <?=$this->ahref('Profile', '/users/profile/id/13', ['class'=>'button']);?>
