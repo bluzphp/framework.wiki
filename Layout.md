@@ -1,7 +1,7 @@
 ## Описание
+> с версии 0.6.0 выделен в отдельный пакет со своим набором помощников
 
 Верхний уровень двухуровневого шаблонизатора
-
 
 ## Настройки
 
@@ -9,15 +9,13 @@
 "layout" => array(
     "path" => PATH_APPLICATION .'/layouts',
     "template" => 'index.phtml',
-    "data" => array(
-        "title" => "Bluz Framework",
-    ),
-    "helpersPath" => PATH_APPLICATION .'/layouts/helpers',
-    "helpers" => array(),
+    "helpersPath" => PATH_APPLICATION .'/layouts/helpers'
 )
 ```
 
 ## Использование
+> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
+
 В большинстве функций аналогичное [View](View):
 ```php
 $this->getLayout()->foo = 'bar';
@@ -118,7 +116,6 @@ Layout::meta('description', $page->description);
 <?=Layout::meta()?>
 </head>
 ```
-
 
 ### link
 Синтаксис:
