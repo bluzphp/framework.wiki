@@ -114,7 +114,7 @@ function() {
 Синтаксис:
 
 ```php
-<?=$this->ahref(\string $text, \string $href, array $attributes = [])
+$this->ahref(\string $text, \string $href, array $attributes = [])
 ```
 
 Создаёт ссылку `<a>`, если `$href == null`, ссылка не будет построена; если ссылка является текущей, к классу ссылки будет прибавлен класс `on`:
@@ -133,7 +133,7 @@ function() {
 ### api
 Синтаксис:
 ```php
-<?=$this->api(\string $module, \string $method, $params = array())
+$this->api(\string $module, \string $method, $params = array())
 ```
 Вызывает соответствующий API-метод указанного модуля
 
@@ -156,7 +156,7 @@ $this->baseUrl($file = null)
 ### controller
 Синтаксис:
 ```php
-$this->controller($controller = null)
+$this->controller(\string $controller = null)
 ```
 
 Данный метод возвращает текущий контроллер, или сверяет текущий с запрашиваемым:
@@ -172,7 +172,7 @@ Home Page
 ### dispatch
 Синтаксис:
 ```php
-$this->dispatch($module, $controller, $params = array())
+$this->dispatch(\string $module, \string $controller, $params = array())
 ```
 Запускает указанный контроллер с перечисленными параметрами, при этом параметры переданные в массиве имеют приоритет над параметрами из запроса, параметры запроса будут так же доступны в объекте Request:
 
@@ -189,7 +189,7 @@ $request->getQuery('id') == 9; // HTTP only
 ### headScript
 Синтаксис:
 ```php
-$this->headScript($script = null)
+$this->headScript(\string $script = null)
 ```
 Добавляет указанный скрипт в стек, дабы в дальнейшем вставить его в тег `<head>` шаблона.
 Без параметров возвращает код тега `<script>` для вставки, и очищает стек.
@@ -223,7 +223,7 @@ $.ready(function(){
 ### headStyle
 Синтаксис:
 ```php
-$this->headStyle($style = null, $media = 'all')
+$this->headStyle(\string $style = null, \string $media = 'all')
 ```
 Назначение аналогично headScript, но применительно к CSS стилям.
 
@@ -242,11 +242,10 @@ Our Forum
 <?php endif; ?>
 ```
 
-
 ### partial
 Синтаксис:
 ```php
-<?=$this->partial($template, $params = array())
+$this->partial(\string $template, $params = array())
 ```
 Вывод другого шаблона внутри нашего:
 
@@ -257,7 +256,7 @@ Our Forum
 ### partialLoop
 Синтаксис:
 ```php
-<?=$this->partialLoop($template, $data = [], $params = [])
+$this->partialLoop(\string $template, $data = [], $params = [])
 ```
 Вывод другого шаблона в цикле, который бегает по массиву $data, ключ массива будет передан в качестве переменной `$partialKey`, значение массива в `$partialValue`
 
@@ -268,7 +267,7 @@ Our Forum
 ### script
 Синтаксис:
 ```php
-$this->script($src = null)
+$this->script(\string $src = null)
 ```
 Формирует строку для подключения javascript-кода к HTML. Может подключать как внешние файлы, так и локальные, может оборачивать inline-скрипты:
 
@@ -300,20 +299,20 @@ $this->script('
 ### style
 Синтаксис:
 ```php
-$this->style($style, $media = 'all')
+$this->style(\string $style, $media = 'all')
 ```
 Аналогично помощнику `script()`, но уже касательно CSS.
 
 ### url
 Синтаксис:
 ```php
-<?=$this->url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
+$this->url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
 ```
 Формирует ссылку на указанный контроллер, согласно прописанных в системе роутов. Если указан флаг `$checkAccess` то так же проверяет доступ по правилам описанных в ACL, в случае, если нет доступа - вернёт `null`, что влияет на поведение помощника [ahref](#ahref), который в этом случае не построит ссылку.
 
 ### widget
 Синтаксис:
 ```php
-<?=$this->widget($module, $widget, $params = [])
+$this->widget($module, $widget, $params = [])
 ```
-Вызывает указанный виджет.
+Вызывает указанный виджет
