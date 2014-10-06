@@ -10,8 +10,7 @@
 
 ## Использование
 
-На примере пакета [Acl](Acl):
-
+На примере пакета [Acl](Acl), представляет он из себя класс с одним методом:
 
 ```php
 class Acl
@@ -22,4 +21,28 @@ class Acl
         /* ... */
     }
 }
+```
+
+Теперь создаём для него `Proxy`:
+
+```php
+namespace Bluz\Proxy;
+
+use Bluz\Acl\Acl as AclInstance;
+
+class Acl extends AbstractProxy
+{
+    protected static function initInstance()
+    {
+        return new AclInstance();
+    }
+}
+```
+
+Всё, можно пользоваться:
+
+```php
+use Bluz\Proxy\Acl;
+
+Acl::isAllowed('news', 'edit');
 ```
