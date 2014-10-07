@@ -33,7 +33,8 @@ return array(
 
 Пример настройки для работы с **Redis**:
 ```php
-"cache" => array(
+// config file cache.php
+return array(
     "enabled" => true,
     "adapter" => "redis",
     "settings" => array(
@@ -52,7 +53,8 @@ return array(
 
 Пример настройки для работы с **файлами**:
 ```php
-"cache" => array(
+// config file cache.php
+return array(
     "enabled" => true,
     "adapter" => "phpFile",
     "settings" => array(
@@ -65,7 +67,8 @@ return array(
 
 По умолчанию, для тегирования используется тот же адаптер кеширования, но мы можем указать другой:
 ```php
-"cache" => array(
+// config file cache.php
+return array(
     "enabled" => true,
     "adapter" => "phpFile",
     "tagAdapter" => "apc"
@@ -78,7 +81,8 @@ return array(
 Можно непосредственно в конфигурационном файле инициировать адаптер:
 
 ```php
-"cache" => array(
+// config file cache.php
+return array(
     "tagAdapter" => new \Bluz\Cache\Adapter\PhpFile(['cacheDir'=>PATH_DATA.'/cache'])
 ),
 ```
