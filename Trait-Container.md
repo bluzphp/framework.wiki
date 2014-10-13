@@ -17,6 +17,8 @@ class Registry {
 
 ### Методы
 
+**Будет разделено на составляющие...**
+
 * `set($key, $value)`
 * `get($key)`
 * `contains($key)`
