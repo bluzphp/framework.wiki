@@ -6,7 +6,7 @@
 Пример настроек для работы Mailer'а через SMTP сервер (больше информации по настройкам на страничке [PHPMailer](https://github.com/Synchro/PHPMailer)):
 
 ```php
-// config file auth.php
+// config file mailer.php
 return array(
         "subjectTemplate" => "Bluz - %s",
         // email is required
