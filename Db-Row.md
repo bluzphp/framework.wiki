@@ -24,6 +24,7 @@ $userRow -> save();
 > Аннотация в блоке комментариев необходимы лишь для поддержки автодополнения в IDE
 
 ### Связанные записи
+> Данный функционал требует описание связей в соответствующей таблице, подробнее в статье [Db-Relations](Db-Relations)
 Можно вытащить связанный записи в одном SQL запросе следующим образом:
 
 ```php
@@ -53,15 +54,15 @@ foreach($userRows as $userRow)
 
 В Row существуют следующие хуки:
 
-* afterRead - после получения данных из БД
-* beforeSave - до сохранения записи посредством `insert` или `update`
-* afterSave - после
-* beforeInsert - до сохранения записи посредством `insert` и после `beforeSave`
-* afterInsert - после
-* beforeUpdate - до сохранения записи посредством `update` и после `beforeSave`
-* afterUpdate - после
-* beforeDelete - до удаления записи
-* afterDelete - после
+* `afterRead()` - после получения данных из БД
+* `beforeSave()` - до сохранения записи посредством `insert` или `update`
+* `afterSave()` - после
+* `beforeInsert()` - до сохранения записи посредством `insert` и после `beforeSave`
+* `afterInsert()` - после
+* `beforeUpdate()` - до сохранения записи посредством `update` и после `beforeSave`
+* `afterUpdate()` - после
+* `beforeDelete()` - до удаления записи
+* `afterDelete()` - после
 
 Пример использования хуков:
 
