@@ -45,10 +45,9 @@ if (Messages::count()) {
 ```
 
 Для вывода сообщений с использованием `bluz.notify.js` встроенного в skeleton:
-```php
-use \Bluz\Proxy\Messages;
-
-if (Messages::count()) {
+```html
+<?php use \Bluz\Proxy\Messages; ?>
+<?php if (Messages::count()) {
     // JS not allow read headers of current request, only for XMLHTTPRequests :(
     ?>
     <script>
@@ -56,5 +55,5 @@ if (Messages::count()) {
             notify.set(<?=json_encode(Messages::popAll())?>);
         });
     </script>
-endif; ?>
+<?php endif; ?>
 ```
