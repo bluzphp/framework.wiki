@@ -6,7 +6,8 @@
 ## Настройки
 Сохранение на файловой системе
 ```php
-array(  
+// config file session.php
+return array(  
     "adapter" => "files",
     "settings" => array(
         "cache" => array(),
@@ -24,10 +25,12 @@ array(
 
 
 ## Использование
-Код для контроллера
+> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
+
+Пример использования сессии, инициализация и старт сессии лежит на соответствующем [Proxy](Proxy)
 ```php
-$this->getSession()->test = 'Test: '.date("H:i:s");
-echo $this->getSession()->test;
+Session::set('test', 'Test: '.date("H:i:s"));
+echo Session::get('test');
 ```
 
 ## Информация
