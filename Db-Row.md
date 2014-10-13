@@ -25,30 +25,17 @@ $userRow -> save();
 
 ### Связанные записи
 > Данный функционал требует описание связей в соответствующей таблице, подробнее в статье [Db-Relations](Db-Relations)
-Можно вытащить связанный записи в одном SQL запросе следующим образом:
+
+Для получения связанных записей следует использовать следующий код:
 
 ```php
-// sql query with relation one to one
-$sql = "
-    select
-         users.*
-        , g.name AS __Groups_name
-    from users
-    left join groups g on users.group_id = g.id
-";
-
-// use it from controller
-$userRows = $db->fetchObjects($sql, array(), '\Application\Users\Row');
-
-// use it from Users\Table
-$userRows = self::fetch($sql);
+// query
+$userRows = Users\Table::find(1, 2, 3);
 
 // result
 foreach($userRows as $userRow)
     $groupRow = $userRow->getRelation('Groups');
 ```
-
-Обратите внимание на SELECT, в нём можно увидеть конструкцию - g.name AS __Groups_name, тут Groups - имя связанной Row и его атрибут.
 
 ### Хуки
 
