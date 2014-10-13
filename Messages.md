@@ -9,13 +9,13 @@
 Нет
 
 ## Использование
+> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
 
 Данные сообщения одинаково работают как с обычными HTTP запросами, так и с AJAX запросами:
 ```php
-// from controller
-$this->getMessages()->addNotice($text)
-$this->getMessages()->addWarning($text)
-$this->getMessages()->addError($text)
+Messages::addNotice($text)
+Messages::addWarning($text)
+Messages::addError($text)
 ```
 
 > Внутри методов пакета идёт автоматический вызов переводчика Translate, так что нет необходимости оборачивать текст сообщения в обёртку `__(..)`
@@ -24,14 +24,17 @@ $this->getMessages()->addError($text)
 
 ```php
 // from controller
-$this->getMessages()->addNotice('Thank you');
+Messages::addNotice('Thank you');
 $this->redirect($url);
 ```
 
 Для вывода сообщений в шаблоне:
 ```php
-if (app()->hasMessages()) {
-    $messages = app()->getMessages()->popAll();
+use \Bluz\Proxy\Messages;
+
+if (Messages::count()) {
+    $messages = Messages::popAll();
+    // as HTML
     foreach ($messages as $type => $set) {
         echo "<h3>$type</h3>"
         foreach ($set as $message) {
@@ -43,13 +46,15 @@ if (app()->hasMessages()) {
 
 Для вывода сообщений с использованием `bluz.notify.js` встроенного в skeleton:
 ```html
-<?php if (app()->hasMessages()):
+use \Bluz\Proxy\Messages;
+
+if (Messages::count()) {
     // JS not allow read headers of current request, only for XMLHTTPRequests :(
     ?>
     <script>
         require(['bluz.notify'], function(notify) {
-            notify.set(<?=json_encode(app()->getMessages()->popAll())?>);
+            notify.set(<?=json_encode(Messages::popAll())?>);
         });
     </script>
-<?php endif; ?>
+endif; ?>
 ```
