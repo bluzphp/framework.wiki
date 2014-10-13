@@ -83,7 +83,7 @@ return
 function() {
     $url = 'example.com';
     return function() use ($url) {
-        $this->getSession()->pageViews++;
+        Session::set('last-url', $url);
     };
 };
 ```
