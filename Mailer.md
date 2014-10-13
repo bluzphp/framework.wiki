@@ -6,7 +6,8 @@
 Пример настроек для работы Mailer'а через SMTP сервер (больше информации по настройкам на страничке [PHPMailer](https://github.com/Synchro/PHPMailer)):
 
 ```php
-"mailer" => array(
+// config file auth.php
+return array(
         "subjectTemplate" => "Bluz - %s",
         // email is required
         "from" => [
@@ -33,20 +34,21 @@
 ```
 
 ## Использование
+> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
 
 Приведу код контроллера `/test/mailer/`:
 
 ```php
 try {
-    $mail = $this->getMailer()->create();
+    $mail = Mailer::create();
     // subject
     $mail->Subject = "Example of Bluz Mailer";
     $mail->MsgHTML("Hello!<br/>How are you?");
     $mail->AddAddress($email);
-    $this->getMailer()->send($mail);
-    $this->getMessages()->addSuccess("Email was send");
+    Mailer::send($mail);
+    Messages::addSuccess("Email was send");
 } catch (\Exception $e) {
-    $this->getMessages()->addError($e->getMessage());
+    Messages::addError($e->getMessage());
 }
 ```
 
@@ -63,14 +65,13 @@ $body = app()->dispatch(
 )->render();
 
 try {
-   $mail = app()->getMailer()->create();
+   $mail = Mailer::create();
    $mail->Subject = $subject;
    $mail->MsgHTML(nl2br($body));
    $mail->AddAddress($email);
-
-   app()->getMailer()->send($mail);
+   Mailer::send($mail);
 } catch (\Exception $e) {
-   app()->getLogger()->log('error', $e->getMessage());
+   Logger::log('error', $e->getMessage());
    throw new Exception('Unable to send email. Please contact administrator.');
 }
 ```
