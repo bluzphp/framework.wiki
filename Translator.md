@@ -10,7 +10,8 @@
 ## Настройки
 
 ```php
-"translator" => array(
+// config file translator.php
+return array(
     // call inside: 
     //    setlocale(LC_MESSAGES, $locale)
     //    putenv('LC_ALL=' . $locale);
