@@ -147,32 +147,32 @@ if (!$validator->validate($data)) {
 
 ### Список доступных правил
 
-* alpha($additionalCharacters = '') - проверка на буквы алфавита, внутри используется `ctype_alpha`, с соответствующей зависимостью от установленной локали для `LC_CTYPE`, разрешает пробельные символы 
-* alphaNumeric($additionalCharacters = '') - проверка на буквы алфавита и цифры, внутри используется `ctype_alnum`, разрешает пробельные символы 
-* arrayInput($callback) - проверка массива любой callable структурой (это может быть как встроенная функция, так и другое правило из данного пакета)
-* between($min, $max, $inclusive = false) - проверка на вхождение в диапазон
-* callback($callback) - проверка с использованием функции обратного вызова, поддерживается все `callable` структуры
-* condition($condition) - для проверки используется произвольное условие
-* contains($containsValue, $identical = false) - содержит заданный элемент
-* countryCode() - проверка на ISO 3166-1 alpha-2
-* creditCard() - проверка номера кредитной карточки алгоритмом Луна
-* date($format) - проверка даты на соответствие заданному формату
-* domain($checkDns = false) - проверка доменного имени
-* email($checkDns = false) - проверка email
-* equals($compareTo, $identical = false) - сравнение с заданным значением
-* float() - число с плавающей запятой
-* in($haystack, $identical = false) - вхождение в заданный массив данных - массив или строку
-* integer() - целое число
-* ip($options = null) - проверка IP адреса, можно задать диапазон для проверки
-* json() - строка с JSON
-* latin($additionalCharacters = '') - проверка на буквы латинского алфавита, запрещает пробельные символы 
-* latinNumeric($additionalCharacters = '') - проверка на буквы латинского алфавита и цифры, запрещает пробельные символы 
-* length($min = null, $max = null, $inclusive = true) - проверка длины строки или массива
-* max($maxValue, $inclusive = false) - проверка максимального значения
-* min($minValue, $inclusive = false) - проверка минимального значения
-* notEmpty() - не пустое значение, обёртка над `empty()`
-* noWhitespace() - без пробелов
-* numeric() - число
-* required() - обязательное поле, отсеивает по `isset()`, и сравнению с `null`, `false` и пустой строкой
-* regexp($expression) - проверка по регулярному выражению
-* string() - строка
+* `alpha($additionalCharacters = '')` - проверка на буквы алфавита, внутри используется `ctype_alpha`, с соответствующей зависимостью от установленной локали для `LC_CTYPE`, разрешает пробельные символы 
+* `alphaNumeric($additionalCharacters = '')` - проверка на буквы алфавита и цифры, внутри используется `ctype_alnum`, разрешает пробельные символы 
+* `arrayInput($callback)` - проверка массива любой callable структурой (это может быть как встроенная функция, так и другое правило из данного пакета)
+* `between($min, $max, $inclusive = false)` - проверка на вхождение в диапазон
+* `callback($callback)` - проверка с использованием функции обратного вызова, поддерживается все `callable` структуры
+* `condition($condition)` - для проверки используется произвольное условие
+* `contains($containsValue, $identical = false)` - содержит заданный элемент
+* `countryCode()` - проверка на ISO 3166-1 alpha-2
+* `creditCard()` - проверка номера кредитной карточки алгоритмом Луна
+* `date($format)` - проверка даты на соответствие заданному формату
+* `domain($checkDns = false)` - проверка доменного имени
+* `email($checkDns = false)` - проверка email
+* `equals($compareTo, $identical = false)` - сравнение с заданным значением
+* `float()` - число с плавающей запятой
+* `in($haystack, $identical = false)` - вхождение в заданный массив данных - массив или строку
+* `integer()` - целое число
+* `ip($options = null)` - проверка IP адреса, можно задать диапазон для проверки
+* `json()` - строка с JSON
+* `latin($additionalCharacters = '')` - проверка на буквы латинского алфавита, запрещает пробельные символы 
+* `latinNumeric($additionalCharacters = '')` - проверка на буквы латинского алфавита и цифры, запрещает пробельные символы 
+* `length($min = null, $max = null, $inclusive = true)` - проверка длины строки или массива
+* `max($maxValue, $inclusive = false)` - проверка максимального значения
+* `min($minValue, $inclusive = false)` - проверка минимального значения
+* `notEmpty()` - не пустое значение, обёртка над `empty()`
+* `noWhitespace()` - без пробелов
+* `numeric()` - число
+* `required()` - обязательное поле, отсеивает по `isset()`, и сравнению с `null`, `false` и пустой строкой
+* `regexp($expression)` - проверка по регулярному выражению
+* `string()` - строка
