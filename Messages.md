@@ -45,7 +45,7 @@ if (Messages::count()) {
 ```
 
 Для вывода сообщений с использованием `bluz.notify.js` встроенного в skeleton:
-```html
+```php
 use \Bluz\Proxy\Messages;
 
 if (Messages::count()) {
