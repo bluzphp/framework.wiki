@@ -16,9 +16,9 @@
 ## Использование
 > с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
 
-В большинстве функций аналогичное [View](View):
+В большинстве функций аналогичное [View](View), а так же добавлен trait [Container\RegularAccess](Container) для работы через [Proxy](Proxy):
 ```php
-$this->getLayout()->foo = 'bar';
+Layout::set('foo'm = 'bar';
 ```
 
 Отключение Layout из контроллера:
@@ -125,31 +125,28 @@ $this->link(string $src = null, string $rel = 'stylesheet')
 Добавление link тегов в тег `<head>`, если layout отключен, то вернётся пустая строка:
 
 ```php
-// controller
-$view->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
-// or view
-$this->link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
+Layout::link(['rel'=>"profile", 'href'=>"http://gmpg.org/xfn/11"]);
 ```
 
 ```php
 <!-- layout -->
 <head>
-<?=$this->link()?>
+<?=Layout::link()?>
 </head>
 ```
 
 ### title
 Синтаксис:
 ```php
-$this->title(\string $title = null, \string $position = 'replace', \string $separator = ' :: ')
+Layout::title(\string $title = null, \string $position = 'replace', \string $separator = ' :: ')
 ```
 Изменяет заголовок HTML (тот что в теге `<head>`), можно заменить существующий заголовок, или добавить в начало, либо конец текущего:
 
 ```php
 // controller
-$view->title('Hello', View::POS_PREPEND);
+Layout::title('Hello', View::POS_PREPEND);
 // view
-$this->title('World', View::POS_APPEND, ' ');
+Layout::title('World', View::POS_APPEND, ' ');
 // layout
-$this->title();
+Layout::title();
 ```
