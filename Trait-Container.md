@@ -11,31 +11,38 @@ namespace Bluz\Registry;
 use Bluz\Common\Container;
 
 class Registry {
-    use Container;
+    use Container\Container;
+    use Container\JsonSerialize;
+    use Container\RegularAccess;
 }
 ```
 
 ### Методы
 
-**Будет разделено на составляющие...**
-
-* `set($key, $value)`
-* `get($key)`
-* `contains($key)`
-* `remove($key)`
-
-* `__set($key, $value)`
-* `__get($key)`
-* `__isset($key)`
-* `__unset($key)`
+Непосредственно в примеси `Container\Container`:
 
 * `setFromArray(array $data)`
 * `toArray()`
 * `resetArray()`
 
-* `jsonSerialize()` - реализация интерфейса `JsonSerializable`
-
+Методы `Container\ArrayAccess`:
 * `offsetSet($offset, $value)` - реализация интерфейса `ArrayAccess`
 * `offsetExists($offset)`
 * `offsetUnset($offset)`
 * `offsetGet($offset)`
+
+Методы `Container\MagicAccess`:
+* `__set($key, $value)`
+* `__get($key)`
+* `__isset($key)`
+* `__unset($key)`
+
+Методы `Container\RegularAccess`:
+* `set($key, $value)`
+* `get($key)`
+* `contains($key)`
+* `remove($key)`
+
+Методы `Container\JsonSerialize`
+* `jsonSerialize()` - реализация интерфейса `JsonSerializable`
+
