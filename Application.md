@@ -36,57 +36,75 @@ RewriteRule ^.*$ index.php [NC,L]
 А вот и пример `index.php` взятый из [skeleton](https://github.com/bluzphp/skeleton):
 
 ```php
-// public/index.php
+// file public/index.php
+namespace Application;
 
-// Require loader
-require_once '_loader.php';
-
-// Debug mode for development environment only
-define('DEBUG_KEY', isset($_SERVER['BLUZ_DEBUG_KEY'])? $_SERVER['BLUZ_DEBUG_KEY']:'debug');
-
-if (isset($_COOKIE[DEBUG_KEY])) {
-    define('DEBUG', true);
-    error_reporting(E_ALL | E_STRICT);
-    ini_set('display_errors', 1);
-} else {
-    define('DEBUG', false);
-    error_reporting(0);
-    ini_set('display_errors', 0);
+// Check CLI
+if (PHP_SAPI === 'cli') {
+    echo "Use `bin/cli.php` instead of `index.php`\n";
+    exit;
 }
 
-// Shutdown function for handle critical and other errors
-register_shutdown_function('errorHandler');
+// Setup environment
+/**
+ * Debug mode for development environment only,
+ * use bookmarklets for enable it
+ * @link https://github.com/bluzphp/skeleton/wiki/Module-System
+ */
+$debugKey = getenv('BLUZ_DEBUG_KEY') ?: 'BLUZ_DEBUG';
+if (isset($_COOKIE[$debugKey])) {
+    putenv('BLUZ_DEBUG=1');
+}
 
-// iframe header - prevent security issues
+/**
+ * Block iframe embedding for prevent security issues
+ * @link https://developer.mozilla.org/en-US/docs/HTTP/X-Frame-Options
+ */
 header('X-Frame-Options: SAMEORIGIN');
 
-function errorHandler() {
-    $error = error_get_last();
-    if (!is_array($error)
-        || !in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR))) {
+// Make fake header
+header('X-Powered-By: backend');
+
+// Error Handler
+function errorDisplay() {
+    if (!$e = error_get_last()) {
         return;
     }
+    if (!is_array($e)
+        || !in_array($e['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR))) {
+        return;
+    }
+    // clean all buffers
+    while (ob_get_level()) {
+        ob_end_clean();
+    }
+    // try to write log
+    errorLog($e['message'], $e['file'] ."#". $e['line']);
+    // display error page
     require_once 'error.php';
 }
 
+// Shutdown function for handle critical and other errors
+register_shutdown_function('\\Application\\errorDisplay');
 // Try to run application
 try {
-    // init loader
-    require_once PATH_LIBRARY . '/Bluz/_loader.php';
-    require_once PATH_APPLICATION . '/Bootstrap.php';
-
-    // Environment
-    $env = isset($_SERVER['BLUZ_ENV'])? $_SERVER['BLUZ_ENV']:'production';
-
     /**
-     * @var \Application\Bootstrap $app
+     * @var \Composer\Autoload\ClassLoader $loader
+     * @see http://getcomposer.org/apidoc/master/Composer/Autoload/ClassLoader.html
      */
-    $app = \Application\Bootstrap::getInstance();
+    require_once dirname(__DIR__) . '/vendor/autoload.php';
+    // Environment
+    $env = getenv('BLUZ_ENV') ?: 'production';
+
+    $app = Bootstrap::getInstance();
     $app->init($env);
     $app->process();
     $app->render();
     $app->finish();
 } catch (Exception $e) {
+    // try to write log
+    errorLog($e->getMessage(), $e->getTraceAsString());
+    // display error page
     require_once 'error.php';
 }
 ```
