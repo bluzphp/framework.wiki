@@ -47,13 +47,13 @@ Layout::breadCrumbs([
 <!-- layout -->
 <?php if (Layout::breadCrumbs()): ?>
 <ul class="breadcrumb">
-<?php foreach (Layout::breadCrumbs() as $crump):?>
+<?php foreach (Layout::breadCrumbs() as $crump): ?>
      <li>
-         <span class="divider">/</span> <?php echo $crump?>
+         <span class="divider">/</span> <?php echo $crump ?>
      </li>
-<?php endforeach;?>
+<?php endforeach; ?>
 </ul>
-<?php endif;?>
+<?php endif; ?>
 ```
 
 ### headScript
