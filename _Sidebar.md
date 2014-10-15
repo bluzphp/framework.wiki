@@ -23,6 +23,7 @@ Common
 [EventManager](EventManager)  
 [Grid](Grid)  
 [Http](Http)  
+[Layout](Layout)  
 [Logger](Logger)  
 [Mailer](Mailer)  
 [Messages](Messages)  
@@ -36,4 +37,3 @@ Common
 [Translator](Translator)  
 [Validator](Validator)  
 [View](View)  
-— [Layout](Layout)  
