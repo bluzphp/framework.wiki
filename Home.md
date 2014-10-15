@@ -27,6 +27,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Grid](wiki/Grid)
 * [Http](wiki/Http)
 * [EventManager](wiki/EventManager) - события и менеджер событий
+* [Layout](wiki/Layout) - реализация 2-layer шаблонизатора
 * [Logger](wiki/Logger)
 * [Mailer](wiki/Mailer)
 * [Messages](wiki/Messages)
@@ -40,7 +41,6 @@ Bluz фреймворк предназначен для проектов сре�
 * [Translator](wiki/Translator) - обёртка над gettext
 * [Validator](wiki/Validator) - пакет для проверки входных данных
 * [View](wiki/View) - простой шаблонизатор с нативным синтаксисом
- * [Layout](wiki/Layout) - реализация 2-layer шаблонизатора
 
 ## Traits
 
