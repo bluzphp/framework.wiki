@@ -13,7 +13,7 @@
 ## Шаг за шагом
 
 * [Db](wiki/Db) - таки местами не очень удобен, надо бы продумать более тщательный подход
-* Добавить связи в [Db Table](wiki/Db-Table), размышления [тут](https://github.com/bluzphp/framework/wiki/Db-Row#todo-tbd), и соответствующая задача - [#134](https://github.com/bluzphp/framework/issues/134)
+* Добавить связи в [Db Table](wiki/Db-Table), размышления [тут](Db-Relations), и соответствующая задача - [#134](https://github.com/bluzphp/framework/issues/134)
 * Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
 * [Filter](wiki/Filter) - фильтрация входных данных и данных попадающих во `View`, пока лишь текстовочка и задача [https://github.com/bluzphp/framework/issues/42](#42)
 * Добавить пакет [Queue](wiki/Queue) и подсадить [Mailer](wiki/Mailer) на него - [#17](https://github.com/bluzphp/framework/issues/17)
