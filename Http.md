@@ -13,6 +13,8 @@
 ## Использование
 
 ### Http\Request
+Функционал аналогичен [Request](Request), расширен следующими функциями:
+
 ```php
 // return http|https
 $Request->getScheme();
