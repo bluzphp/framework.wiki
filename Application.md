@@ -178,10 +178,11 @@ try {
 
 Методы для работы с выводом:
 
-* `useLayout($flag)` - вкл/выкл [Layout](layout)
-* `useJson($flag)` - вкл/выкл вывод в формате JSON (все данные из View будут закинуты в JSON)
 * `hasLayout()` - проверка использования [Layout](layout)
-* `isJson()` - проверка режима вывода в JSON
+* `useLayout($flag)` - вкл/выкл [Layout](layout)
+* `useJson()` - включает вывод в формате JSON (все данные из View будут закинуты в JSON)
+* `useJsonp()` - включает вывод в формате JSONP (все данные из View будут закинуты в JSON, и обёрнуты в вызов функции)
+* `useXml()` - включает вывод в формате XML (все данные из View будут закинуты в XML)
 
 ### Application Helpers
 
