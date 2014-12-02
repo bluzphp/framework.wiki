@@ -16,4 +16,7 @@
 * `setHeader(string $key, string $value)` - устанавливает определенный заголовок
 * `setBody(mixed $body)` - устанавливает тело ответа, может быть объектом [View](View), массивом, или `callable` конструкцией (т.е. функцией либо классом с методом `__invoke`)
 * `clearBody()` - очистка тела ответа
+* `setCookie($name, $value = null, $expire = 0, $path = '/', $domain = null, $secure = false, $httpOnly = true)` - обёртка над `setcookie()`
+* `getCookie($name)` - получить установленную куку (не путать с `Request::getCookie()`)
 * `setException()` - установка исключения, необходимо для его последующего вывода
+* `getException()` - получение исключения, если таковой был
