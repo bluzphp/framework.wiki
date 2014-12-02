@@ -207,6 +207,8 @@ function() {
 
 Таким образом, система найдя в заголовках запроса типа `Accept: application/json` автоматически преобразует вывод в JSON. Аналогичное преобразование будет применено для JSONP (`application/javascript`) и XML (`application/xml`).
 
+> Для JSONP в качестве имени функции будет использоваться параметр `callback` или `jsonp`, если таких не задано, будет использоваться `callback({..})`
+
 Если ваш контроллер должен поддерживать и HTML и JSON:
 
 ```php
@@ -215,7 +217,5 @@ function() {
  * @accept JSON
  */
 ```
-
-> Для JSONP в качестве имени функции будет использоваться параметр `callback` или `jsonp`, если таких не задано, будет использоваться `callback({..})`
 
 [1]: https://github.com/AntonShevchuk/Bluz/wiki/Application/
