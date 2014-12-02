@@ -111,6 +111,22 @@ Cache::addTag('user:profile:42', 'user');
 Cache::addTag('user:profile:42', 'user:profile');
 ```
 
+### Использования произвольного адаптера
+
+> с версии 0.9.1
+
+В некоторых случаях требуется механизм кеширования отличный от использованного по умолчанию, тогда следует использовать следующий подход (адаптер `redis` сконфигурирован, но не задан как дефолтный):
+
+```php
+use Bluz\Proxy\Cache;
+
+$adapter = Cache::getInstance()->getAdapter('redis');
+
+$adapter->set('user:profile:42', $data, /*TTL in seconds*/ 3600);
+$adapter->addTag('user:profile:42', 'user');
+$adapter->addTag('user:profile:42', 'user:profile');
+```
+
 ### Статистика
 
 Для отображения статистики APC достаточно найти файл apc.php:
