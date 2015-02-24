@@ -7,7 +7,11 @@
 ## Использование
 Данный класс можно обернуть в анонимную функцию-контроллер:
 ```php
-return function() {
+return 
+/**
+ * @accept JSON
+ */
+function() {
     $restController = new Controller\Rest();
     $restController->setCrud(Model\Crud::getInstance());
     return $restController();
@@ -22,6 +26,22 @@ return $restController;
 ```
 
 Представление для данного контроллера не требуется, всё по умолчанию бегает в формате JSON.
+
+Можно отдельно реализовать каждый метод (может потребоваться для разграничения прав доступа):
+
+```php
+return
+/**
+ * @accept JSON
+ * @method POST
+ * @return mixed
+ */
+function () {
+    $restController = new Controller\Rest();
+    $restController->setCrud(Test\Crud::getInstance());
+    return $restController->methodPost();
+};
+```
 
 ## Описание RESTful
 Краткий пересказ [поведения RESTful сервиса](http://anton.shevchuk.name/php/create-restful-api/).
