@@ -10,12 +10,18 @@
 
 ## Использование
 > с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
+> с версии 1.0.0 добавлены опциональные параметры для подстановки в `sprintf()`
 
 Данные сообщения одинаково работают как с обычными HTTP запросами, так и с AJAX запросами:
 ```php
-Messages::addNotice($text)
-Messages::addWarning($text)
-Messages::addError($text)
+Messages::addNotice("Notice text");
+Messages::addWarning("Warning text");
+Messages::addError("Error text");
+
+// @since 1.0.0
+Messages::addNotice("Hello %s", 'World');   // > "Hello World"
+Messages::addWarning("%d %d %d", 1, 2, 3);  // > "1 2 3"
+Messages::addError("%1$d+%1$d=%2$d", 1, 2); // > "1+1=2"
 ```
 
 > Внутри методов пакета идёт автоматический вызов переводчика Translate, так что нет необходимости оборачивать текст сообщения в обёртку `__(..)`
