@@ -2,9 +2,48 @@
 Статический класс, хранящий описания связей в БД
 
 ## Использование
-Инициализация связей в классе Table
+При инициализации любого `Db\Table` класса в классе `Relations` добавляется запись о привязки модели к классу:
 
+```php
+Db\Relations::$relations[
+    'Model' => '\Applications\Model\Table',
+    'Users' => '\Applications\Users\Table'
+];
+```
 
+Далее необходимо инициировать связи в классе `Table` который вы будете использовать:
+
+```php
+namespace Application\Pages;
+
+use \Bluz\Db\Relations;
+
+class Table extends \Bluz\Db\Table
+{
+    public function init() {
+        // one to many relation
+        Relations::setRelation('Pages', 'userId', 'Users', 'id');
+    }
+}
+```
+
+Всё, можно использовать:
+
+```php
+namespace Application;
+
+/* @var Pages\Row */
+$page = Pages\Table::findRow($id);
+$user = $page->getRelation('Users');
+
+// page owner login
+echo $user->login;
+
+$pages = $user->getRelations('Pages');
+
+// pages of user
+echo sizeof($pages);
+```
 ## TODO TBD
 Предложение по реализации связей на уровне таблиц. Есть следующая структура БД:
 
