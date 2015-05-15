@@ -1,7 +1,8 @@
 ## Описание
 
 > с версии 0.4.0  
-> с версии 0.5.0 добавлена поддержка метода `arrayInput($callback)`
+> с версии 0.5.0 добавлена поддержка метода `arrayInput($callback)`  
+> c версии 1.0.0 переименованы правила `String` в `StringInput`, `Float` в `FloatInput`
 
 Пакет Validator предназначен для проверки входных данных. Пакет разработан с использование исходного кода проекта https://github.com/Respect/Validation, к сожалению, не получилось адаптировать данный пакет для использования его AS IS.
 
@@ -43,7 +44,7 @@ if (!v::string()->length(5, 10)->validate('foo bar')) {
 ### Повторное использование
 
 ```php
-$validator = v::string()->length(25, 40);
+$validator = v::stringInput()->length(25, 40);
 
 if (!$validator->validate('foo bar')) {
     echo "String must have a length between 25 and 40\n";
@@ -70,7 +71,7 @@ if (!$numberValidator(42)) {
 
 Получение правил для проверки:
 ```php
-$validator = v::string()->length(25, 40)->setName('description');
+$validator = v::stringInput()->length(25, 40)->setName('description');
 
 echo $validator;
 
@@ -80,7 +81,7 @@ echo $validator;
 
 Получение текста ошибки:
 ```php
-$validator = v::string()->length(25, 40);
+$validator = v::stringInput()->length(25, 40);
 
 if (!$validator->validate('foo bar')) {
     echo $validator->getError();
