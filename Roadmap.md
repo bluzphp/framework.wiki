@@ -2,6 +2,7 @@
 
 ## Стратегически
 
+* [bluzman](https://github.com/bluzphp/bluzman)- удобный CLI интерфейс для автоматизации разработки
 * [skeleton#39](https://github.com/bluzphp/skeleton/issues/39) - создание готовых модулей, которые можно будет легко устанавливать через composer
 
 ## Тактически
@@ -13,8 +14,8 @@
 ## Шаг за шагом
 
 * Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
-* [Фильтрация](Filter) входных данных и данных попадающих во `View`, пока лишь текстовочка и задача [#42](https://github.com/bluzphp/framework/issues/42)
-* Добавить пакет [Queue](wikiueue) и подсадить [Mailer](Mailer) на него - [#17](https://github.com/bluzphp/framework/issues/17)
+* [Фильтрация](Filter) входных данных и данных попадающих во `View`- [#42](https://github.com/bluzphp/framework/issues/42)
+* Добавить пакет [Queue](Queue) и подсадить [Mailer](Mailer) на него - [#17](https://github.com/bluzphp/framework/issues/17)
 * Познакомить [Translate](Translate) с [intl](http://php.net/manual/en/book.intl.php) расширением
 
 ## Пиксель к пикселю
