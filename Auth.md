@@ -18,26 +18,19 @@ updated
 Система авторизации login/password полностью есть в скелетоне, см. `Application\Auth\Table`.
 
 ## Настройки
-Пример настроек для использования авторизации через базу данных, facebook или twitter:
+Пример настроек для использования авторизации через базу данных:
 
 ```php
 // config file auth.php
 return array(
     "equals" => array(
         "encryptFunction" => function ($password, $salt) {
-            return md5(md5($password) . $salt);
+            return password_hash($password, PASSWORD_DEFAULT, ['salt' => $salt]);
         }
-    ),
-    "facebook" => array(
-        "appId" => "%%appId%%",
-        "secret" => "%%secret%%",
-    ),
-    "twitter" => array(
-        "consumerKey" => "%%consumerKey%%",
-        "consumerSecret" => "%%consumerSecret%%"
     )
 );
 ```
+> с версии 1.0.0 skeleton использует пакет [hybridauth](https://github.com/hybridauth/hybridauth) для авторизации с использованием сторонними сервисами
 
 ## Использование
 
