@@ -12,11 +12,11 @@
 
 ## Шаг за шагом
 
-* [Db](wiki/Db) - таки местами не очень удобен, надо бы продумать более тщательный подход
+* [Db](Db) - таки местами не очень удобен, надо бы продумать более тщательный подход
 * Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
-* [Фильтрация](wiki/Filter) входных данных и данных попадающих во `View`, пока лишь текстовочка и задача [#42](https://github.com/bluzphp/framework/issues/42)
-* Добавить пакет [Queue](wiki/Queue) и подсадить [Mailer](wiki/Mailer) на него - [#17](https://github.com/bluzphp/framework/issues/17)
-* Познакомить [Translate](wiki/Translate) с [intl](http://php.net/manual/en/book.intl.php) расширением
+* [Фильтрация](Filter) входных данных и данных попадающих во `View`, пока лишь текстовочка и задача [#42](https://github.com/bluzphp/framework/issues/42)
+* Добавить пакет [Queue](wikiueue) и подсадить [Mailer](Mailer) на него - [#17](https://github.com/bluzphp/framework/issues/17)
+* Познакомить [Translate](Translate) с [intl](http://php.net/manual/en/book.intl.php) расширением
 
 ## Пиксель к пикселю
 
