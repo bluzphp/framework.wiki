@@ -3,30 +3,30 @@
 
 Поведение CRUD контроллера можно описать следующей схемой:
 ```
-GET    <has PK> -Y-> <it is> -N-> [error]
+GET    <has PK> -Y→ <it is> -N→ [error]
            |             |
            N             Y
-           |             |
+           ↓             ↓
       [create form]   [edit form]
 
-POST   <create> -Y-> [success]
+POST   <create> -Y→ [success]
            |
            N
-           |
+           ↓
       [create form]
       [error stack]
 
-PUT     <save> -Y-> [success]
+PUT     <save> -Y→ [success]
            |
            N
-           |
+           ↓
        [edit form]
       [error stack]
 
-DELETE  <it is> -N-> [error]
+DELETE  <it is> -N→ [error]
            |
            Y
-           |
+           ↓
        [success]
 ```
 
