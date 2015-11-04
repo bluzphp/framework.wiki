@@ -115,7 +115,7 @@ try {
 
 Входная точка приложения - файл `index.php`, в данном файле происходит создание экземпляра класса `Application\Bootstrap` и его инициализация для текущего окружения. Данный класс может расширить функционал абстрактного класса `Bluz\Application`:
 
-![Bluz Dispatch](https://raw.githubusercontent.com/bluzphp/bluzphp.github.io/master/img/dispatch.png)
+![Bluz Dispatch](https://raw.githubusercontent.com/bluzphp/framework/master/docs/dispatch.png)
 
 ### Инициализация
 * вытягивает конфигурацию текущего окружения с использованием пакета [Config](Config)
