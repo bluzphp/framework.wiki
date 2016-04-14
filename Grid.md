@@ -37,6 +37,20 @@ class MyGrid extended Grid {
 }
 ```
 
+Для фильтрации и сортировки по полям сводной таблицы (т.е. по результату объединения двух и более таблиц) следует указать соответствия между полем в сортировке и полем в запросе:
+
+```php
+$select->select('u.*, u.id as uid, GROUP_CONCAT( ar.`name` SEPARATOR ", " ) AS rolesList')
+       ->from('users', 'u')
+       ->leftJoin('u', 'acl_users_roles', 'aur', 'u.`id` = aur.`userId`')
+       ->leftJoin('aur', 'acl_roles', 'ar', 'ar.`id` = aur.`roleId`')
+       ->groupBy('u.id');
+$this->addAlias('id', 'u.id');
+$this->setAllowOrders('id');
+```
+
+
+Код контроллера:
 ```php 
 return
 function () use ($view) {
