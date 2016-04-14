@@ -48,6 +48,7 @@ $select->select('u.*, u.id as uid, GROUP_CONCAT( ar.`name` SEPARATOR ", " ) AS r
 $this->addAlias('id', 'u.id');
 $this->setAllowOrders('id');
 ```
+> данная возможность добавлена в версии 2.0.3
 
 
 Код контроллера:
