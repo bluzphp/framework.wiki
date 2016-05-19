@@ -98,9 +98,7 @@ try {
 
     $app = Bootstrap::getInstance();
     $app->init($env);
-    $app->process();
-    $app->render();
-    $app->finish();
+    $app->run();
 } catch (Exception $e) {
     // try to write log
     errorLog($e->getMessage(), $e->getTraceAsString());
@@ -125,12 +123,12 @@ try {
 * инициализация сообщений [Messages](Messages) (проверяется, не остались ли сообщения с прошлого запроса)
 * инициализация системы переводов интерфейса [Translator](Translator) (локаль и всё такое)
 * инициализация объекта [Request](Request) - `$this->initRequest()`
-  * по умолчанию инициируется `Http\Request`
-  * проверяем запрос на причастность к XmlHttpRequest, при положительном результате отключаем [Layout](Layout) - вызываем `$this->useLayout(false)`
-  * проверяем заголовок `accept` на принадлежность к `application/json` и при положительном исходе переключаем на вывод в JSON - используя метод `$this->useJson(true)`
+  * по умолчанию инициируется `Request\Request`
 * инициализация объекта [Response](Response) - `$this->initResponse()`
-  * по умолчанию инициируется `Http\Response`
+  * по умолчанию инициируется `Response\Response`
 * инициализация объекта [Router](Router)
+* проверяем запрос на причастность к XmlHttpRequest, при положительном результате отключаем [Layout](Layout)
+* проверяем заголовок `accept` на принадлежность к `application/json` и при положительном исходе переключаем на вывод в JSON - используя метод `$this->useJson(true)`
 
 ### Процесс
 * запускается маршрутизация, а так же модифицируем `Request` объект согласно входящему запросу
@@ -155,7 +153,7 @@ try {
   * если у нас включен [Layout](Layout), то ответ контроллера закидывается как контент, и уже `Layout` передаётся в `Response`
 
 ### Вывод
-Вывод для `Http\Response` запросов происходит по следующему сценарию:
+Вывод для `Response\Response` запросов происходит по следующему сценарию:
 * варианты вывода
   * проверка `JSON` флага, добавление заголовков и приведение контента к JSON формату:
     * данные из `Bluz\Messages` добавляются в заголовки
@@ -179,12 +177,8 @@ try {
 * `isDebug()` - проверяет на debug режим
 
 Методы для работы с выводом:
-
-* `hasLayout()` - проверка использования [Layout](layout)
-* `useLayout($flag)` - вкл/выкл [Layout](layout)
-* `useJson()` - включает вывод в формате JSON (все данные из View будут закинуты в JSON)
-* `useJsonp()` - включает вывод в формате JSONP (все данные из View будут закинуты в JSON, и обёрнуты в вызов функции)
-* `useXml()` - включает вывод в формате XML (все данные из View будут закинуты в XML)
+)
+* `useLayout($flag)` - проверка использования, а так же вкл/выкл [Layout](layout)
 
 ### Application Helpers
 
