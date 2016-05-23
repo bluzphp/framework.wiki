@@ -218,4 +218,15 @@ function() {
  */
 ```
 
+### Controller Helpers
+
+#### user
+Возвращает текущего пользователя, если таковой есть.
+
+Синтаксис:
+```php 
+app()->user(); // anywhere
+$this->user(); // inside controller closure
+```
+
 [1]: https://github.com/AntonShevchuk/Bluz/wiki/Application/
