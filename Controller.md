@@ -225,7 +225,6 @@ function() {
 
 Синтаксис:
 ```php 
-app()->user(); // anywhere
 $this->user(); // inside controller closure
 ```
 
