@@ -13,6 +13,7 @@ tokenSecret - secret token, salt of hash for login/pass (by default)
 tokenType   - can be "request" or "access"
 created
 updated
+expired
 ```
 
 Система авторизации login/password полностью есть в скелетоне, см. `Application\Auth\Table`.
