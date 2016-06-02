@@ -35,7 +35,7 @@ DELETE  <it is> -Ⓝ→ [error]
 
 ## Использование
 
-> с версии 7.0 появился (Controller-Mapper)[Controller-Mapper]
+> с версии 7.0 появился [Controller-Mapper](Controller-Mapper)
 
 Для создания управляющего контроллера потребуется приблизительно такой код:
 
