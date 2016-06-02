@@ -11,9 +11,9 @@
 * `addCrud($crud)` - добавление (Crud)[Crud-Table]
 * `addMap($httpMethod, $module, $controller, $privilege)` - добавление маршрута  
    * `get($module, $controller, $privilege)` - алиас для метода `addMap('GET', ..)`
-   * `post($module, $controller, $privilege)` - алиас для метода POST
-   * `put($module, $controller, $privilege)` - алиас для метода PUT
-   * `delete($module, $controller, $privilege)` - алиас для метода DELETE
+   * `post($module, $controller, $privilege)` - алиас для метода `addMap('POST', ..)`
+   * `put($module, $controller, $privilege)` - алиас для метода `addMap('PUT', ..)`
+   * `delete($module, $controller, $privilege)` - алиас для метода `addMap('DELETE', ..)`
 * `run()` - непосредственно запуск необходимого контроллера
 
 ```php
@@ -39,5 +39,4 @@ return function () {
     return $crud->run();
 };
 ```
-
 
