@@ -35,21 +35,40 @@ DELETE  <it is> -Ⓝ→ [error]
 
 ## Использование
 
-Данный класс можно обернуть в анонимную функцию-контроллер:
+> с версии 7.0 появился (Controller-Mapper)[Controller-Mapper]
+
+Для создания управляющего контроллера потребуется приблизительно такой код:
+
 ```php
-return function() {
-    $crudController = new Controller\Crud();
-    $crudController->setCrud(Model\Crud::getInstance());
-    return $crudController();
+use Application\Model;
+use Bluz\Controller\Mapper\Crud;
+
+/**
+ * @acl Read
+ * @acl Create
+ * @acl Update
+ * @acl Delete
+ *
+ * @accept HTML
+ * @accept JSON
+ */
+return function () {
+    /**
+     * @var Controller $this
+     */
+    $crud = new Crud();
+
+    $crud->setCrud(Model\Crud::getInstance());
+
+    $crud->get('system', 'crud/get', 'Read');
+    $crud->post('system', 'crud/post', 'Create');
+    $crud->put('system', 'crud/put', 'Update');
+    $crud->delete('system', 'crud/delete', 'Delete');
+
+    return $crud->run();
 };
 ```
 
-Либо использовать как есть:
-```php
-$crudController = new Controller\Crud();
-$crudController->setCrud(Model\Crud::getInstance());
-return $crudController;
-```
 
 Для данного контроллера следует реализовать один шаблон, который должен представлять из себя форму создания/редактирования элемента:
 
