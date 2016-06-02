@@ -129,10 +129,100 @@ function() {
 
 ### Controller Helpers
 
+> с версии 7.0.0
+
+#### denied
+Бросает исключение `ForbiddenException`
+
+Синтаксис:
+```php 
+function () {
+    $this->denied();
+}
+```
+
+
+#### disableLayout
+Отключение (Layout)[Layout]
+
+Синтаксис:
+```php 
+function () {
+    $this->disableLayout();
+}
+```
+
+#### disableView
+Отключение (View)[View]
+
+Синтаксис:
+```php 
+function () {
+    $this->disableView();
+}
+```
+
+
+#### dispatch
+Вызов другого контроллера:
+
+Синтаксис:
+```php 
+function () {
+    $this->dispatch($module, $controller, $params) ;
+}
+```
+
+Отдельно стоит заметить, что таким способом можно вызвать контроллер вложенный в подпапку, который иначе нельзя выполнить:
+
+```php 
+function () {
+    $templateController = $this->dispatch('users', 'mail/template', ['template' => 'recovery']);
+    $htmlResult = $templateController->render();
+}
+```
+
+#### isAllowed
+Проверка прав доступа по указанной привилегии в текущем модуле:
+
+Синтаксис:
+```php 
+/**
+ * @acl Delete
+ */
+return function () {
+    if (!$this->isAllowed('Delete')) {
+        $this->denied();
+    }
+}
+```
+
+#### useJson
+Принудительное переключение вывода в JSON формат:
+
+Синтаксис:
+```php 
+function () {
+    $this->useJson();
+}
+```
+
+#### useLayout
+Переключение Layout'а:
+
+Синтаксис:
+```php 
+function () {
+    $this->useLayout('small.phtml');
+}
+```
+
 #### user
 Возвращает текущего пользователя, если таковой есть.
 
 Синтаксис:
 ```php 
-$this->user(); // inside controller closure
+function () {
+    $this->user();
+}
 ```
