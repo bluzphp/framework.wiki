@@ -20,7 +20,10 @@ class Crud extends \Bluz\Crud\Table
 
 * createOne(array $data)
 * readOne($primary)
+* readSet($offset = 0, $limit = 10, $params = array(), &$total = null)
 * updateOne($primary, $data)
 * deleteOne($primary)
+
+> с версии 7.0.0 появился метод `readSet()`
 
 Для проверки данных следует использовать пакет `Validator` совместно с `Db\Row` - подробнее в разделе [Валидация](Db-Row#%D0%92%D0%B0%D0%BB%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%8F)
