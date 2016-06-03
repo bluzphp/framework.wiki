@@ -5,42 +5,37 @@
 Нет
 
 ## Использование
-Данный класс можно обернуть в анонимную функцию-контроллер:
+
+> с версии 7.0 появился [Controller-Mapper](Controller-Mapper)
+
+Для создания управляющего контроллера потребуется приблизительно такой код:
+
 ```php
-return 
+use Application\Model;
+use Bluz\Controller\Mapper\Rest;
+
 /**
+ * @accept HTML
  * @accept JSON
+ * @acl Read
+ * @acl Create
+ * @acl Update
+ * @acl Delete
  */
-function() {
-    $restController = new Controller\Rest();
-    $restController->setCrud(Model\Crud::getInstance());
-    return $restController();
+return function () {
+    $rest = new Rest();
+        
+    $rest->setCrud(Model\Crud::getInstance());
+        
+    $rest->head('system', 'rest/head', 'Read');
+    $rest->get('system', 'rest/get', 'Read');
+    $rest->post('system', 'rest/post', 'Create');
+    $rest->put('system', 'rest/put', 'Update');
+    $rest->delete('system', 'rest/delete', 'Delete');
+        
+    return $rest->run();
 };
-```
 
-Либо использовать как есть:
-```php
-$restController = new Controller\Rest();
-$restController->setCrud(Model\Crud::getInstance());
-return $restController;
-```
-
-Представление для данного контроллера не требуется, всё по умолчанию бегает в формате JSON.
-
-Можно отдельно реализовать каждый метод (может потребоваться для разграничения прав доступа):
-
-```php
-return
-/**
- * @accept JSON
- * @method POST
- * @return mixed
- */
-function () {
-    $restController = new Controller\Rest();
-    $restController->setCrud(Test\Crud::getInstance());
-    return $restController->methodPost();
-};
 ```
 
 ## Описание RESTful
