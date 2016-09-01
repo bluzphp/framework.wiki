@@ -9,16 +9,19 @@
 
 ## Использование
 
-В контроллере получаем переменную `$view` и используем свойства объекта как переменные:
+В контроллере назначаем переменный в шаблон с использованием метода `assign()` либо вернув массив переменных:
 
 ```php
-return
 /**
- * @var Bluz\View\View $view
  * @return void
  */
-function() use ($view) {
-    $view->title = "Hello world"
+return function() {
+    $this->assign('title', "Hello world");
+
+    return [
+        'keywords' => ['hello', 'world'],
+        'description' => 'first message'
+    ];
 };
 ```
 
@@ -28,6 +31,7 @@ function() use ($view) {
 <h2><?=$title?></h2>
 <p>Follows code works too</p>
 <h2><?=$this->title?></h2>
+<p><?=$description?></p>
 ```
 
 Для экранирования данных используем глобальную функцию `esc()`:
@@ -41,11 +45,10 @@ function() use ($view) {
 ```php
 return
 /**
- * @var Bluz\View $view
  * @return Response
  */
 function() {
-    $this->getLayout()->title = "Hello world"
+    Layout::set('title', "Hello world");
 };
 ```
 
@@ -63,7 +66,7 @@ function() {
 ```php
 return
 function() {
-    return function(){};
+    $this->disableView();
 };
 ```
 
@@ -72,29 +75,21 @@ function() {
 ```php
 return
 function() {
-    $this->useLayout(false);
+     $this->disableLayout();
 };
 ```
 
-Подменяем вывод контроллера на любую callable структуру, которая будет вызвана перед отображением layout'а:
-
-```php
-return
-function() {
-    $url = 'example.com';
-    return function() use ($url) {
-        Session::set('last-url', $url);
-    };
-};
-```
 
 ## Методы
 
 * `toArray()` - получение всех данных из View
 * `setFromArray(array $data)` - добавление данных скопом во View
 * `resetArray()` - очистка всех данных
+
 * `setPath($path)` - путь к шаблонам
 * `setTemplate($file)` - шаблон для отображения
+* `addPartialPath($path)` - путь к шаблонам-помощникам
+
 * `render()` - собственно метод который отвечает за вывод, он также вызывается в магических методах `__toString` и `__invoke`
 
 ## View Helpers
@@ -120,12 +115,7 @@ $this->ahref(\string $text, \string $href, array $attributes = [])
 <a href="/users/profile/id/13" class="button">Profile</a>
 ```
 
-### api
-Синтаксис:
-```php
-$this->api(\string $module, \string $method, $params = array())
-```
-Вызывает соответствующий API-метод указанного модуля
+
 
 ### baseUrl
 Синтаксис:
@@ -299,10 +289,3 @@ $this->style(\string $style, $media = 'all')
 $this->url(\string $module, \string $controller, array $params = [], boolean $checkAccess = false)
 ```
 Формирует ссылку на указанный контроллер, согласно прописанных в системе роутов. Если указан флаг `$checkAccess` то так же проверяет доступ по правилам описанных в ACL, в случае, если нет доступа - вернёт `null`, что влияет на поведение помощника [ahref](#ahref), который в этом случае не построит ссылку.
-
-### widget
-Синтаксис:
-```php
-$this->widget($module, $widget, $params = [])
-```
-Вызывает указанный виджет
