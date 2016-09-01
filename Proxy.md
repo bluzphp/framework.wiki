@@ -28,13 +28,15 @@ class Acl
 ```php
 namespace Bluz\Proxy;
 
-use Bluz\Acl\Acl as AclInstance;
+use Bluz\Acl\Acl as Instance;
 
-class Acl extends AbstractProxy
+class Acl
 {
+    use ProxyTrait;
+
     protected static function initInstance()
     {
-        return new AclInstance();
+        return new Instance();
     }
 }
 ```
@@ -46,3 +48,8 @@ use Bluz\Proxy\Acl;
 
 Acl::isAllowed('news', 'edit');
 ```
+
+При необходимости, можно установить или получить непосредственный объект, над которым создана обёртка, для этого существуют следующие методы:
+
+* `getInstance()`
+* `setInstance($instance)`
