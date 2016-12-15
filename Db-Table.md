@@ -16,7 +16,7 @@ class Table extends \Bluz\Db\Table
      *
      * @var string
      */
-    protected $table = 'users';
+    protected $name = 'users';
  
     /**
      * Primary key(s)
