@@ -6,26 +6,6 @@
 ## Настройка
 > с версии 7.1.0 изменилась структура конфигурации пакета, фреймворк переехал на использование пакета `cache/cache`  
 
-Пример настройки для работы с **Predis**:
-```php
-// config file cache.php
-return array(
-    "enabled" => true,
-    "adapter" => "predis",
-    "pools" => array(
-        /**
-         * @link https://github.com/php-cache/predis-adapter
-         * @link https://github.com/nrk/predis/wiki/Connection-Parameters
-         * @link https://github.com/nrk/predis/wiki/Client-Options
-         */
-        "predis" => function() {
-            $client = new \Predis\Client('tcp:/127.0.0.1:6379');
-            return new \Cache\Adapter\Predis\PredisCachePool($client);
-        }
-    )
-);
-```
-
 Пример настройки для работы с **файлами**:
 ```php
 // config file cache.php
@@ -46,8 +26,29 @@ return array(
 );
 ```
 
+Пример настройки для работы с **Predis**:
+```php
+// config file cache.php
+return array(
+    "enabled" => true,
+    "adapter" => "predis",
+    "pools" => array(
+        /**
+         * @link https://github.com/php-cache/predis-adapter
+         * @link https://github.com/nrk/predis/wiki/Connection-Parameters
+         * @link https://github.com/nrk/predis/wiki/Client-Options
+         */
+        "predis" => function() {
+            $client = new \Predis\Client('tcp:/127.0.0.1:6379');
+            return new \Cache\Adapter\Predis\PredisCachePool($client);
+        }
+    )
+);
+```
+
+Примеры конфигурации других адаптеров вы сможете найти на странице http://www.php-cache.com/en/latest/#cache-pool-implementations
+
 ## Использование
-> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)  
 
 Код контроллера:
 
