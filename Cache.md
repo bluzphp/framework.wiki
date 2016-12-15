@@ -97,7 +97,9 @@ use Bluz\Proxy\Cache;
 
 $adapter = Cache::getInstance()->getAdapter('redis');
 
+// follow PSR-6
 $item = $adapter->getItem('user.profile.42');
+echo $item->get();
 ```
 
 ### Статистика
