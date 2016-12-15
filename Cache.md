@@ -4,51 +4,26 @@
 Так же есть возможность вешать метки на определенные ключи (тегировать)
 
 ## Настройка
-> с версии 0.5.0 изменилась структура конфигурации пакета  
+> с версии 7.1.0 изменилась структура конфигурации пакета, фреймворк переехал на использование пакета `cache/cache`  
 
-Пример настройки для использования **memcached** как основного адаптера кеширования:
+Пример настройки для работы с **Predis**:
 ```php
 // config file cache.php
 return array(
     "enabled" => true,
-    "adapter" => "memcached",
-    "prefix" => "bluz:",
-    "settings" => array(
-        "apc" => array(),
-        "memcached" => array(
-            "persistent" => "uid",
-            "servers" => [
-                ["localhost", 11211, 1],
-            ]
-        ),
-        "phpFile" => array(
-            "cacheDir" => PATH_ROOT . '/tests/cache'
-        ),
-        "redis" => array(
-            "host" => 'localhost'
-        ),
+    "adapter" => "predis",
+    "pools" => array(
+        /**
+         * @link https://github.com/php-cache/predis-adapter
+         * @link https://github.com/nrk/predis/wiki/Connection-Parameters
+         * @link https://github.com/nrk/predis/wiki/Client-Options
+         */
+        "predis" => function() {
+            $client = new \Predis\Client('tcp:/127.0.0.1:6379');
+            return new \Cache\Adapter\Predis\PredisCachePool($client);
+        }
     )
-)
-```
-
-Пример настройки для работы с **Redis**:
-```php
-// config file cache.php
-return array(
-    "enabled" => true,
-    "adapter" => "redis",
-    "settings" => array(
-        "redis" => array(
-            "settings" => array(
-                "host" => '127.0.0.1',
-                "port" => '6379',
-                "options" => array(
-                    \Redis::OPT_SERIALIZER => \Redis::SERIALIZER_PHP
-                 )
-            )
-        ),
-    )
-)
+);
 ```
 
 Пример настройки для работы с **файлами**:
@@ -56,39 +31,23 @@ return array(
 // config file cache.php
 return array(
     "enabled" => true,
-    "adapter" => "phpFile",
-    "settings" => array(
-        "phpFile" => array(
-            "cacheDir" => PATH_ROOT . '/tests/cache'
-        ),
+    "adapter" => "filesystem",
+    "pools" => array(
+        /**
+         * @link https://github.com/php-cache/filesystem-adapter
+         */
+        "filesystem" => function() {
+            $filesystemAdapter = new \League\Flysystem\Adapter\Local(PATH_DATA . '/cache');
+            $filesystem        = new \League\Flysystem\Filesystem($filesystemAdapter);
+
+            return new \Cache\Adapter\Filesystem\FilesystemCachePool($filesystem);
+        }
     )
-)
-```
-
-По умолчанию, для тегирования используется тот же адаптер кеширования, но мы можем указать другой:
-```php
-// config file cache.php
-return array(
-    "enabled" => true,
-    "adapter" => "phpFile",
-    "tagAdapter" => "apc"
-    "settings" => array(
-        "apc" => array()
-    )
-)
-```
-
-Можно непосредственно в конфигурационном файле инициировать адаптер:
-
-```php
-// config file cache.php
-return array(
-    "tagAdapter" => new \Bluz\Cache\Adapter\PhpFile(['cacheDir'=>PATH_DATA.'/cache'])
-),
+);
 ```
 
 ## Использование
-> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
+> с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)  
 
 Код контроллера:
 
@@ -101,15 +60,30 @@ if (!$data = Cache::get('key')) {
 }
 ```
 
-Работа с метками:
+Работа с тегами (работает не со всеми адаптерами http://www.php-cache.com/en/latest/#cache-pool-implementations):
 
 ```php
 use Bluz\Proxy\Cache;
 
-Cache::set('user:profile:42', $data, /*TTL in seconds*/ 3600);
-Cache::addTag('user:profile:42', 'user');
-Cache::addTag('user:profile:42', 'user:profile');
+Cache::set('user.profile.42', $data, 3600, ['user', 'profile']);
+Cache::clearTags(['user']);
 ```
+
+> с версии 7.1.0 появилась поддержка [PSR-6](http://www.php-fig.org/psr/psr-6/)
+
+Работа с адаптером согласно [PSR-6](http://www.php-fig.org/psr/psr-6/):
+
+```php
+use Bluz\Proxy\Cache;
+
+if ($cachePool = Cache::getInstance()) {
+    $item = $cachePool->getItem('key');
+    $item->get();
+    $item->set('value');
+    $cachePool->save($item);
+}
+```
+> необходимо помнить, что если кеширование будет отключено, то `Cache::getInstance() === false`  
 
 ### Использования произвольного адаптера
 
@@ -122,9 +96,7 @@ use Bluz\Proxy\Cache;
 
 $adapter = Cache::getInstance()->getAdapter('redis');
 
-$adapter->set('user:profile:42', $data, /*TTL in seconds*/ 3600);
-$adapter->addTag('user:profile:42', 'user');
-$adapter->addTag('user:profile:42', 'user:profile');
+$item = $adapter->getItem('user.profile.42');
 ```
 
 ### Статистика
