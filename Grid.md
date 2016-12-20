@@ -175,3 +175,69 @@ return function($id) use ($view, $module, $controller) {
 ```
 В противном случае, линка будет иметь вид
 ` /foobar/?orders-order-id=desc `, вместо ` /foobar/{$id}?orders-order-id=desc `
+
+## Grid Helpers
+### Filter
+Возвращает URL для применения фильтра, cинтаксис:
+```php
+$grid->filter($column, $filter, $value, $reset = true)
+```
+### First
+Возвращает URL первой страницы, cинтаксис:
+```php
+$grid->filter()
+```
+
+### Last
+Возвращает URL последней страницы, cинтаксис:
+```php
+$grid->last()
+```
+
+### Limit
+Возвращает URL для изменения количества записей на странице, cинтаксис:
+```php
+$grid->limit($limit = 25)
+```
+
+### Next
+Возвращает URL на следующую страницу, cинтаксис:
+```php
+$grid->next()
+```
+
+### Order
+Возвращает URL для сортировки, cинтаксис:
+```php
+$grid->order($column, $order = null, $defaultOrder = Grid\Grid::ORDER_ASC, $reset = true)
+```
+
+### Page
+Возвращает URL на указанную страницу, cинтаксис:
+```php
+$grid->page(int $page = 1)
+```
+
+### Pages
+Возвращает количество страниц, cинтаксис:
+```php
+$grid->pages()
+```
+
+### Prev
+Возвращает URL на предыдущую страницу, cинтаксис:
+```php
+$grid->prev()
+```
+
+### Reset
+Возвращает URL на Grid без фильтров и сортировок, cинтаксис:
+```php
+$grid->reset()
+```
+
+### Total
+Возвращает количество записей, cинтаксис:
+```php
+$grid->total()
+```
