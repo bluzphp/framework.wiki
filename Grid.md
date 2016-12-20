@@ -15,23 +15,23 @@ Grid - просто табличка, с сортировкой, постран�
 class MyGrid extended Grid {
     public function init() {
          // Query builder
-         $adapter = new Grid\Source\SelectSource();
+         $adapter = new \Bluz\Grid\Source\SelectSource();
          $select = new \Bluz\Db\Query\Select();
          $select->select('*')->from('users', 'u');
          $adapter->setSource($select);
 
          // SQL
-         $adapter = new Grid\Source\Sql();
+         $adapter = new \Bluz\Grid\Source\Sql();
          $adapter->setSource("SELECT * FROM users");
 
          // Array
-         $adapter = new Grid\Source\Array();
+         $adapter = new \Bluz\Grid\Source\Array();
          $adapter->setSource([['id'=>1, 'name'=>'Foo', 'email'=>'a@bc.com', 'status'=>'active'],
                               ['id'=>2, 'name'=>'Bar', 'email'=>'d@ef.com', 'status'=>'active']]);
          
          $this->setAdapter($adapter);
 
-         $this->setAllowOrders('id', 'name', 'email');
+         $this->setAllowOrders(['id', 'name', 'email']);
          $this->setAllowFilters('status');
     }
 }
@@ -45,10 +45,11 @@ $select->select('u.*, u.id as uid, GROUP_CONCAT( ar.`name` SEPARATOR ", " ) AS r
        ->leftJoin('u', 'acl_users_roles', 'aur', 'u.`id` = aur.`userId`')
        ->leftJoin('aur', 'acl_roles', 'ar', 'ar.`id` = aur.`roleId`')
        ->groupBy('u.id');
-$this->addAlias('id', 'u.id');
-$this->setAllowOrders('id');
+$this->addAllowOrder('u.id');
+$this->addAlias('u.id', 'id');
 ```
 > данная возможность добавлена в версии 2.0.3
+> с версии 7.1.0 убрана возможность указывать alias как поле для методов `addAllowOrder()`, `addAllowFilter()` и производных от них
 
 
 Код контроллера:
