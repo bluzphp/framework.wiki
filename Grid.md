@@ -174,4 +174,4 @@ return function($id) use ($view, $module, $controller) {
 };
 ```
 В противном случае, линка будет иметь вид
-`` /foobar/?orders-order-id=desc ``, вместо `` /foobar/{$id}?orders-order-id=desc ``
+` /foobar/?orders-order-id=desc `, вместо ` /foobar/{$id}?orders-order-id=desc `
