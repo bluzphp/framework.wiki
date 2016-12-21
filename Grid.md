@@ -9,25 +9,17 @@ Grid - просто табличка, с сортировкой, постран�
 
 ## Использование
 
-Пример реализации:
+Пример реализации класса `MyGrid` для работы с SQL:
 
 ```php
 class MyGrid extended Grid {
     public function init() {
-         // Query builder
-         $adapter = new \Bluz\Grid\Source\SelectSource();
-         $select = new \Bluz\Db\Query\Select();
-         $select->select('*')->from('users', 'u');
-         $adapter->setSource($select);
+
 
          // SQL
-         $adapter = new \Bluz\Grid\Source\Sql();
+         $adapter = new \Bluz\Grid\Source\SqlSource();
          $adapter->setSource("SELECT * FROM users");
 
-         // Array
-         $adapter = new \Bluz\Grid\Source\Array();
-         $adapter->setSource([['id'=>1, 'name'=>'Foo', 'email'=>'a@bc.com', 'status'=>'active'],
-                              ['id'=>2, 'name'=>'Bar', 'email'=>'d@ef.com', 'status'=>'active']]);
          
          $this->setAdapter($adapter);
 
@@ -36,6 +28,25 @@ class MyGrid extended Grid {
     }
 }
 ```
+
+Также поддерживаются `SelectSource()` который работает с `Db\Query`:
+
+```php
+// Query builder
+$adapter = new \Bluz\Grid\Source\SelectSource();
+$select = new \Bluz\Db\Query\SelectSource();
+$select->select('*')->from('users', 'u');
+$adapter->setSource($select);
+```
+
+И `ArraySource()` для работы с массивами:
+```php
+// Array
+$adapter = new \Bluz\Grid\Source\ArraySource();
+$adapter->setSource([['id'=>1, 'name'=>'Foo', 'email'=>'a@bc.com', 'status'=>'active'],
+                     ['id'=>2, 'name'=>'Bar', 'email'=>'d@ef.com', 'status'=>'active']]);
+```
+
 
 Для фильтрации и сортировки по полям сводной таблицы (т.е. по результату объединения двух и более таблиц) следует указать соответствия между полем в сортировке и полем в запросе:
 
@@ -158,16 +169,19 @@ http://domain.com/users/grid/users-page/2/users-filter-status/active/
 http://domain.com/pages/grid/#/page/2/order-created/desc/order-alias/asc/
 ```
 При использовании grid на странице, где задан маршрут с переменной (@route /foobar/{$id}) необходимо указание параметра:
-```
-return function($id) use ($view, $module, $controller) {
+```php
+/**
+ * @route /foobar/{$id}
+ * @param int $id
+ */
+return function($id) {
     /**
-     * @var Bootstrap $this
-     * @var \Bluz\View\View $view
+     * @var Controller $this
      */
     $grid = new Users\Grid($id);
     
-    $grid->setModule($module);
-    $grid->setController($controller);
+    $grid->setModule($this->module);
+    $grid->setController($this->controller);
     $grid->setParams(['id' => $id]);
 
     $view->grid = $grid;
