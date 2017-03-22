@@ -13,10 +13,10 @@ Bluz фреймворк предназначен для проектов сре�
 * [Cli](wiki/Cli)
 * [Common](wiki/Common)
  * [Exception](wiki/Exception)
-* [Config] (wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
-* [Controller] (wiki/Controller)
- * [Crud] (wiki/Controller-Crud)
- * [Rest] (wiki/Controller-Rest)
+* [Config](wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
+* [Controller](wiki/Controller)
+ * [Crud](wiki/Controller-Crud)
+ * [Rest](wiki/Controller-Rest)
 * [Crud](wiki/Crud)
  * [Crud Table](wiki/Crud-Table)
 * [Db](wiki/Db) - обёртка над PDO
