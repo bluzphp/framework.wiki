@@ -114,8 +114,8 @@ $validator = v::regexp('/[a-z]/')
     ->setError('{{name}} must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols, but "{{input}}" received');
 ```
 
-### Проверка массива или объекта
-Для проверки объекта либо ассоциативного массива следует использовать `ValidatorBuilder`:
+### Проверка массива
+Для проверки ассоциативного массива следует использовать `ValidatorBuilder`:
 ```php
 $validator = new ValidatorBuilder();
 
