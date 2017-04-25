@@ -2,18 +2,18 @@
 
 ## Стратегически
 
-* [bluzman](https://github.com/bluzphp/bluzman)- удобный CLI интерфейс для автоматизации разработки
-* [skeleton#39](https://github.com/bluzphp/skeleton/issues/39) - создание готовых модулей, которые можно будет легко устанавливать через composer
+✔ [bluzman](https://github.com/bluzphp/bluzman)- удобный CLI интерфейс для автоматизации разработки
+✔ создание готовых модулей, которые можно будет легко устанавливать через bluzman благодаря [composer plugin](https://github.com/bluzphp/composer-plugin)
 
 ## Тактически
 
-* [skeleton#21](https://github.com/bluzphp/skeleton/issues/21) - создание модуля для комментирования сущностей
-* [skeleton#22](https://github.com/bluzphp/skeleton/issues/22) - создание модуля для управления категориями
-* [skeleton#23](https://github.com/bluzphp/skeleton/issues/23) - создание модуля для управления медиа-контентом
+* [module-categories](https://github.com/bluzphp/module-categories) - создание модуля для управления категориями
+* [module-media](https://github.com/bluzphp/module-media) - создание модуля для управления медиа-контентом
+* [module-comments](https://github.com/bluzphp/module-comments) - создание модуля для комментирования сущностей
 
 ## Шаг за шагом
 
-* Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
+✔ Db Migration - нужен, скорей всего на чём-то типа http://phinx.org/
 * [Фильтрация](Filter) входных данных и данных попадающих во `View`- [#42](https://github.com/bluzphp/framework/issues/42)
 * Добавить пакет [Queue](Queue) и подсадить [Mailer](Mailer) на него - [#17](https://github.com/bluzphp/framework/issues/17)
 * Познакомить [Translate](Translate) с [intl](http://php.net/manual/en/book.intl.php) расширением
