@@ -10,7 +10,6 @@ Bluz фреймворк предназначен для проектов сре�
 * [Acl](wiki/Acl)
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache) - кеширование, поддерживает несколько различных адаптеров
-* [Cli](wiki/Cli)
 * Common
   - [Collection](Collection)  
   - [Exception](wiki/Exception)
