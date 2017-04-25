@@ -70,7 +70,7 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 > Никто не идеален, но мы этого и не отрицаем
 
 * Что насчёт консольного использования?
-> Примеры в статье [CLI](wiki/CLI)
+> Смотрите утилиту [bluzman](https://github.com/bluzphp/bluzman)
 
 * Работает ли Bluz с APC (интересует момент о логике в комментариях)
 > Работает
