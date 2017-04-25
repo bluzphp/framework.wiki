@@ -11,7 +11,7 @@ Bluz фреймворк предназначен для проектов сре�
 * [Auth](wiki/Auth)
 * [Cache](wiki/Cache) - кеширование, поддерживает несколько различных адаптеров
 * [Cli](wiki/Cli)
-* [Common](wiki/Common)
+* Common
  * [Exception](wiki/Exception)
 * [Config](wiki/Config) - работаем лишь с массивом, как самым быстрым вариантом
 * [Controller](wiki/Controller)
