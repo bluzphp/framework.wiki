@@ -7,9 +7,9 @@
 
 ## Тактически
 
-* [module-categories](https://github.com/bluzphp/module-categories) - создание модуля для управления категориями
-* [module-media](https://github.com/bluzphp/module-media) - создание модуля для управления медиа-контентом
-* [module-comments](https://github.com/bluzphp/module-comments) - создание модуля для комментирования сущностей
+▢ [module-categories](https://github.com/bluzphp/module-categories) - создание модуля для управления категориями  
+▢ [module-media](https://github.com/bluzphp/module-media) - создание модуля для управления медиа-контентом  
+▢ [module-comments](https://github.com/bluzphp/module-comments) - создание модуля для комментирования сущностей  
 
 ## Шаг за шагом
 
