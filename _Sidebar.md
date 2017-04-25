@@ -5,6 +5,7 @@
 [Cli](Cli)  
 Common  
 — [Exception](Exception)  
+— [Collection](Collection)  
 — [Container](Trait-Container)  
 — [Helper](Trait-Helper)  
 — [Options](Trait-Options)  
