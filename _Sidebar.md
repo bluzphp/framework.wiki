@@ -2,7 +2,6 @@
 [Application](Application)  
 [Auth](Auth)  
 [Cache](Cache)  
-[Cli](Cli)  
 Common  
 — [Exception](Exception)  
 — [Collection](Collection)  
