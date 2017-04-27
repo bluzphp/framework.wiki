@@ -48,16 +48,9 @@ function() { /*...*/ }
 * `isDelete()` - проверка запрашиваемого метода
 * `isXmlHttpRequest()` - проверка заголовка `X_REQUESTED_WITH` на принадлежность к `XMLHttpRequest`
 
-
-
-
-getEnv
-getParam
-getParams
-
-* `getController()`
-* `getModule()`
-* `getMethod()`
+* `getController()` - текущий контроллер
+* `getModule()` - текущий модуль
+* `getMethod()` - текущий HTTP метод
 
 * `getAccept()` - возвращает значения заголовка `Accept` в виде массива `[$mimeType => $quality]`
 * `checkAccept(array $allowTypes = [])` - возвращает "лучший" mime-тип из переданных на основе заголовка `Accept`
@@ -65,12 +58,12 @@ getParams
 
 * `getQuery($key = null, $default = null)` - получение всего массива `$_GET` или определенного ключа
 * `getPost($key = null, $default = null)` - получение всего массива `$_POST` или определенного ключа
-* `getCookie($key = null, $default = null)` - получение всего массива `$_COOKIE` или определенного ключа
-* `getFile($name)` - возвращает объект `\Zend\Diactoros\UploadedFile`
-* `getEnv($key = null, $default = null)` - получение всего массива `$_ENV` или определенного ключа
-* `getServer($key = null, $default = null)` - получение всего массива `$_SERVER` или определенного ключа
 * `getParam($key, $default = null)` - ищет данные по ключу в глобальных переменных, используется следующий приоритет: `$_GET > $_POST`
 * `getParams()` - возвращает смерженный массив данных $_GET и $_POST
+* `getCookie($key = null, $default = null)` - получение всего массива `$_COOKIE` или определенного ключа
+* `getEnv($key = null, $default = null)` - получение всего массива `$_ENV` или определенного ключа
+* `getServer($key = null, $default = null)` - получение всего массива `$_SERVER` или определенного ключа
+* `getFile($name)` - возвращает объект `\Zend\Diactoros\UploadedFile`
 
 * `getUri()` - возвращает класс реализующий `Psr\Http\Message\UriInterface`
 * `getClientIp($checkProxy = true)` - возвращает IP пользователя
