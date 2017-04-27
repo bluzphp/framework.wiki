@@ -38,28 +38,39 @@ function() { /*...*/ }
 ```
 Таким образом можно отсечь нежелательное вмешательство в поведение системы.
 
-### Http\Request
-Расширяет функционал специфическими для HTTP методами:
-* `getScheme()` - возвращает http либо https
+### Proxy\Request
+Расширяет функционал следующими методами:
+* `isCli()`
+* `isHttp()`
 * `isGet()` - проверка запрашиваемого метода
 * `isPost()` - проверка запрашиваемого метода
 * `isPut()` - проверка запрашиваемого метода
 * `isDelete()` - проверка запрашиваемого метода
 * `isXmlHttpRequest()` - проверка заголовка `X_REQUESTED_WITH` на принадлежность к `XMLHttpRequest`
-* `isFlashRequest()` - проверка заголовка `USER_AGENT` на наличие `flash`
 
+
+
+
+getEnv
+getParam
+getParams
+
+* `getController()`
+* `getModule()`
+* `getMethod()`
+
+* `getAccept()` - возвращает значения заголовка `Accept` в виде массива `[$mimeType => $quality]`
+* `checkAccept(array $allowTypes = [])` - возвращает "лучший" mime-тип из переданных на основе заголовка `Accept`
 * `getHeader(string $header)` - получение значения определенного заголовка
-* `getQuery($key = null, $dafault = null)` - получение всего массива `$_GET` или определенного ключа
-* `getPost($key = null, $dafault = null)` - получение всего массива `$_POST` или определенного ключа
-* `getCookie($key = null, $dafault = null)` - получение всего массива `$_COOKIE` или определенного ключа
-* `getServer($key = null, $dafault = null)` - получение всего массива `$_SERVER` или определенного ключа
-* `getFileUpload()` - возвращает объект `Http\FileUpload`, подробнее о его использовании [Http\FileUpload](Http#wiki-httpfileupload)
 
-* `getHttpHost()` - возвращает текущий хост, если порт отличный от значения по умолчанию, но он так же будет возвращаться
-* `getRequestUri()` - возвращает строку запроса (например `/index/?var=foo`)
-* `getBaseUrl()` - возвращает значение точки входа (например `/`)
-* `getCleanUri()` - возвращает строку запроса, без baseUrl (например `index/?var=foo`)
+* `getQuery($key = null, $default = null)` - получение всего массива `$_GET` или определенного ключа
+* `getPost($key = null, $default = null)` - получение всего массива `$_POST` или определенного ключа
+* `getCookie($key = null, $default = null)` - получение всего массива `$_COOKIE` или определенного ключа
+* `getFile($name)` - возвращает объект `\Zend\Diactoros\UploadedFile`
+* `getEnv($key = null, $default = null)` - получение всего массива `$_ENV` или определенного ключа
+* `getServer($key = null, $default = null)` - получение всего массива `$_SERVER` или определенного ключа
+* `getParam($key, $default = null)` - ищет данные по ключу в глобальных переменных, используется следующий приоритет: `$_GET > $_POST`
+* `getParams()` - возвращает смерженный массив данных $_GET и $_POST
+
+* `getUri()` - возвращает класс реализующий `Psr\Http\Message\UriInterface`
 * `getClientIp($checkProxy = true)` - возвращает IP пользователя
-
-### Cli\Request
-Функционально ничего не добавляет в абстрактный класс, за пояснениями по CLI идём на страницу [CLI](CLI)
