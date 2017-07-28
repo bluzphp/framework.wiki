@@ -3,6 +3,7 @@
 > с версии 0.4.0  
 > с версии 0.5.0 добавлена поддержка метода `arrayInput($callback)`  
 > c версии 1.0.0 переименованы правила `String` в `StringInput`, `Float` в `FloatInput`
+> с версии 7.7.0 изменён синтаксис `ValidatorBuilder`, и переименован в `ValidatorForm`, добавлен `ValidatorChain`
 
 Пакет Validator предназначен для проверки входных данных. Пакет разработан с использование исходного кода проекта https://github.com/Respect/Validation, к сожалению, не получилось адаптировать данный пакет для использования его AS IS.
 
@@ -14,29 +15,27 @@
 Для сокращения объёма кода рекомендуется следующая запись для подключения класса `Validator`:
 
 ```php
-use \Bluz\Validator\Validator as v;
+use \Bluz\Validator\Validator;
 ```
 
 Простой пример использования валидатора:
 ```php
-if (!v::string()->validate(123)) {
+if (!Validator::string()->validate(123)) {
     echo "It must be a string";
 }
 ```
 
-Используя исключения:
+Используя альтернативный синтаксис с вызовом `__invoke()`:
 ```php
-try {
-    v::string()->assert(123);
-} catch (\InvalidArgumentException $e) {
-    echo $e->getMessage();
+if (!Validator::string()(123)) {
+    echo "It must be a string";
 }
 ```
 
 ### Цепочка правил
 
 ```php
-if (!v::string()->length(5, 10)->validate('foo bar')) {
+if (!Validator::create()->string()->length(5, 10)->validate('foo bar')) {
     echo "String must have a length between 5 and 10";
 }
 ```
@@ -44,7 +43,7 @@ if (!v::string()->length(5, 10)->validate('foo bar')) {
 ### Повторное использование
 
 ```php
-$validator = v::stringInput()->length(25, 40);
+$validator = Validator::create()->string()->length(25, 40);
 
 if (!$validator->validate('foo bar')) {
     echo "String must have a length between 25 and 40\n";
@@ -54,9 +53,10 @@ if (!$validator->validate('baz qux')) {
     echo "String must have a length between 25 and 40\n";
 }
 ```
+
 Альтернативный вариант с использованием `__invoke()`:
 ```php
-$numberValidator = v::integer()->min(25)->max(40);
+$numberValidator = Validator::create()->integer()->min(25)->max(40);
 
 if (!$numberValidator(5)) {
     echo "Number should be integer between 25 and 40\n";
@@ -69,26 +69,36 @@ if (!$numberValidator(42)) {
 
 ### Текст ошибок и правила проверки
 
-Получение правил для проверки:
+Получение описания правил для проверки:
 ```php
-$validator = v::stringInput()->length(25, 40)->setName('description');
+$validator = Validator::create()->string()->length(25, 40);
 
 echo $validator;
 
-// "description" must be a string
-// "description" must have a length between 25 and 40
+// must be a string
+// must have a length between 25 and 40
 ```
+
+Замена описания:
+```php
+$validator = Validator::create()->string()->length(25, 40)->setDescription('description');
+
+echo $validator;
+
+// description
+```
+
 
 Получение текста ошибки:
 ```php
-$validator = v::stringInput()->length(25, 40);
+$validator = Validator::create()->string()->length(25, 40);
 
 if (!$validator->validate('foo bar')) {
     echo $validator->getError();
 }
 ```
 
-Установка произвольного текста ошибки:
+Установка произвольного текста ошибки для `regexp` и `callback` правил:
 ```php
 $validator = v::regexp('/[a-z]/')
     ->regexp('/[A-Z]/')
