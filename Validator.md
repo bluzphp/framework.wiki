@@ -12,7 +12,7 @@
 
 ## Использование
 
-Для сокращения объёма кода рекомендуется следующая запись для подключения класса `Validator`:
+Подключение класса `Validator`:
 
 ```php
 use \Bluz\Validator\Validator;
@@ -74,22 +74,19 @@ if (!$numberValidator(42)) {
 $validator = Validator::create()->string()->length(25, 40);
 
 echo $validator;
-
-// must be a string
-// must have a length between 25 and 40
+// >> must be a string
+// >> must have a length between 25 and 40
 ```
 
-Замена описания:
+Замена описания для всей цепочки вызовов:
 ```php
 $validator = Validator::create()->string()->length(25, 40)->setDescription('description');
 
 echo $validator;
-
-// description
+// >> description
 ```
 
-
-Получение текста ошибки:
+Получение текста ошибки цепочки:
 ```php
 $validator = Validator::create()->string()->length(25, 40);
 
@@ -100,13 +97,15 @@ if (!$validator->validate('foo bar')) {
 
 Установка произвольного текста ошибки для `regexp` и `callback` правил:
 ```php
-$validator = v::regexp('/[a-z]/')
-    ->regexp('/[A-Z]/')
-    ->regexp('/[0-9]/')
-    ->setError('Password must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols')
+$validator = Validator::create->
+    ->regexp('/[a-z]/', 'Password must contain lowercase letters')
+    ->regexp('/[A-Z]/', 'Password must contain uppercase letters')
+    ->regexp('/[0-9]/', 'Password must contain numbers ')
 
 echo $validator;
-// Password must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols
+// >> Password must contain lowercase letters
+// >> Password must contain uppercase letters
+// >> Password must contain numbers 
 
 if (!$validator->validate('123456')) {
     echo $validator->getError();
@@ -114,45 +113,37 @@ if (!$validator->validate('123456')) {
 
 ```
 
-В тексте ошибки можно использовать ключевые слова `{{name}}` и `{{input}}`, которые при выводе будут заменены на имя проверяемого и текущие входные данные соответственно:
-
-```php
-$validator = v::regexp('/[a-z]/')
-    ->regexp('/[A-Z]/')
-    ->regexp('/[0-9]/')
-    ->setName('Password')
-    ->setError('{{name}} must contain lowercase and uppercase letter, numbers and non-alfanumeric symbols, but "{{input}}" received');
-```
-
 ### Проверка массива
-Для проверки ассоциативного массива следует использовать `ValidatorBuilder`:
+Для проверки ассоциативного массива следует использовать `ValidatorForm`:
 ```php
-$validator = new ValidatorBuilder();
+$validator = new ValidatorForm();
 
 // title validator
-$validator->add(
-    'title',
-    v::required()->string()->notEmpty()
-);
+$validator->add('title')
+    ->required()
+    ->string()
+    ->notEmpty();
 
 // alias validator
-$validator->add(
-    'alias',
-    v::required()->string()->notEmpty(),
-    v::regexp('/^[a-zA-Z0-9_\.\-]+$/i')
-        ->setError('Alias should contains only Latin characters, dots and dashes'),
-    v::callback(function($input) use ($data) {
+$validator->add('alias')
+    ->required()
+    ->string()
+    ->notEmpty()
+    ->regexp('/^[a-zA-Z0-9_\.\-]+$/i', 'Alias should contains only Latin characters, dots and dashes')
+    ->callback(
+        function($input) use ($data) {
             if ($row = $this->getTable()->findRowWhere(['alias' => $input])) {
                 if ($row->id != $data['id']) {
                     return false;
                 }
             }
             return true;
-        })->setError('Alias "{{input}}" already exists')
-);
+        },
+        'Alias already exists'
+    );
 
 if (!$validator->validate($data)) {
-    $this->setErrors($validator->getErrors());
+    $validator->getErrors();
 }
 ```
 
