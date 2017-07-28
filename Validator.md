@@ -2,7 +2,7 @@
 
 > с версии 0.4.0  
 > с версии 0.5.0 добавлена поддержка метода `arrayInput($callback)`  
-> c версии 1.0.0 переименованы правила `String` в `StringInput`, `Float` в `FloatInput`
+> c версии 1.0.0 переименованы правила `String` в `StringInput`, `Float` в `FloatInput`  
 > с версии 7.7.0 изменён синтаксис `ValidatorBuilder`, и переименован в `ValidatorForm`, добавлен `ValidatorChain`
 
 Пакет Validator предназначен для проверки входных данных. Пакет разработан с использование исходного кода проекта https://github.com/Respect/Validation, к сожалению, не получилось адаптировать данный пакет для использования его AS IS.
