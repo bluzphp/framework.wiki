@@ -37,23 +37,10 @@ RewriteRule ^.*$ index.php [NC,L]
 
 ```php
 // file public/index.php
-namespace Application;
-
 // Check CLI
 if (PHP_SAPI === 'cli') {
-    echo "Use `bin/cli.php` instead of `index.php`\n";
+    echo "Use `php ./vendor/bin/bluzman` instead of `index.php`\n";
     exit;
-}
-
-// Setup environment
-/**
- * Debug mode for development environment only,
- * use bookmarklets for enable it
- * @link https://github.com/bluzphp/skeleton/wiki/Module-System
- */
-$debugKey = getenv('BLUZ_DEBUG_KEY') ?: 'BLUZ_DEBUG';
-if (isset($_COOKIE[$debugKey])) {
-    putenv('BLUZ_DEBUG=1');
 }
 
 /**
@@ -65,27 +52,6 @@ header('X-Frame-Options: SAMEORIGIN');
 // Make fake header
 header('X-Powered-By: backend');
 
-// Error Handler
-function errorDisplay() {
-    if (!$e = error_get_last()) {
-        return;
-    }
-    if (!is_array($e)
-        || !in_array($e['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR))) {
-        return;
-    }
-    // clean all buffers
-    while (ob_get_level()) {
-        ob_end_clean();
-    }
-    // try to write log
-    errorLog($e['message'], $e['file'] ."#". $e['line']);
-    // display error page
-    require_once 'error.php';
-}
-
-// Shutdown function for handle critical and other errors
-register_shutdown_function('\\Application\\errorDisplay');
 // Try to run application
 try {
     /**
@@ -93,17 +59,20 @@ try {
      * @see http://getcomposer.org/apidoc/master/Composer/Autoload/ClassLoader.html
      */
     require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+    // Error handler for log all errors
+    set_error_handler('\\Application\\errorHandler', E_ALL);
+
     // Environment
     $env = getenv('BLUZ_ENV') ?: 'production';
-
     $app = Bootstrap::getInstance();
     $app->init($env);
     $app->run();
-} catch (Exception $e) {
-    // try to write log
-    errorLog($e->getMessage(), $e->getTraceAsString());
+} catch (\Throwable $e) {
     // display error page
-    require_once 'error.php';
+    require_once __DIR__ .'/error.php';
+    // try to write log "warning"
+    errorLog($e);
 }
 ```
 
@@ -132,19 +101,19 @@ try {
 * запускается маршрутизация, а так же модифицируем `Request` объект согласно входящему запросу
 * проверяем запрос на причастность к XmlHttpRequest, при положительном результате отключаем [Layout](Layout)
 * запускаем `dispatch()` конкретного контроллера:
-  * хук `preDispatch()`
-  * вызов `doDispatch()`
-    * инициируем `Controller`
+  * инициируем `Controller`
+  * вызов `preDispatch()`
     * если прописан `@method` проверяем метод доступа к контроллеру
     * если прописан `@accept` (по умолчанию всегда считаем включенным 'text/html') проверяем заголовок `accept`
     * если прописан `@privilege` проверяем доступ через `Bluz\Acl`
+  * вызов `doDispatch()` == `Controller::run()`
     * если прописан `@cache` проверяем попадание в кеш
     * инициализируем контейнер данных `Controller\Data` конкретного контроллера
     * подключаем файл контроллера (это файл с анонимной функцией)
     * запускаем функцию контроллера
     * обрабатываем ответ контроллера (описание можно найти на странице [контроллера](https://github.com/bluzphp/framework/wiki/Controller#%D0%92%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%89%D0%B0%D0%B5%D0%BC-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5))
     * возвращаем сущность `Controller`
-  * хук `postDispatch()`
+  * вызов `postDispatch()`
 * закидываем ответ контроллера внутрь `Bluz\Response` с использованием метода `setBody()`
   * проверяем результат на принадлежность к `ForbiddenException` - вызываем помощник `forbidden()`
   * проверяем результат на принадлежность к `RedirectException` - вызываем помощник `redirect()`
@@ -163,7 +132,7 @@ try {
 * вывод данных активного контроллера как набора ключ:значение
 
 ### Завершение работы
-За завершения отвечает метод `finish()`, на данный момент служит лишь для логирования.
+За завершения отвечает метод `end()`, на данный момент служит лишь для логирования.
 
 ## Использование
 Методы для инициализации пакетов фреймворка:
