@@ -80,13 +80,12 @@ class Row extends \Bluz\Db\Row
 
 Данные хуки так же следует использовать для проверки данных в Row, для этого достаточно генерировать исключение `ValidatorException`.
 
-Так же можно использовать trait `Validator\Trait\Validator`, что упростит задачу по работе с `ValidatorBuilder`:
+Так же можно использовать trait `Validator\Trait\Validator`, что упростит задачу по работе с `ValidatorForm`:
 
 ```php
 namespace Application\Pages;
 
 use Bluz\Validator\Traits\Validator;
-use Bluz\Validator\Validator as v;
 
 class Row extends \Bluz\Db\Row
 {
@@ -100,25 +99,26 @@ class Row extends \Bluz\Db\Row
     public function beforeSave()
     {
         // title validator
-        $this->addValidator(
-            'title',
-            v::required()
-        );
+        $this->addValidator('title')
+            ->required()
+            ;
 
         // alias validator
-        $this->addValidator(
-            'alias',
-            v::required(),
-            v::slug(),
-            v::callback(function ($input) {
-                if ($row = $this->getTable()->findRowWhere(['alias' => $input])) {
-                    if ($row->id != $this->id) {
-                        return false;
+        $this->addValidator('alias')
+            ->required()
+            ->slug()
+            ->callback(
+                function ($input) {
+                    if ($row = $this->getTable()->findRowWhere(['alias' => $input])) {
+                        if ($row->id != $this->id) {
+                            return false;
+                        }
                     }
-                }
-                return true;
-            })->setError('Alias "{{input}}" already exists')
-        );
+                    return true;
+                },
+                'Alias "{{input}}" already exists'
+            )
+            ;
     }
 }
 ```
