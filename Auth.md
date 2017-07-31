@@ -1,6 +1,6 @@
 ## Описание
 
-В систему изначально закладывается универсальная система авторизации, которая предусматривает подключение нескольких провайдеров для одного пользователя. Для обеспечения подобного функционала у нас существует таблица `auth`:
+В систему изначально закладывается универсальная система авторизации, которая предусматривает подключение нескольких провайдеров для одного пользователя. Для обеспечения подобного функционала создана таблица `auth`:
 
 ```
 auth
@@ -16,20 +16,21 @@ updated
 expired
 ```
 
-Система авторизации login/password полностью есть в скелетоне, см. `Application\Auth\Table`.
+Система авторизации login/password полностью есть в скелетоне, см. `Application\Auth\Provider\Equals`.
 
 ## Настройки
-Пример настроек для использования авторизации через базу данных:
+Пример настроек хеширующих функций для `Provider\Equals`:
 
 ```php
 // config file auth.php
-return array(
-    "equals" => array(
-        "encryptFunction" => function ($password, $salt) {
-            return password_hash($password, PASSWORD_DEFAULT, ['salt' => $salt]);
-        }
-    )
-);
+return [
+    'hash' => function ($password) {
+        return password_hash($password, PASSWORD_DEFAULT);
+    },
+    'verify' => function ($password, $hash) {
+        return password_verify($password, $hash);
+    },
+];
 ```
 > с версии 1.0.0 skeleton использует пакет [hybridauth](https://github.com/hybridauth/hybridauth) для авторизации с использованием сторонними сервисами
 
@@ -37,52 +38,11 @@ return array(
 
 > с версии 0.6.0 изменился способ вызова - теперь только через [Proxy](Proxy)
 
-Модуль:
-
-```php
-class Row extends \Bluz\Auth\AbstractRow
-{
-}
-
-class Table extends \Bluz\Auth\AbstractTable
-{
-    public function authenticateEquals($username, $password)
-    {
-        $authRow = $this->checkEquals($username, $password);
-
-        // get user profile
-        $user = Users\Table::findRow($authRow->userId);
-
-        // try to login
-        $user->login();
-    }
-
-    public function checkEquals($username, $password)
-    {
-        $authRow = $this->getAuthRow(self::PROVIDER_EQUALS, $username);
-
-        if (!$authRow) {
-            throw new AuthException("User not found");
-        }
-
-        // encrypt password
-        $encrypt = $this->callEncryptFunction($password, $authRow->tokenSecret);
-
-        if ($encrypt != $authRow->token) {
-            throw new AuthException("Wrong password");
-        }
-
-        // get auth row
-        return $authRow;
-    }
-}
-```
-
 В контроллере авторизации:
 
 ```php
 // login/password
-Auth\Table::getInstance()->authenticateEquals($login, $password);
+Auth\Provider\Equals::authenticate($login, $password);
 ```
 
 Если вам необходимо проверить авторизирован ли пользователь без привязки к его привилегиям:
