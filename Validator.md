@@ -97,7 +97,7 @@ if (!$validator->validate('foo bar')) {
 
 Установка произвольного текста ошибки для `regexp` и `callback` правил:
 ```php
-$validator = Validator::create->
+$validator = Validator::create()->
     ->regexp('/[a-z]/', 'Password must contain lowercase letters')
     ->regexp('/[A-Z]/', 'Password must contain uppercase letters')
     ->regexp('/[0-9]/', 'Password must contain numbers ')
