@@ -41,7 +41,9 @@ return function () {
          ->acl('Update')
          ->fields(['name'])
     ;
-    $crud->delete('system', 'crud/delete')->acl('Delete');
+    $crud->delete('system', 'crud/delete')
+         ->acl('Delete')
+    ;
 
     return $crud->run();
 };
