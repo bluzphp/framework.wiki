@@ -18,11 +18,11 @@ class Crud extends \Bluz\Crud\Table
 
 Данный `Crud` уже будет реализовывать следующие методы:
 
-* createOne(array $data)
-* readOne($primary)
-* readSet($offset = 0, $limit = 10, $params = array(), &$total = null)
-* updateOne($primary, $data)
-* deleteOne($primary)
+* `createOne(array $data)` - возвращает `Primary Key` созданного `Db\Row`
+* readOne($primary) - возвращает `Db\Row`
+* readSet($offset = 0, $limit = 10, $params = array()) - возвращает массив `Db\Row` в следующем виде `[Row[], integer]`
+* updateOne($primary, $data) - возвращает кол-во измененных строк
+* deleteOne($primary) - возвращает кол-во удаленных строк
 
 > с версии 7.0.0 появился метод `readSet()`
 
