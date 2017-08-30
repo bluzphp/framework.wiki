@@ -30,7 +30,7 @@ return function () {
     $crud = new Crud(Test\Crud::getInstance());
 
     $crud->get('system', 'crud/get')
-         ->acl('Read')->fields()
+         ->acl('Read')
          ->fields(['id', 'name'])
     ;
     $crud->post('system', 'crud/post')
