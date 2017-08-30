@@ -116,7 +116,7 @@ class Row extends \Bluz\Db\Row
                     }
                     return true;
                 },
-                'Alias "{{input}}" already exists'
+                'Alias already exists'
             )
             ;
     }
