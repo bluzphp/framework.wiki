@@ -3,7 +3,7 @@
 > с версии 0.4.0  
 > с версии 0.5.0 добавлена поддержка метода `arrayInput($callback)`  
 > c версии 1.0.0 переименованы правила `String` в `StringInput`, `Float` в `FloatInput`  
-> с версии 7.7.0 изменён синтаксис `ValidatorBuilder`, и переименован в `ValidatorForm`, добавлен `ValidatorChain`
+> с версии 7.7.0 изменён синтаксис `ValidatorBuilder`, и переименован в `ValidatorForm`, добавлен `ValidatorChain`  
 > с версии 7.7.4 изменено поведение при вызове валидаторов через `Validator::__staticCall`, теперь возвращается `ValidatorChain`
 
 Пакет Validator предназначен для проверки входных данных. Пакет разработан с использование исходного кода проекта https://github.com/Respect/Validation, к сожалению, не получилось адаптировать данный пакет для использования его AS IS.
@@ -36,7 +36,7 @@ if (!Validator::string()(123)) {
 ### Цепочка правил
 
 ```php
-if (!Validator::create()->string()->length(5, 10)->validate('foo bar')) {
+if (!Validator::string()->length(5, 10)->validate('foo bar')) {
     echo "String must have a length between 5 and 10";
 }
 ```
@@ -44,7 +44,7 @@ if (!Validator::create()->string()->length(5, 10)->validate('foo bar')) {
 ### Повторное использование
 
 ```php
-$validator = Validator::create()->string()->length(25, 40);
+$validator = Validator::string()->length(25, 40);
 
 if (!$validator->validate('foo bar')) {
     echo "String must have a length between 25 and 40\n";
@@ -57,7 +57,7 @@ if (!$validator->validate('baz qux')) {
 
 Альтернативный вариант с использованием `__invoke()`:
 ```php
-$numberValidator = Validator::create()->integer()->min(25)->max(40);
+$numberValidator = Validator::integer()->min(25)->max(40);
 
 if (!$numberValidator(5)) {
     echo "Number should be integer between 25 and 40\n";
@@ -72,7 +72,7 @@ if (!$numberValidator(42)) {
 
 Получение описания правил для проверки:
 ```php
-$validator = Validator::create()->string()->length(25, 40);
+$validator = Validator::string()->length(25, 40);
 
 echo $validator;
 // >> must be a string
@@ -81,7 +81,7 @@ echo $validator;
 
 Замена описания для всей цепочки вызовов:
 ```php
-$validator = Validator::create()->string()->length(25, 40)->setDescription('description');
+$validator = Validator::string()->length(25, 40)->setDescription('description');
 
 echo $validator;
 // >> description
@@ -89,7 +89,7 @@ echo $validator;
 
 Получение текста ошибки цепочки:
 ```php
-$validator = Validator::create()->string()->length(25, 40);
+$validator = Validator::string()->length(25, 40);
 
 if (!$validator->validate('foo bar')) {
     echo $validator->getError();
@@ -98,6 +98,7 @@ if (!$validator->validate('foo bar')) {
 
 Установка произвольного текста ошибки для `regexp` и `callback` правил:
 ```php
+// method Validator::create return new instance of ValidatorChain
 $validator = Validator::create()->
     ->regexp('/[a-z]/', 'Password must contain lowercase letters')
     ->regexp('/[A-Z]/', 'Password must contain uppercase letters')
