@@ -184,3 +184,16 @@ if (!$validator->validate($data)) {
 * `required()` - обязательное поле, отсеивает по `isset()`, и сравнению с `null`, `false` и пустой строкой
 * `regexp($expression, $description = '')` - проверка по регулярному выражению
 * `string()` - строка
+
+
+### Подключение новых правил
+
+Для подключения новых правил валидации следует вызвать статический метод `Validator::addRuleNamespace($namespace)` и добавить неймспейс с вашими правилами, правила подключаться автоматически:
+
+```php
+use Bluz\Validator\Validator;
+Validator::addRuleNamespace('\\MyNameSpace\\Rule\\');
+// your class \MyNameSpace\Rule\MyCustomRule 
+// should load by composer autoloader
+Validator::myCustom()->validate($input);
+```
