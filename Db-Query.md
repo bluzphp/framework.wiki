@@ -33,12 +33,12 @@ select |    x     |          |          |
 insert |          |     x    |          | 
 update |          |          |     x    | 
 delete |          |          |          |    x
-from   |    x     |          |     ?    |    x
-join   |    x     |          |     ?    |    ?
+from   |    x     |          |     -    |    -
+join   |    x     |          |     -    |    -
 where  |    x     |          |     x    |    x
 group  |    x     |          |          |
 having |    x     |          |          |
-order  |    x     |          |     x    |    x
+order  |    x     |          |          |    x
 limit  |    x     |          |     x    |    x
 set    |          |     x    |     x    | 
 ```
@@ -50,17 +50,18 @@ set    |          |     x    |     x    |
 * `execute()` - сгенерировать и выполнить запрос
 * `getSql()` - генерирует и возвращает SQL запрос
 * `getQuery()` - генерирует и возвращает SQL запрос с подстановками, необходим для проверки результата
-* `setParameter($key, $value, $type = \PDO::PARAM_STR)` - устанавливает параметр для подстановки в запрос
-* `setParameters(array $params, array $types = array())` - устанавливает все параметры за раз
-* `getParameter($key)` - возвращает параметр из подстановки
-* `getParameters()` - возвращает все параметры из подстановки
-* `getQueryPart($part)` - возвращает настройки запрашиваемой части запроса (к примеру: `select`, `join` и т.д)
+* `setParam($key, $value, $type = \PDO::PARAM_STR)` - устанавливает параметр для подстановки в запрос
+* `setParams(array $params, array $types = array())` - устанавливает все параметры за раз (! вызов данного метода перетирает все параметры, которые были явно или неявно добавлены к запросу)
+* `getParam($key)` - возвращает параметр из подстановки
+* `getParams()` - возвращает все параметры из подстановки
 * `__toString()` - вызывает `getSql()`
 
 #### Select
 
 Конструктор запросов `SELECT` содержит следующие методы:
 * `select($field [, $field[, $field .. ]])` - перечисляем параметры, которые будут подставлены в `SELECT $field, .. FROM ..`
+* `addSelect($field [, $field[, $field .. ]])` - метод аналогичный описанному выше, но дополняет `select` часть, а не замещает
+* `getSelect()` - возвращает текущие настройки `select`
 * `from($table, $alias)` - подстановка в `.. FROM $table AS $alias ..`
 * `join($fromAlias, $table, $alias, $condition)` - подстановка в `.. JOIN $table AS $alias ON $condition ..`
 * `leftJoin($fromAlias, $table, $alias, $condition)`
@@ -102,11 +103,10 @@ set    |          |     x    |     x    |
 
 #### DeleteBuilder
 Конструктор запросов `DELETE`, содержит следующие методы:
-* `delete()`
-* `from($table, $alias)`
+* `delete($table)`
 * `where($condition [,$value [, $value ... ]])` - устанавливает параметры `WHERE`
 * `andWhere($condition [,$value [, $value ... ]])` - добавляет условие через `AND`
 * `orWhere($condition [,$value [, $value ... ]])` - добавляет условие через `OR`
-* `limit($limit, $offset = 0)` - обёртка для формирования `LIMIT 100 OFFSET 200`
+* `limit($limit, $offset = 0)` - обёртка для формирования `LIMIT 100`
 * `setLimit($limit)`
-* `setOffset($offset)`
+* `setOffset($offset)` - рудимент, в формировании запроса не участвует
