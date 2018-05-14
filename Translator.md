@@ -28,6 +28,16 @@ return array(
 ```
 
 > Если ваша локаль не подтягивается - убедитесь, что она доступна в вашей системе с использованием команды `locale -a`.
+> Для установки локали на ubuntu:
+  ```bach
+sudo locale-gen ru_RU
+sudo locale-gen ru_RU.UTF-8
+sudo locale-gen uk_UA
+sudo locale-gen uk_UA.UTF-8
+sudo update-locale
+# and restart web server
+sudo service apache2 restart
+```
 
 ## Использование
 
