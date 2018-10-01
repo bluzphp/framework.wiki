@@ -1,5 +1,5 @@
 ## Описание
-Обеспечение единого интерфейса для инициализации и настройки класса.
+Обеспечение единого интерфейса для инициализации и настройки пакетов фреймворка.
 
 ## Использование
 
@@ -15,25 +15,9 @@ class My {
 }
 
 $my = new My();
-$my->setOptions(['foo'=>'bar']);
+$my->setOptions(['foo' => 'bar']);
+$my->getOptions(); // ['foo' => 'bar']
+
+$my->setOption('foo', 'bar');
+$my->getOption('foo'); // 'bar'
 ```
-
-Если нам необходимо проверить входные настройки, то можно реализовать метод `checkOptions()`, который будет вызван после отработки `setOptions`:
-
-```php
-class My {
-    use Options;
-    protected $foo;
-    protected checkOptions() {
-        if (!$this->foo) {
-            throw new ConfigException(
-                "Missed `foo` option in `my` configuration. <br/>\n".
-                "Read more..."
-            );
-        }
-        return true;
-    }
-}
-```
-
-Есть ещё `initOptions()`, вызывается уже после `checkOptions()`
