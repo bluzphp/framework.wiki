@@ -47,7 +47,7 @@ Bluz фреймворк предназначен для проектов сре�
 О примесях, и их использованию в фреймворке посвящена моя статья [Примеси в PHP (trait)](http://anton.shevchuk.name/php/php-traits/)
 * [Container](wiki/Trait-Container)
 * [Helper](wiki/Trait-Helper)
-* [Options](wiki/Trait-Package)
+* [Options](wiki/Trait-Options)
 * [Singleton](wiki/Trait-Singleton)
 
 ## Стандарты кодирования
